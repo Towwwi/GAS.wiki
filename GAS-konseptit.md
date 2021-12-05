@@ -1,10 +1,10 @@
-### 5.1	Ability System Component
+### 1	Ability System Component
 Ability System Component (ASC eli kykyjärjestelmäkomponentti) on “UActor-Component”, jonka kautta kaikki integraatiot GAS-järjestelmässä tapahtuvat. Tämä komponentti on perusta koko GAS:lle. Jokaisella ”Actor (toimijalla)”, joka haluaa käyttää kykyjä, hyödyntää attribuutteja ja niihin liittyviä efektejä, on oltava ASC. Ohjelmoijan kannattaa luoda ASC:sta aliluokka. (Tranek 2021, 4.1.)
 
 Actor-luokkaan, johon on yhdistetty ASC, kutsutaan nimellä ASC:n ”OwnerActor (Omistaja-Actor)”. ASC:n fyysistä representaatio Actor-luokkaa kutsutaan nimellä ”AvatarActor (Avatar-Actor)”. Omistaja ja Avatar-Actor voivat viitata samaan luokkaan, mutta moninpelissa on suositeltavaa, että Omistaja-Actor on pelihahmon PlayerState-luokka ja Avatar-Actor on pelihahmon ”Character”-luokka. Tällä tavoin pystytään helposti hallitsemaan hahmossa olevia efektejä ja attribuutteja sen synnyttyä.
 Olipa Omistaja-Actor ja Avatar-Actor erillinen tai sama luokka, pitää kummankin niiden periä C++-luokka ” IAbilitySystemInterface”. (Tranek 2021, 4.1.)
 
-### 5.2	Gameplay Tags (Tunnisteet)
+### 2	Gameplay Tags (Tunnisteet)
 GAS:ia käyttäessä huomaa monessa tilanteessa välttävän ”Boolean”-muuttujien käyttämistä.  Boolean-muuttujalla useasti tarkistetaan, mitä kohtaa koodista pitää toteuttaa, GAS:ia käyttäessä useat toteutettavat ominaisuudet tarkastetaan tunnisteilla. Tunnisteet ovat hierarkkisia nimilistoja ”FGa-meplayTags”. Tunnisteet ovat muodossa ”Vähempi. Lapsi. Lapsenlapsi…” ja niillä on todella helppo luokitella ja kuvailla objektien tilaa. (Tranek 2021, 4.2.)
 
 Seuraavassa kuvassa (Kuva 3) on tunniste ”Element.Fire. Burning”. Tässä ta-pauksessa kyseinen tunniste voisi tulla pelaajalle, jos hahmo osuu palavaan esineeseen. Vanhempi on ”Elementti”, lapsi on ”Tuli” ja lapsenlapsi on ”Pala-minen”. Jos hahmo osuu veteen, voisi se saada Tagin ”Elementti.Vesi. Sam-muminen”. Jos tulelle ja vedelle ei tule olemaan muita ominaisuuksia kuin pa-laminen ja sammuminen, voisi tunnisteet olla myös vain ”Element.Fire” ja ”Element.Water”.
@@ -16,7 +16,7 @@ Kun tunniste annetaan objektille, se menee säilytettäväksi objektin ASC:hen. 
 
 
 
-### 5.3	Attributes
+### 3	Attributes
 Attribuutit ovat numeroarvoja, jotka viittaavat yleisimmissä roolipeleissä ainakin hahmojen elämäpisteisiin ja manapisteisiin. Jos pelissä on pelimekaniikkoihin liittyvä numeroarvo, esimerkiksi valuutta, kannattaa aina miettiä olisiko sekin hyvä toteuttaa GAS-attribuuttina. (Tranek 2021, 4.2.)
 
 Minun demooni voisi tulla seuraavanlaisia attribuutteja:
@@ -27,10 +27,10 @@ Minun demooni voisi tulla seuraavanlaisia attribuutteja:
 
 Päätapa muuttaa attribuuttien arvoja on aina GAS:n ”GameplayEffect”.  (Tranek 2021, 4.3.1.)
 
-#### 5.3.1	BaseValue ja CurrentValue
+#### 3.1	BaseValue ja CurrentValue
 Attribuutit koostuvat kahdesta arvosta, ”BaseValue (perusarvo)” ja ”CurrentValue (nykyarvo)”. Perusarvo on alkuperäinen arvo attribuutille, joka sille on annettu, esimerkiksi elämäpisteen perusarvo voisi olla sata. Nykyarvo on alkuperäinen arvo, johon lisätään jonkin efektin seurauksena plus- tai miinusarvoinen luku. Jos perusarvo on elämäpisteissä sata, eikä pelihahmo ole vahingoittunut, on myös nykyarvo sata. Jos pelihahmo vahingoittuu, hahmo ottaa -25 vahinkoa viholliselta, jonka jälkeen perusarvo edelleen on sata, mutta nykyarvoon lisätään vahingon määrä ja nyt nykyarvo on 75, koska lisätty summa oli miinusmerkkinen. (Tranek 2021, 4.3.2.)
 
-#### 5.3.2	Attribute set
+#### 3.2	Attribute set
 Attribuutit luodaan ”UAttributeSet”-luokkaan, eli attribuuttikokoelmaan. Ohjel-moijan kannattaa tehdä UAttributeSet-luokasta aliluokka (kuva 4). AttributeSet luodaan Omistaja-Actorin konstruktorissa ja se automaattisesti rekisteröityy sen ASC:hen. Tämä on tehtävä hyödyntäen C++-ohjelmointikieltä. (Tranek 2021, 4.4.1.)
 
 ![Kuva1](https://user-images.githubusercontent.com/55107172/144233815-6b11a395-39d6-49b5-9e72-511e780bac9f.png)
@@ -40,7 +40,7 @@ Kuva 4. AttributeSet C++-luokasta kannattaa tehdä aliluokka.
 Pelissä kaikilla hahmoilla voi olla käytössä yksi yhteinen attribuuttikokoelma tai vaihtoehtoisesti esimerkkinä vihollisilla voi olla oma ja pelaajalla oma kokoelma. Muistin kannalta tällä ei ole suurta merkitystä, mutta useampi kokoelma voi selkeyttää toimintaa editorissa.
 ASC:lla voi olla käytössä useampi attribuuttikokoelma ja ohjelmoija voi itse määrän päättää. Saman luokan kokoelmaa ei kuitenkaan kannata olla kuin yksi ASC:lla. Jos saman luokan kokoelmia on useampi, ASC valitsee niistä vain yhden käyttöön satunnaisesti. (Tranek 2021, 4.4.2)
 
-### 5.4	Gameplay Effects
+### 4	Gameplay Effects
 Olen aiemmissa osioissa puhunut efekteistä, joilla vaikutetaan attribuutteihin ja pelihahmon ominaisuuksiin. Viittasin niillä GAS:n konseptiin: ”Gameplay Effects (GE tai efekti)”. Efekti on "UGameplayEffect" niminen C++-luokka. Ohjelmoija tekee siitä usein aliluokan ja useita lapsiluokkia eri käyttötarkoituksia varten.
 
 Efektejä käytetään attribuuttien ja GameplayTagien muuttamiseen, sekä ”GameplayCue” lisäämiseen ja käynnistämiseen. Esimerkkinä voisi olla tilanne, jossa vihollinen vahingoittaa pelaajaa. Vihollinen osuu pelaajaan ja efekti aiheuttaa vahinkoa pelaajan elämäpisteisiin, eli vähentää tietyn määrän pelaajan attribuutista ”CurrentHealth (Nykyiset elämäpisteet)”. Efektit muuttavat attribuutteja ”Modifiers (muunnin)” ja ”Executions (toteutuksien)” kautta. (Tranek 2021, 4.5.1.)
@@ -54,7 +54,7 @@ Efekteillä on kolme eri pituusmäärettä: ”Instant (välitön)”, ”Durati
 ![Kuva2](https://user-images.githubusercontent.com/55107172/144234712-20afa191-a24b-4791-9d57-d5d7843c07ee.png)
 Kuva 5. Tässä on välitön efekti, jolla määritetään pelihahmon täydet elämäpisteet (MaxHealth)-attribuutin arvoksi kymmenentuhatta. 
 
-#### 5.4.1	Gameplay Efektin asettaminen
+#### 4.1	Gameplay Efektin asettaminen
 Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio ”ApplyGameplayEffectToSelf” tai ”ApplyGameplayEffectToTarget”. Tämä funk-tio ottaa parametrinä viittauksen ASC:hen ja lisää valitun efektin siihen (kuva 6). (Tranek, 2021, 4.5.2.)
 
 ![Kuva3](https://user-images.githubusercontent.com/55107172/144234848-65c36122-5a55-4b8d-8898-e6556d24c295.png)
