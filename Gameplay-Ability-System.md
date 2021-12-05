@@ -1,4 +1,4 @@
-## 2	Mikä on Gameplay Ability System?
+## 1	Mikä on Gameplay Ability System?
 
 
 ”Gameplay Ability System (GAS eli kykyjärjestelmä)” on Epic Gamesin luoma laajennus Unreal Engine-pelimoottorille. Se luotiin alun perin pelin Paragon-hahmojen iskujen ja kykyjen luomiseen. Paragon kuitenkaan ei ikinä päässyt julkaisupisteeseen asti, mutta siinnä käytetyt työkalut ja mallit jäivät Unreal Engine 4:n ja Unreal Engine 5:n käyttöön ilmaiseksi. Myöhemmin Epic Games hyödynsi GAS:ia pelissä Fortnite, joka oli jättimenestys (kuva 1). (Prinke 2021.)
@@ -11,7 +11,7 @@ GAS ei kuitenkaan heti tullut pelikehittäjien suosioon. Pitkään GAS ei ollut 
 GAS on siis erittäin joustava rajapinta rakentaa RPG (roolipeli) tai MOBA (tais-teluareenamoninpeli) esiintyviä kykyjä ja ominaisuuksia. Sen avulla voi rakentaa toimintoja tai passiivisia kykyjä pelin hahmojen käytettäväksi sekä tehostei-ta, jotka voivat lisätä tai kuluttaa erilaisia ominaisuuksia näiden toimintojen seurauksena. Liitännäisellä pystyy myös säätämään helposti, milloin, miten ja missä kykyjä voi käyttää ja miten ne käyttäytyvät. GAS voi auttaa sinua suunnittelemaan, toteuttamaan ja yhdistämään tehokkaasti pelin sisäisiä kykyjä yksinkertaisesta hyppäämisestä, niin monimutkaisiin kykyihin kuin nykyaikaisissa RPG- tai MOBA-nimikkeissä on nähty. (Epic Games 2004–2021.)
 
 
-## 3	GAS:n hyödyt
+## 2	GAS:n hyödyt
 
 
 Useasti ohjelmoijat luovat omia tapoja luoda attribuutteja ja kyky/iskuja ominaisuuksien luomiseen. Tämä yleensä johtuu halusta luoda oma systeemi, jota on helppo lukea ja muokata, eikä tarvitse pelätä liitännäisen tuomia rajotteita. GAS kuitenkin on erittäin joustava rajoitteiden suhteen ja lähes kaikkea pystyy muokkaamaan projektin toimintojen ja tyylin mukaan.  (Epic Games 2004–2021.)
@@ -19,7 +19,7 @@ Useasti ohjelmoijat luovat omia tapoja luoda attribuutteja ja kyky/iskuja ominai
 GAS:n kaikki kyvyt tukevat projektiilien ennustamista (prediction) ja kykyjen ennalleen palauttamista (rollback). Ennustaminen ja palauttaminen on enemmän monipeliominaisuuksia ja siksi niitä ei käydä läpi. Ohjelmoijan on kuitenkin tärkeä huomioida, että nämä toiminnot ovat GAS:n avulla helppo toteuttaa ja se helpottaa moninpeliohjelmointia todella paljon. (SabreDartStudios 2018.)
 
 
-## 4	Iskut ja kyvyt
+## 3	Iskut ja kyvyt
 
 
 Ennen kuin rupeaa tekemään kykyjä ja iskuja peliin, kannattaa miettiä, mitä kyvyt ja iskut pelissä voisivat olla. Pelaajan hahmolla roolipelissä on yleensä mahdollista esimerkiksi hypätä, avata ovia, vaihdella aseita, ampua, rakentaa, lyödä miekalla, juosta eri nopeuksilla ja käyttää erilaisia rohtoja ja juomia. Kaikki nämä voisivat olla pelissä kykyjä ja itse toteuttaisin kaikki varmasti hyödyntäen GAS:ia. Hyppäämiselle tosin on olemassa jo valmis funktio Unreal Enginessä joka omiin projekteihini on soveltunut hyvin vähäisellä muokkaamisella.  
