@@ -1,7 +1,3 @@
-
-## 5	GAS-konseptit
-
-
 ### 5.1	Ability System Component
 Ability System Component (ASC eli kykyjärjestelmäkomponentti) on “UActor-Component”, jonka kautta kaikki integraatiot GAS-järjestelmässä tapahtuvat. Tämä komponentti on perusta koko GAS:lle. Jokaisella ”Actor (toimijalla)”, joka haluaa käyttää kykyjä, hyödyntää attribuutteja ja niihin liittyviä efektejä, on oltava ASC. Ohjelmoijan kannattaa luoda ASC:sta aliluokka. (Tranek 2021, 4.1.)
 
