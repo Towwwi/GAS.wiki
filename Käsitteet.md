@@ -1,5 +1,3 @@
-## Käsitteet
-
 Gameplay Ability System (GAS) – Unreal Enginen liitännäinen, jolla luodaan iskuja/kykyjä peliin.
 
 Isku/kyky – GAS:n työkaluilla luotu hyökkäys/väistäminen/taikaisku tai jonkun muun tyyppinen pelitoiminto.
