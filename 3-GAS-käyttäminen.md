@@ -73,3 +73,6 @@ Kuva 17. Character-luokassa suoritettava ASC:n alustus OnRep_PlayerState-funktio
 
 
 Nyt pelihahmolla on käytössä ASC ja se on valmis GAS:n työkalujen käyttöön.
+
+### 3.2	AttributeSet lisäys
+
