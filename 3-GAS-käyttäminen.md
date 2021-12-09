@@ -26,7 +26,7 @@ Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Compon
 Ensiksi peritään PlayerState-luokassa ”AbilitySystemInterface”-luokka ja luomme konstruktorin (kuva 10).
 
 
-![Kuva10](https://user-images.githubusercontent.com/55107172/144237256-0a31809b-7330-40a8-9ae4-e03b973b80ef.png)
+Laita tähän kuva  1playerstate !!!!!!!!!!!
 Kuva 10. PlayerStateBase.h
 
 
