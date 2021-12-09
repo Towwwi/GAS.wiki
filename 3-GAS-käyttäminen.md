@@ -52,7 +52,7 @@ PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nos-tamme
 ![Kuva15](https://user-images.githubusercontent.com/55107172/144237179-76637502-0a34-4ead-bdcf-095e91f1d711.png)
 Kuva 15. PlayerStateBase.cpp
 
-5. ASC pitää alustaa Omistaja-Actorissa, eli tässä tapauksessa PlayerState-luokassa, kuin myös Avatar-Actorissa eli tässä tapauksessa pelihahmon Cha-racter-luokassa serverillä sekä asiakalla (Server and Client). Serverin alustus tehdään, kun pelihahmo saa käyttöön PlayerController-luokan (kuva 16).
+5. ASC pitää alustaa Omistaja-Actorissa, eli tässä tapauksessa PlayerState-luokassa, kuin myös Avatar-Actorissa eli tässä tapauksessa pelihahmon Character-luokassa serverillä sekä asiakalla (Server and Client). Serverin alustus tehdään, kun pelihahmo saa käyttöön PlayerController-luokan (kuva 16).
 Asiakkaan alustus tehdään pelihahmon ”OnRep_PlayerState”-funktiossa (tämän voi jättää välistä yksinpeleissä) (kuva 17). (Tranek 2021, 4.1.2.)
 
 ![Kuva16](https://user-images.githubusercontent.com/55107172/144237154-e4da113a-0999-4985-8c10-0a0c8c6f9d6a.png)
