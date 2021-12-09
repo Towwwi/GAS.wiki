@@ -41,8 +41,8 @@ Kuva 11. PlayerStateBase.h
 ASC luodaan normaalisti Omistaja-Actorin luokassa, joka tässä tapauksessa on PlayerState-luokka (kuva 14). (Tranek 2021, 4.1.2.)
 
 
-![Kuva14](https://user-images.githubusercontent.com/55107172/144237198-472a368f-58da-4099-8638-37d681c2f76f.png)
-Kuva 14. Nyt kun PlayerState-luokka syntyy, se luo ASC:n ja laittaa sen repli-koitavaksi moninpelia varten.
+![asckonstruktor](https://user-images.githubusercontent.com/55107172/145398710-2ad035f1-3249-4a3c-8505-07d210dfabf1.PNG)
+Kuva 14. Nyt kun PlayerState-luokka syntyy, se luo ASC:n ja laittaa sen replikoitavaksi moninpelia varten.
 
 
 4. Seuraavaksi PlayerState-luokan konstruktorissa määritellään vielä Replikaatiotapa ja verkonpäivitystaajuus moninpelia varten.
