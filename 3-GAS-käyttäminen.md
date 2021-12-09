@@ -20,7 +20,7 @@ Kuva 8. ”Private Dependency Modules”
 Seuraavaksi pelihahmolle on annettava AbilitySystemComponent (ASC)-komponentti. Komponentin kuvaus ja idea lukee kohdassa ”6.1 Ability System Component” ja tässä osioissa asennamme sen vain valmiiksi käyttöön.
 Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voi-daan asettaa. Seuraavaksi luodaan myös uusi C++-luokka ASC:lle (kuva 9). UE4 saattaa ilmoittaa tässä vaiheessa ongelmasta, eikä ASC näy luokissa. Tämä ilmenee vanhemmilla UE4 versioilla ja korjaantuu seuraavan vaiheen jälkeen.
 
-![Kuva9](https://user-images.githubusercontent.com/55107172/144237291-4db53ae7-d034-4af6-bc50-c335b829d0dc.png)
+![luokat](https://user-images.githubusercontent.com/55107172/145399226-cfc1cc9e-8e4b-41ea-855e-e54f7ab7b7e4.PNG)
 Kuva 9. Esimerkkejä C++-luokista, jotka luon yleensä suoraan projektin alussa.
 
 Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Component” mainittu Omistaja-Actor on pelihahmon PlayerState-luokka ja Avatar-Actor on pelihahmon Character-luokka. Tämä tarkoittaa, että ASC tulee elämään pelihahmon PlayerState-luokassa.
