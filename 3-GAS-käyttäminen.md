@@ -25,17 +25,27 @@ Kuva 9. Esimerkkejä C++-luokista, jotka luon yleensä suoraan projektin alussa.
 
 Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Component” mainittu Omistaja-Actor on pelihahmon PlayerState-luokka ja Avatar-Actor on pelihahmon Character-luokka. Tämä tarkoittaa, että ASC tulee elämään pelihahmon PlayerState-luokassa.
 
-1. Ensiksi peritään PlayerState-luokassa ”AbilitySystemInterface”-luokka ja luodaan konstruktori (kuva 10).
+1. Ensiksi peritään CharacterBase-luokkassa AbilitySystemInterface-luokka ja luomme konstruktorin (kuva 10).
+
+![save](https://user-images.githubusercontent.com/55107172/145400699-bb908646-742e-4ef6-a804-9a86bc5c2a50.PNG)
+Kuva 10. CharacterBase.h.
+
+2. Seuraavaksi implementoidaan IAbilitySystemInterface ja luodaan TweakObj-osoitin luotuun ASC-komponenttiin (kuva 11).
+
+![characterbase2](https://user-images.githubusercontent.com/55107172/145400974-1455baab-6d8f-489a-b742-ad3b29136d03.PNG)
+Kuva 11. CharacterBase.h // Osoitin ja implementointi ASC_lle.
+
+2. Seuraavaksi tehdään samanlainen lisäys PlayerState-luokassa, eli peritään ”AbilitySystemInterface”-luokka ja luodaan konstruktori (kuva 12).
 
 ![1playerstate](https://user-images.githubusercontent.com/55107172/145387751-e4ca2528-0087-4e58-aeb8-9c14d1c70e30.PNG)
-Kuva 10. PlayerStateBase.h
+Kuva 12. PlayerStateBase.h
 
 
-2. Seuraavaksi implementoidaan IAbilitySystemInterface ja luodaan osoitin luotuun ASC-komponenttiin (kuva 11).
+3. Seuraavaksi implementoidaan IAbilitySystemInterface ja luodaan osoitin luotuun ASC-komponenttiin (kuva 13).
 
 
 ![implementpointertoasc](https://user-images.githubusercontent.com/55107172/145388255-ae01f366-30ad-45bf-a535-6337183d0232.PNG)
-Kuva 11. PlayerStateBase.h
+Kuva 13. PlayerStateBase.h
 
 3. Koska ASC on komponentti, pitää se luoda konstruktorissa.
 ASC luodaan normaalisti Omistaja-Actorin luokassa, joka tässä tapauksessa on PlayerState-luokka (kuva 14). (Tranek 2021, 4.1.2.)
