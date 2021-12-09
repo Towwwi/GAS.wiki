@@ -15,13 +15,15 @@ Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen t
 ![Kuva8](https://user-images.githubusercontent.com/55107172/144236763-1a2b7448-9c1a-4e7b-be60-5782bade995d.png)
 Kuva 8. ”Private Dependency Modules”
 
+### 3.1	ASC-komponentin alustaminen
+
 Seuraavaksi pelihahmolle on annettava AbilitySystemComponent (ASC)-komponentti. Komponentin kuvaus ja idea lukee kohdassa ”6.1 Ability System Component” ja tässä osioissa asennamme sen vain valmiiksi käyttöön.
 Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voi-daan asettaa. Seuraavaksi luodaan myös uusi C++-luokka ASC:lle (kuva 9). UE4 saattaa ilmoittaa tässä vaiheessa ongelmasta, eikä ASC näy luokissa. Tämä ilmenee vanhemmilla UE4 versioilla ja korjaantuu seuraavan vaiheen jälkeen.
 
 ![Kuva9](https://user-images.githubusercontent.com/55107172/144237291-4db53ae7-d034-4af6-bc50-c335b829d0dc.png)
 Kuva 9. Esimerkkejä C++-luokista, jotka luon yleensä suoraan projektin alussa.
 
-Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Component” mainittu Omistaja-Actor on pelihahmon PlayerState-luokka ja Ava-tar-Actor on pelihahmon Character-luokka. Tämä tarkoittaa, että ASC tulee elämään pelihahmon PlayerState-luokassa.
+Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Component” mainittu Omistaja-Actor on pelihahmon PlayerState-luokka ja Avatar-Actor on pelihahmon Character-luokka. Tämä tarkoittaa, että ASC tulee elämään pelihahmon PlayerState-luokassa.
 
 1. Ensiksi peritään PlayerState-luokassa ”AbilitySystemInterface”-luokka ja luodaan konstruktori (kuva 10).
 
