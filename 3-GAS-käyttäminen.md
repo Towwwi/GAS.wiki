@@ -69,7 +69,7 @@ Asiakkaan alustus tehdään pelihahmon ”OnRep_PlayerState”-funktiossa (täm�
 Kuva 16. PlayerController-luokassa suoritettava ASC:n alustus OnPossess-funktiossa.
 
 ![Kuva17](https://user-images.githubusercontent.com/55107172/144237125-227ec8ef-bce9-4238-94ec-1dce7953bbfd.png)
-Kuva 17. Character-luokassa suoritettava ASC:n alustus OnRep_PlayerState-funktiossa.
+Kuva 17. HeroCharacter.h // Character-luokassa suoritettava ASC:n alustus OnRep_PlayerState-funktiossa.
 
 
 Nyt pelihahmolla on käytössä ASC ja se on valmis GAS:n työkalujen käyttöön.
