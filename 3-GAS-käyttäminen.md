@@ -56,20 +56,21 @@ Kuva 14. Nyt kun PlayerState-luokka syntyy, se luo ASC:n ja laittaa sen replikoi
 
 
 4. Seuraavaksi PlayerState-luokan konstruktorissa määritellään vielä Replikaatiotapa ja verkonpäivitystaajuus moninpelia varten.
-PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nos-tamme sen samaan kuin Character-luokassa (kuva 15). (Tranek 2021, 4.1.2.)
+PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nostamme sen samaan kuin Character-luokassa (kuva 15). (Tranek 2021, 4.1.2.)
 
 
 ![Kuva15](https://user-images.githubusercontent.com/55107172/144237179-76637502-0a34-4ead-bdcf-095e91f1d711.png)
 Kuva 15. PlayerStateBase.cpp
 
+
 5. ASC pitää alustaa Omistaja-Actorissa, eli tässä tapauksessa PlayerState-luokassa, kuin myös Avatar-Actorissa eli tässä tapauksessa pelihahmon Character-luokassa serverillä sekä asiakalla (Server and Client). Serverin alustus tehdään, kun pelihahmo saa käyttöön PlayerController-luokan (kuva 16).
 Asiakkaan alustus tehdään pelihahmon ”OnRep_PlayerState”-funktiossa (tämän voi jättää välistä yksinpeleissä) (kuva 17). (Tranek 2021, 4.1.2.)
 
-![Kuva16](https://user-images.githubusercontent.com/55107172/144237154-e4da113a-0999-4985-8c10-0a0c8c6f9d6a.png)
-Kuva 16. PlayerController-luokassa suoritettava ASC:n alustus OnPossess-funktiossa.
+![image](https://user-images.githubusercontent.com/55107172/145403255-2a423e29-69eb-4ee1-b3c0-a7306d755f26.png)
+Kuva 16. HeroCharacter.cpp // Serverin alustus tehdään PossessedBy-funktiossa.
 
 ![Kuva17](https://user-images.githubusercontent.com/55107172/144237125-227ec8ef-bce9-4238-94ec-1dce7953bbfd.png)
-Kuva 17. HeroCharacter.h // Character-luokassa suoritettava ASC:n alustus OnRep_PlayerState-funktiossa.
+Kuva 17. HeroCharacter.cpp // Character-luokassa suoritettava ASC:n alustus OnRep_PlayerState-funktiossa.
 
 
 Nyt pelihahmolla on käytössä ASC ja se on valmis GAS:n työkalujen käyttöön.
