@@ -1,3 +1,6 @@
+Tässä osiossa on tarkoitus toteuttaa pakollinen c++-ohjelmointi osuus. Tavoitteena on luoda perusluokat ohjelmointia varten, ottaa käyttöön ASC-komponentti ja AttributeSet-luokka pelihahmolle. Tämän osuuden sisältö ei useasti poikkea paljoa projektista riippumatta ja on pakollinen attribuuttien ja iskujen käyttöön.
+
+
 GAS ei automaattisesti ole käytössä pelimoottorissa. Se on ollut jo pitkään pelimoottorin koodeissa mutta siitä tehtiin erillinen liitännäinen vasta jälkeenpäin. Liitännäinen pitää laittaa päälle käyttääkseen GAS-ominaisuuksia.
 UE4 yläpalkissa kohta Settings -> Plugins -> etsi kohta ”Gameplay Abilities” (kuva 7).
 
