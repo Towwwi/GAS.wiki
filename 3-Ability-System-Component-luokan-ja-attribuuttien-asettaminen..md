@@ -9,7 +9,7 @@ Kuva 7. Aktivoitu GAS liitännäinen.
 
 Käynnistä nyt UE4 uudestaan ja näin GAS on aktivoitu käytettäväksi projektiin. (Epic Games, 2004–2021.)
 
-### 3.1	Pakollinen C++ osuus
+### 3.1	ASC:n luominen
 
 Seuraavaksi on tehtävä muokkauksia C++:n sisällä. Tämä toteutus on tehty ”Tranek’s GAS (2021)” dokumentaation kohdan ”3. Setting Up a Project Using GAS” ja ”4.1.2. Setup and Initialization” tavalla.
 
