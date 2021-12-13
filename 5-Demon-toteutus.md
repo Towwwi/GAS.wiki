@@ -1,0 +1,1 @@
+Tässä osiossa tuotetaan demo. Tavoitteena on saada luotua edellisessä osiossa kuvaama demo-projekti valmiiksi. Osiosta voi ottaa mallia omien toimintojen tekemiseen tai toteuttaa samanlainen projekti esimerkkejä seuraten.
