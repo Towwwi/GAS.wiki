@@ -35,19 +35,19 @@ Kuva 10. CharacterBase.h.
 ![characterbase2](https://user-images.githubusercontent.com/55107172/145400974-1455baab-6d8f-489a-b742-ad3b29136d03.PNG)
 Kuva 11. CharacterBase.h // Osoitin ja implementointi ASC_lle.
 
-2. Seuraavaksi tehdään samanlainen lisäys PlayerState-luokassa, eli peritään ”AbilitySystemInterface”-luokka ja luodaan konstruktori (kuva 12).
+3. Tehdään samanlainen lisäys PlayerState-luokassa, eli peritään ”AbilitySystemInterface”-luokka ja luodaan konstruktori (kuva 12).
 
 ![1playerstate](https://user-images.githubusercontent.com/55107172/145387751-e4ca2528-0087-4e58-aeb8-9c14d1c70e30.PNG)
 Kuva 12. PlayerStateBase.h
 
 
-3. Seuraavaksi implementoidaan IAbilitySystemInterface ja luodaan osoitin luotuun ASC-komponenttiin (kuva 13).
+4. Implementoidaan IAbilitySystemInterface ja luodaan osoitin luotuun ASC-komponenttiin (kuva 13).
 
 
 ![implementpointertoasc](https://user-images.githubusercontent.com/55107172/145388255-ae01f366-30ad-45bf-a535-6337183d0232.PNG)
 Kuva 13. PlayerStateBase.h
 
-3. Koska ASC on komponentti, pitää se luoda konstruktorissa.
+5. Koska ASC on komponentti, pitää se luoda konstruktorissa.
 ASC luodaan normaalisti Omistaja-Actorin luokassa, joka tässä tapauksessa on PlayerState-luokka (kuva 14). (Tranek 2021, 4.1.2.)
 
 
@@ -55,7 +55,7 @@ ASC luodaan normaalisti Omistaja-Actorin luokassa, joka tässä tapauksessa on P
 Kuva 14. PlayerStateBase.h // Nyt kun PlayerState-luokka syntyy, se luo ASC:n ja laittaa sen replikoitavaksi moninpelia varten.
 
 
-4. Seuraavaksi PlayerState-luokan konstruktorissa määritellään vielä Replikaatiotapa ja verkonpäivitystaajuus moninpelia varten.
+6. Seuraavaksi PlayerState-luokan konstruktorissa määritellään vielä Replikaatiotapa ja verkonpäivitystaajuus moninpelia varten.
 PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nostamme sen samaan kuin Character-luokassa (kuva 15). (Tranek 2021, 4.1.2.)
 
 
@@ -63,8 +63,8 @@ PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nostamme 
 Kuva 15. PlayerStateBase.cpp
 
 
-5. ASC pitää alustaa Omistaja-Actorissa, eli tässä tapauksessa PlayerState-luokassa, kuin myös Avatar-Actorissa eli tässä tapauksessa pelihahmon Character-luokassa serverillä sekä asiakalla (Server and Client). Serverin alustus tehdään, kun pelihahmo saa käyttöön PlayerController-luokan (kuva 16).
-Asiakkaan alustus tehdään pelihahmon ”OnRep_PlayerState”-funktiossa (tämän voi jättää välistä yksinpeleissä) (kuva 17). (Tranek 2021, 4.1.2.)
+7. ASC pitää alustaa Omistaja-Actorissa, eli tässä tapauksessa PlayerState-luokassa, kuin myös Avatar-Actorissa eli tässä tapauksessa pelihahmon Character-luokassa serverillä sekä asiakalla (Server and Client). Serverin alustus tehdään, kun pelihahmo saa käyttöön PlayerController-luokan (kuva 16).
+Asiakkaan alustus tehdään pelihahmon OnRep_PlayerState-funktiossa (tämän voi jättää välistä yksinpeleissä) (kuva 17). (Tranek 2021, 4.1.2.)
 
 ![image](https://user-images.githubusercontent.com/55107172/145403255-2a423e29-69eb-4ee1-b3c0-a7306d755f26.png)
 Kuva 16. HeroCharacter.cpp // Serverin alustus tehdään PossessedBy-funktiossa.
@@ -85,7 +85,7 @@ Kuva 18. Luodaan uusi AttributeSet C++-luokka.
 1. AttributeSettiin kannattaa aluksi määritellä pari valmista macroa (Kuva19). Tämä automaattisesti luo "Getter" ja "Setter"-functiot attribuuteille.
 
 ![attribtemacro](https://user-images.githubusercontent.com/55107172/145461516-ec3d3d81-2a28-4baf-9a5b-49767926c87e.PNG)
-Kuva 19.  AttributeSetBase.h Macrot
+Kuva 19.  AttributeSetBase.h // Macrot
 
 2. Seuraavaksi ylikirjoitetaan kolme funktiota (Kuva 20):
 
@@ -94,18 +94,18 @@ Kuva 19.  AttributeSetBase.h Macrot
 - GetLifetimeReplicatedProps.
 
 ![attributeoverride](https://user-images.githubusercontent.com/55107172/145462890-57bf06b6-d6bb-4900-b0f8-adfff752c000.PNG)
-Kuva 20. Ylikirjoitetaan funktiot joita AttributeSet hyödyntää.
+Kuva 20. AttributeSetBase.h // Ylikirjoitetaan funktiot joita AttributeSet hyödyntää.
 
 3. Nyt luodaan ensimmäinen attribuutti: Health(elämäpisteet) sekä sille maksimi arvo jota pystyy myös muokkaamaan efekteillä, eli MaxHealth(Maksimielämäpisteet) (Kuva 21). Moninpeliä luodessa attribuuteille pitää tehdä myös OnRep-funktiot (Kuva 22). Jokainen attribuutti luodaan samalla tyylillä, ohjelmoijan pitää vain miettiä kuvaavat nimet attribuuteille, tarvitseeko ne maksimi arvoa ja pitääkö ne replikoida. Damage attribuutilla demossani ei ole maksimi arvoa ja se on olemassa vain serverillä, joten sitä ei tarvitse replikoida. Damage-attribuutti luodaan tässä tapauksessa yksinkertaisemmin (kuva 23).
 
 ![heathlandmaxhp](https://user-images.githubusercontent.com/55107172/145462935-b4757a3f-41f2-4847-b732-59546f63f61d.PNG)
-Kuva 21. Health ja MaxHealth attribuutit.
+Kuva 21. AttributeSetBase.h // Health ja MaxHealth attribuutit.
 
 ![hponreps](https://user-images.githubusercontent.com/55107172/145462953-e0c0a30a-dd47-4792-8397-97963e7a89c9.PNG)
-Kuva 22. OnRep-funktiot.
+Kuva 22. AttributeSetBase.h // OnRep-funktiot.
 
 ![damageattribute](https://user-images.githubusercontent.com/55107172/145462972-9324945a-b8d7-455c-9cf3-7b9677fd2c1b.PNG)
-Kuva 23. Damage-attribuutti.
+Kuva 23. AttributeSetBase.h // Damage-attribuutti.
 
 4. AttributeSetBase.h-tiedostosta löytyy nyt tarvittavat funktiot. Seuraavaksi AttributeSetBase.cpp tiedostossa pitää määritellä, mitä funktiot tekevät. Tällä hetkellä täytyy vain lisätä luodut attribuutit GetLifetimeReplicatedProps funktion sisään (Kuva 24) sekä täyttää OnRep-funtiot hyödyntäen luotua macroa (Kuva 25). Nämä kummatkin funktiot liittyvät moninpeliominaisuuksiin, joten käytän jokaisessa attribuutissa samoja määreitä. Tavoitellun demon kannalta ei ole tarvetta käyttää muita määreitä.
 
@@ -120,24 +120,24 @@ Kuva 25. AttributeSetBase.cpp // Jokainen replikoitava attribuutti tarvitsee sam
 AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenkään voi vielä käyttää koska ei ole yhtään hahmoa, jolla AttributeSet olisi käytössä. Attribuutit lisätään InstantGameplayEffect-efektillä, Epic Gamesin suosittelemalla toteutuksella (Kuva 26).
 
 ![20](https://user-images.githubusercontent.com/55107172/145834686-c434ee9d-4262-4035-b109-24f27df104ec.PNG)
-kuva 26.
+kuva 26. Myöhemmin luotava efekti AttributeSet-luokan lisäykseen.
 
-Luodaan PlayerStateBase-luokkaan osoitin ja Getter-funktio samalla tavalla kuin ASC:lle (Kuva 27).
+1. Luodaan PlayerStateBase-luokkaan osoitin ja Getter-funktio samalla tavalla kuin ASC:lle (Kuva 27).
 
 ![21](https://user-images.githubusercontent.com/55107172/145834699-dc40b5b1-2761-4457-a9e8-0b0aaa48e0fa.PNG)
 Kuva 27.
 
-Useasti muuttuville attribuuteille kannattaa luoda myös Getter-funktiot PlayerState-luokkaan esimerkiksi, "float GetHealth() const;" (Kuva 28).
+2. Useasti muuttuville attribuuteille kannattaa luoda myös Getter-funktiot PlayerState-luokkaan esimerkiksi, "float GetHealth() const;" (Kuva 28).
 
 ![22](https://user-images.githubusercontent.com/55107172/145835476-5372ecf5-d91a-4b92-a1a6-bc612565d4e6.PNG)
-Kuva 28.
+Kuva 28. PlayerStateBase.cpp // Getter-funktioiden toteutus
 
-AttributeSet:istä kannattaa tehdä myös SubObject PlayerState-luokan konstruktorissa(Kuva 29).
+3. AttributeSet:istä kannattaa tehdä myös SubObject PlayerState-luokan konstruktorissa(Kuva 29).
 
 ![23](https://user-images.githubusercontent.com/55107172/145836165-a32e3e82-e1d1-4a69-90a7-001944c31761.PNG)
 Kuva 29. PlayerState.cpp // Konstruktorissa luotu AttributeSet-SubObject.
 
-InitializeAttributes-funktio luodaan CharacterBase-luokkaan. Maailman kaikki liikkuvat olennot periytyvät Character-Base-luokasta ja nekin tarvitsevat attribuutteja, mahdollisesti kokonaan uuden AttributeSet luokan. CharacterBase-luokkaan tulee myös TweakObjectPtr-osoitin AttributeSetBase-luokkaan, SubClass-UGameplayEffect-luokasta ja Setter-funktiot elämäpisteille ja manalle. Setter-funktioita käytetään vain hahmon syntyessä (Kuva 30). CharacterBase-luokkaan luodaan myös Getter-funktiot(Kuva 31), joita aliluokat hyödyntävä esimerkiksi, "float GetHealth() const;".
+4. InitializeAttributes-funktio luodaan CharacterBase-luokkaan. Maailman kaikki liikkuvat olennot periytyvät Character-Base-luokasta ja nekin tarvitsevat attribuutteja, mahdollisesti kokonaan uuden AttributeSet luokan. CharacterBase-luokkaan tulee myös TweakObjectPtr-osoitin AttributeSetBase-luokkaan, SubClass-UGameplayEffect-luokasta ja Setter-funktiot elämäpisteille ja manalle. Setter-funktioita käytetään vain hahmon syntyessä (Kuva 30). CharacterBase-luokkaan luodaan myös Getter-funktiot(Kuva 31), joita aliluokat hyödyntävä esimerkiksi, "float GetHealth() const;".
 
 ![image](https://user-images.githubusercontent.com/55107172/145840690-1ddc63d3-76e5-4fc6-841c-67f6b4722bc3.png)
 Kuva 30. CharacterBase.h // Tarvittavat lisäykset CharacterBase-luokkaan.
@@ -146,12 +146,12 @@ Kuva 30. CharacterBase.h // Tarvittavat lisäykset CharacterBase-luokkaan.
 ![26](https://user-images.githubusercontent.com/55107172/145849618-208a8afd-aedc-475b-84e7-449aa5dbd118.PNG)
 Kuva 31. CharacterBase.cpp // Getterit.
 
-InitializeAttributes-funktiossa tarkistetaan onko Character-luokalla käytössä toimiva ASC-komponentti ja DefaultAttributes-luokka. Jos DefaultAttributes-luokka on käytässä, attribuutit voidaan asettaa (Kuva 33).
+5. InitializeAttributes-funktiossa tarkistetaan onko Character-luokalla käytössä toimiva ASC-komponentti ja DefaultAttributes-luokka. Jos DefaultAttributes-luokka on käytässä, attribuutit voidaan asettaa (Kuva 33).
 
 ![24](https://user-images.githubusercontent.com/55107172/145841608-904877b7-cb1d-48e7-8489-5322de2db754.PNG)
-Kuva 33. Attribuuttien asettaminen.
+Kuva 33. CharacterBase.cpp // Attribuuttien asettaminen.
 
-HeroCharacter-luokassa sijaitsevassa PosessedBy-funktion toteutuksessa, määritellään AttributeSet, kutsutaan InitializeAttributes-funktiota sekä laitetaan HeroCharacter-luokan elämäpisteet blueprintissä määriteltävään maksimielämäpiste määrään (Kuva 34). 
+6. HeroCharacter-luokassa sijaitsevassa PosessedBy-funktion toteutuksessa, määritellään AttributeSet, kutsutaan InitializeAttributes-funktiota sekä laitetaan HeroCharacter-luokan elämäpisteet blueprintissä määriteltävään maksimielämäpiste määrään (Kuva 34). 
 
 ![27](https://user-images.githubusercontent.com/55107172/145852433-6e5cb2ac-45a4-4431-baa8-45a4b5a7dc28.PNG)
 Kuva 34. HeroCharacter.cpp // Lisätään PosessedBy-funktioon tarvittavat muutokset.
