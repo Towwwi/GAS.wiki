@@ -78,7 +78,7 @@ Kuva 17. HeroCharacter.cpp // Character-luokassa suoritettava ASC:n alustus OnRe
 
 Nyt pelihahmolla on käytössä ASC ja se on valmis GAS:n työkalujen käyttöön.
 
-### 3.2	AttributeSet:n lisäys
+### 3.2	Attribuuttien luominen
 
 Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä tarkoittaa että hahmot tarvitsevat sen nimiset attribuutit ja attribuutit sijaitsevat AttributeSet-luokassa. Luodaan ensimmäisenä AttributeSet C++-luokka (Kuva18). Lisäksi kannattaa luoda attribuutti vahingon tuottamiselle, esimerkiksi Damage(vahinko).
 
@@ -118,7 +118,7 @@ Kuva 24. AttributeSetBase.cpp // Jokainen replikoitava attribuutti täytyy lisä
 ![17](https://user-images.githubusercontent.com/55107172/145827374-f33294d7-4e5f-4027-9e93-91e3b9f01be7.PNG)
 Kuva 25. AttributeSetBase.cpp // Jokainen replikoitava attribuutti tarvitsee samanlaisen funktion.
 
-### 3.3 AttributeSet:n antaminen
+### 3.3 AttributeSet-luokan alustaminen
 
 AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenkään voi vielä käyttää koska ei ole yhtään hahmoa, jolla AttributeSet olisi käytössä. Attribuutit lisätään InstantGameplayEffect-efektillä, Epic Gamesin suosittelemalla toteutuksella (Kuva 26).
 
