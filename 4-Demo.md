@@ -1,1 +1,1 @@
-Demo
+Tässä osiossa on tarkoitus käydä läpi luotavan demon tavoitteet ja toteutukset. Tavoitteena on saada käsitys millainen demosta olisi tavoitteena tulla ja mitä siinnä käydään/ei käydä läpi.
