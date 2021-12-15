@@ -220,7 +220,7 @@ Kuva 44.
 ![damage](https://user-images.githubusercontent.com/55107172/146166102-ef1f9f6e-22bc-4ba5-8896-8bc466ca9924.PNG)
 Kuva 45.
 
-Nyt pelihahmon attribuutti vähenee joka sekuntti, jos se on alueella (Kuva 46).
+Nyt pelihahmon attribuutti vähenee joka sekuntti, jos se on alueella (Kuva 46). Pelihahmolle ei tällä hetkellä ole määritelty minimiarvoa attribuuteille, joten elämäpisteet menevät negatiivisen puolelle ja jatkuu loputtomiin.
 
 ![hp](https://user-images.githubusercontent.com/55107172/146166370-e9fa02aa-9c22-4bfe-bf40-da8afb76e2f2.PNG)
 Kuva 46.
