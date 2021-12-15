@@ -1,0 +1,1 @@
+Tässä osiossa käydään läpi miten luodaan yksinkertainen kyky ja miten se annetaan pelihahmon käyttöön. Tavoitteena on luoda kyky joka lentää ilmassa ja tekee vahinkoa osuttuaan. Kyvyllä on myös rauhoittumisaika (Cooldown)-efekti, tunniste, vahinko määrä ja visuaalinen toteutus.
