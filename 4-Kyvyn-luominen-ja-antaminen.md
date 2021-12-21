@@ -91,3 +91,6 @@ void ACharacterBase::AddCharacterAbilities()
 
 ![50](https://user-images.githubusercontent.com/55107172/146950827-27043110-9c36-4648-997c-e4294dc79711.PNG)
 Kuva 51. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä
+
+
+### 4.3 Ensimmäinen kyky
