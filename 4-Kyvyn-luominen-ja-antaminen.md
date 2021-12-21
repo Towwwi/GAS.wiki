@@ -26,4 +26,68 @@ Kuva 49. GameplayAbilityBase.h
 ![49](https://user-images.githubusercontent.com/55107172/146438359-928171e3-2ca7-4621-82e5-688337459c89.PNG)
 Kuva 50. GameplayAbilityBase.cpp
 
-### 4.2 Ensimmäinen pelihahmon kyky
+### 4.2 Kykyjen antaminen hahmolle
+
+Jotta pelihahmo pystyy käyttämään kykyjä, pitää kyvyt ensiksi antaa hahmolle. Olipa kyseessä pelaajan hahmo tai tekoälyhahmo, ne eivät pysty kykyjä käynnistämään ilman että ne omistavat kyvyn. Koska tekoäly sekä pelaajan hahmot tarvitsevat kummatkin kykyjä, CharacterBase-luokassa täytyy olla funktio jolla kyky annetaan.
+
+1. Ensiksi lisätään ASCBase-luokkaan kaksi boolean-muuttujaa. Muuttujilla tarkistetaan onko hahmo saanut jo syntyessä annettavat kyvyt sekä mahdolliset syntyessä tapahtuvat efektit.
+
+```c++
+	bool CharacterAbilitiesGiven = false;
+	bool StartupEffectsApplied = false;
+```
+
+2. Luodaan CharacterBase-luokkaan taulukko joka sisältää GameplayAbilityBase-luokan kykyjä.
+
+```c++
+UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Abilities")
+TArray<TSubclassOf<class UGameplayAbilityBase>> CharacterAbilities;
+```
+3. Tässä vaiheessa voidaan myös määrittää kyvyille taso. Tällä hetkellä määritän sen arvoksi aina yksi.
+
+```c++
+UFUNCTION(BlueprintCallable, Category = "Abilities")
+virtual int32 GetAbilityLevel(EAbilityInputID AbilityID) const;
+```
+
+```c++
+int32 ACharacterBase::GetAbilityLevel(EAbilityInputID AbilityID) const
+{
+	return 1;
+}
+```
+
+4. Luodaan funktio joka käy läpi luodun CharacterAbilities-taulukon ja antaa kyvyn hahmon ASC:lle.
+
+```c++
+UPROPERTY(BlueprintReadOnly, EditAnywhere, Category = "Abilities")
+TArray<TSubclassOf<class UGameplayAbilityBase>> CharacterAbilities;
+```
+```c++
+	virtual void AddCharacterAbilities();
+```
+
+```c++
+// Grant abilities on server
+void ACharacterBase::AddCharacterAbilities()
+{
+
+	if (GetLocalRole() != ROLE_Authority || !AbilitySystemComponent.IsValid() || AbilitySystemComponent->CharacterAbilitiesGiven)
+	{
+		return;
+	}
+
+	for (TSubclassOf<UGameplayAbilityBase>& StartupAbility : CharacterAbilities)
+	{
+		AbilitySystemComponent->GiveAbility(
+		FGameplayAbilitySpec(StartupAbility, GetAbilityLevel(StartupAbility.GetDefaultObject()->AbilityID), static_cast<int32>(StartupAbility.GetDefaultObject()-			>AbilityInputID), this));
+	}
+
+	AbilitySystemComponent->CharacterAbilitiesGiven = true;
+}
+
+```
+5. Nyt HeroCharacter-Blueprintissä pystyy määrittelemään, mitkä kyvyt hahmolle annetaan syntyessä (Kuva 51). Tällä hetkellä ei kuitenkaan vielä ole luotu kykyä, minkä hahmo pystyisi aktivoimaan.
+
+![50](https://user-images.githubusercontent.com/55107172/146950827-27043110-9c36-4648-997c-e4294dc79711.PNG)
+Kuva 51. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä
