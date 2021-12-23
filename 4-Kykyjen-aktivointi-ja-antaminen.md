@@ -116,7 +116,7 @@ Kuva 51. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä
 6. HeroCharacter-luokan PosessedBy-funktiossa kutsutaan luotua AddCharacterAbilities-funktiota (Kuva 52).
 
 ![52](https://user-images.githubusercontent.com/55107172/147260740-ec0fc574-2064-4c59-953f-2b8834435c3f.PNG)
-Kuva 52 HeroCharacter.cpp // AddCharacterAbilities
+Kuva 52. HeroCharacter.cpp // AddCharacterAbilities
 
 
 ### 4.3 Ensimmäinen kyky
