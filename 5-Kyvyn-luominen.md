@@ -12,8 +12,9 @@ Kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbilityBase-lu
 
 Tällä hetkellä projektiili ei kuitenkaan vielä tuota vahinkoa.
 
-1. GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja.
+1. GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja (Kuva 53).
 
 ![51](https://user-images.githubusercontent.com/55107172/147260728-580a1c6c-ee65-4509-be60-64d5eb494bca.PNG)
+Kuva 53. BP_GameplayAbilityBase // GameplayAbilityBase-Blueprinttiin voi lisätä omia funktioita, mitä tarvitaan useammassa kyvyssä.
 
 
