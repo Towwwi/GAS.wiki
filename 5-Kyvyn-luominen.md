@@ -14,4 +14,6 @@ Tällä hetkellä projektiili ei kuitenkaan vielä tuota vahinkoa.
 
 1. GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja.
 
+![51](https://user-images.githubusercontent.com/55107172/147260728-580a1c6c-ee65-4509-be60-64d5eb494bca.PNG)
+
 
