@@ -26,6 +26,27 @@ Kuva 49. GameplayAbilityBase.h
 ![49](https://user-images.githubusercontent.com/55107172/146438359-928171e3-2ca7-4621-82e5-688337459c89.PNG)
 Kuva 50. GameplayAbilityBase.cpp
 
+5. HeroCharacter-luokkaan lisätään vielä funktio joka kytkee pelihahmolle ASC:n syötteet päälle. Tätä funktiota kutsutaan HeroCharacter-luokan OnPosessed-funktiossa sekä varmistamiseksi myös OnRep-funktiossa.
+
+```c++
+void BindASCInput();
+```
+
+```c++
+
+void AHeroCharacter::BindASCInput()
+{
+if (!bASCInputBound && AbilitySystemComponent.IsValid() && IsValid(InputComponent))
+{
+	AbilitySystemComponent->BindAbilityActivationToInputComponent(InputComponent, FGameplayAbilityInputBinds(FString("ConfirmTarget"),
+	FString("CancelTarget"), FString("EAbilityInputID"), static_cast<int32>(EAbilityInputID::Confirm), static_cast<int32>(EAbilityInputID::Cancel)));
+
+        bASCInputBound = true;
+}
+}
+
+```
+
 ### 4.2 Kykyjen antaminen hahmolle
 
 Jotta pelihahmo pystyy käyttämään kykyjä, pitää kyvyt ensiksi antaa hahmolle. Olipa kyseessä pelaajan hahmo tai tekoälyhahmo, ne eivät pysty kykyjä käynnistämään ilman että ne omistavat kyvyn. Koska tekoäly sekä pelaajan hahmot tarvitsevat kummatkin kykyjä, CharacterBase-luokassa täytyy olla funktio jolla kyky annetaan.
