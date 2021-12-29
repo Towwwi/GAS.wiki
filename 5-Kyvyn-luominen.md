@@ -60,7 +60,7 @@ Kuva 59. PROJ_Fireball
 ![57](https://user-images.githubusercontent.com/55107172/147583522-0548a539-a22f-445f-85b1-42d4c4785613.PNG)
 Kuva 60. GA_Fireball
 
-Kyky nyt on toiminnassa ja se toimii halutulla tavalla. Se ei vielä kuitenkaan aiheuta vahinkoa mutta se lisätään jatkossa. Jos kyky ei kuitenkaan toimi halutulla tavalla, kannattaa dokumentaatiosta kohta Debug.
+Kyky nyt on toiminnassa ja se toimii halutulla tavalla. Tällä hetkellä se ei kuitenkaan ole kovin näyttävä eikä se tuota vielä vahinkoa. Kyky toimii myös moninpelissä, mutta se ei ole sille optimaalinen. Moninpelissä olisi suositeltavaa että vain serveri luo projektiilin ja kukaan muu ei sitä näe. Muille näkyisi vain visuaalinen esitys joka kuvaa projektiilia mutta ei sisällä mitään peliin vaikuttavia toimintoja. Jos kyky ei kuitenkaan toimi halutulla tavalla, kannattaa katsoa dokumentaatiosta kohta Debug.
 
 ![63](https://user-images.githubusercontent.com/55107172/147585316-c4b1e933-0edc-4a0b-8f3a-cbcb58739f55.PNG)
 Kuva 61. Luodun GameplayAbility-luokan idea.
