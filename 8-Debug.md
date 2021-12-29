@@ -1,0 +1,1 @@
+Tässä osiossa katsotaan miten GAS:ia pystyy debuggaamaan. Tavoitteena on oppia tunnistamaan GAS:in ongelmia ja käyttää hyväksi debuggeria.
