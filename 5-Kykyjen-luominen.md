@@ -24,7 +24,7 @@ CUE = GameplayCue
 ![U54](https://user-images.githubusercontent.com/55107172/148220537-a237a638-c219-413c-bf4b-62f176a56193.PNG)
 Kuva 54. GA_HealthRegen
 
-3. Seuraavaksi määritellään minkä animaation kyvyn käyttäjä toteuttaa. PlayMontageAndWait-funktiolla toteutetaan animaation käynnistys ja siinnä myös määrittellään mitä sen jälkeen tapahtuu. Kykyjen käyttämisessä on tärkeä tietää milloin kyky lopetetaan ja millon sitä ei saa vielä lopettaa. Kyky ei saa jäädä missään tapauksessa elämään, vaan sen on aina sammuttava jos sitä haluaa käyttää uusiksi. Suurimmissa osissa tämä tarkoittaa että kaikki PlayMontageAndWait-funktion OnTapahtuma-funktiot päätetään EndAbility-funktioon (Kuva 55).
+3. Seuraavaksi määritellään minkä animaation kyvyn käyttäjä toteuttaa. PlayMontageAndWait-funktiolla toteutetaan animaation käynnistys ja siinnä myös määrittellään mitä sen jälkeen tapahtuu. Kykyjen käyttämisessä on tärkeä tietää milloin kyky lopetetaan ja millon sitä ei saa vielä lopettaa. Kyky ei saa jäädä missään tapauksessa elämään, vaan sen on aina sammuttava jos sitä haluaa käyttää uusiksi. Suurimmissa osissa tämä tarkoittaa että kaikki PlayMontageAndWait-funktion OnTapahtuma-funktiot päätetään EndAbility-funktioon (Kuva 55). Tässä vaiheessa kannattaa luoda AnimationMontage-luokka jonka voi väliaikaisesti laittaa käyttöön kyvyille. Jos animaatiota ei ole asetettu ei myöskään voi määritellä sen OnTapahtuma-funktioita.
 
 ![U55](https://user-images.githubusercontent.com/55107172/148221054-f69e35c6-5ce0-4cff-945e-9c0da0affbf2.PNG)
 Kuva 55. GA_HeathRegen
@@ -103,12 +103,12 @@ Seuraava kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbili
 
 Tällä hetkellä projektiili ei kuitenkaan vielä tuota vahinkoa.
 
-3. Kyvyissä on aina kaksi valmista Event-funktiota käytettävänä. ActivateAbility-funktioon määritellään mitä tapahtuu kun kyky aktivoidaan ja OnEndAbility-funktiossa voi määritellä mitä tapahtuu kun kyky lähtee pois käytöstä tai loppuu. Kyvyn alussa voi kutsua äsken luomaamme GetPlayerCharacter-funktiota ja tarkistaa CommitAbility-funktiolla voiko kykyä käynnistää, jos ei niin kyky on lopetettava (Kuva 54).
+3. Otetaan kyvyn omistaja muistiin ja tarkistetaan pystyykö kykyä aktivoimaan (Kuva 68).
 
 ![53](https://user-images.githubusercontent.com/55107172/147578006-6401a886-7273-4e72-85a0-76947365f4c8.PNG)
-Kuva 54. GA_Fireball
+Kuva 68. GA_Fireball
 
-4. Seuraavaksi määritellään minkä animaation kyvyn käyttäjä toteuttaa. PlayMontageAndWait-funktiolla toteutetaan animaation käynnistys ja siinnä myös määrittellään mitä sen jälkeen tapahtuu. Kykyjen käyttämisessä on tärkeä tietää milloin kyky lopetetaan ja millon sitä ei saa vielä lopettaa. Kyky ei saa jäädä missään tapauksessa elämään, vaan sen on aina sammuttava jos sitä haluaa käyttää uusiksi. Suurimmissa osissa tämä tarkoittaa että kaikki PlayMontageAndWait-funktion OnTapahtuma-funktiot päätetään EndAbility-funktioon (Kuva 55). Tässä vaiheessa kannattaa luoda AnimationMontage-luokka jonka voi väliaikaisesti laittaa käyttöön kyvyille. Jos animaatiota ei ole asetettu ei myöskään voi määritellä sen OnTapahtuma-funktioita.
+4. Toistetaan 
 
 5. Tässä kyvyssä synnytetään projektiili, joka on erillinen luokkansa. Projektiili luodaan SpawnActorFromClass-funktiolla. Funktiossa määritellään luotava luokka, miten päin se syntyy maailmaan, törmäys-asetuksia sekä omistaja ja Instigator-luokka. Projektiili luodaan kohdassa kuusi joten Class-funktion voi vielä jättää tyhjäksi. Omistaja ja Instigator-luokka on GetPlayerCharacter-funktiolla saatu HeroCharacter-luokka. HeroCharacter-luokasta voi myös ottaa GetActorTransform-funktiolla arvon projektiilin SpawnTransform-muuttujaan (Kuva 55).
 
