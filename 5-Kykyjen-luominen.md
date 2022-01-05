@@ -2,8 +2,20 @@ Tässä osiossa luodaan ensimmäinen kyky ja tarkastellaan sen toimintaperiaatte
 
 ### Ensimmäinen kyky
 
+GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja (Kuva 53).
+
+![51](https://user-images.githubusercontent.com/55107172/147260728-580a1c6c-ee65-4509-be60-64d5eb494bca.PNG)
+Kuva 53. BP_GameplayAbilityBase // GameplayAbilityBase-Blueprinttiin voi lisätä omia funktioita, mitä tarvitaan useammassa kyvyssä.
+
+Tällä hetkellä GameplayAbilityBase-luokka on riittävä käytettäväksi ja nyt täytyy luoda luokka kyvylle, joka periytyy GameplayAbilityBase-luokasta. 
 Ensimmäinen kyky on nimeltään HealthRegen. Kyky lisää käyttäjälleen valitunmäärän elämäpisteitä, tekee animaation ja luo halutun partikkeli-efektin visualisoimaan kykyä.
 Kyky koostuu viidestä luokasta, GameplayAblityBase-luokka, kolme GameplayEffect-luokkaa sekä GameplayCue-luokka. Luokat kannattaa selkeyden vuoksi nimetä kuvaavaksi. Itse nimeän GameplayAbility-luokat näin: GA_KyvynNimi. GameplayEffect-luokat ja GameplayCue-luokat nimetään samaa periaatetta käyttäen: GE_EfektinNimi, GE_EfektinNimiCost, CUE_HealthRegen.
+
+GA = GameplayAbility
+
+GE = GameplayEffect
+
+CUE = GameplayCue
 
 1. Aluksi luodaan kyky-luokka (GA_HealthRegen) ja kyvylle efekti-luokka (GE_HealthRegen).
 
@@ -90,14 +102,6 @@ Seuraava kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbili
 - Tarkastetaan mihin projektiili osuu ja hävitetään se.
 
 Tällä hetkellä projektiili ei kuitenkaan vielä tuota vahinkoa.
-
-1. GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja (Kuva 53).
-
-![51](https://user-images.githubusercontent.com/55107172/147260728-580a1c6c-ee65-4509-be60-64d5eb494bca.PNG)
-Kuva 53. BP_GameplayAbilityBase // GameplayAbilityBase-Blueprinttiin voi lisätä omia funktioita, mitä tarvitaan useammassa kyvyssä.
-
-
-2. Tällä hetkellä GameplayAbilityBase-luokka on riittävä käytettäväksi ja nyt täytyy luoda luokka kyvylle, joka periytyy GameplayAbilityBase-luokasta. Kyvyt nimetään yleensä tyylillä "GA_KyvynNimi" ja efektit "GE_EfektinNimi". GA tarkoittaa GameplayAbility ja GE GameplayEffect.
 
 3. Kyvyissä on aina kaksi valmista Event-funktiota käytettävänä. ActivateAbility-funktioon määritellään mitä tapahtuu kun kyky aktivoidaan ja OnEndAbility-funktiossa voi määritellä mitä tapahtuu kun kyky lähtee pois käytöstä tai loppuu. Kyvyn alussa voi kutsua äsken luomaamme GetPlayerCharacter-funktiota ja tarkistaa CommitAbility-funktiolla voiko kykyä käynnistää, jos ei niin kyky on lopetettava (Kuva 54).
 
