@@ -1,6 +1,6 @@
 Tässä osiossa luodaan ensimmäinen kyky ja tarkastellaan sen toimintaperiaatteita sekä mitä kyky pitää sisällään. Tavoitteena on luoda pelihahmolle kyky joka aktivoituu valitun näppäimen painamisesta.
 
-### Oikeasti ensimmäinen kyky
+### Ensimmäinen kyky
 
 Ensimmäinen kyky on nimeltään HealthRegen. Kyky lisää käyttäjälleen valitunmäärän elämäpisteitä, tekee animaation ja luo halutun partikkeli-efektin visualisoimaan kykyä.
 Kyky koostuu viidestä luokasta, GameplayAblityBase-luokka, kolme GameplayEffect-luokkaa sekä GameplayCue-luokka. Luokat kannattaa selkeyden vuoksi nimetä kuvaavaksi. Itse nimeän GameplayAbility-luokat näin: GA_KyvynNimi. GameplayEffect-luokat ja GameplayCue-luokat nimetään samaa periaatetta käyttäen: GE_EfektinNimi, GE_EfektinNimiCost, CUE_HealthRegen.
@@ -79,9 +79,9 @@ Kuva 66. CUE_HealthRegen
 ![U66](https://user-images.githubusercontent.com/55107172/148232944-8d912e9c-b992-46ca-b5ee-2eff1dcf5be7.PNG)
 Kuva 67. GE_HealthRegen
 
-### 5.1 Ensimmäinen kyky
+### 5.1 Vaativampi kyky
 
-Kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbilityBase-luokasta ja sen elinkaari on tämä:
+Seuraava kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbilityBase-luokasta ja sen elinkaari on tämä:
 
 - Tarkistetaan kyvyn omistaja.
 - Tarkistetaan että kyky voi käynnistyä.
