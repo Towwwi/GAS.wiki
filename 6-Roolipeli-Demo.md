@@ -1,6 +1,6 @@
 Tässä osiossa on tarkoitus käydä läpi luotavan demon tavoitteet ja toteutukset. Tavoitteena on saada käsitys millainen demosta olisi tavoitteena tulla ja mitä siinnä käydään/ei käydä läpi.
 
-## Demo kuvaus
+## 6.1 Roolipeli-demo kuvaus
 
 Roolipeli-Demo on erillinen projekti missä toteutan pelattavan pelin hyödyntäen GAS-liitännäistä. Tavoitteena on jatkaa luotua GAS-pohjaa eteenpäin ja tarkastella miten siitä voi luoda pelattavan pelin. Teemana on keskiaikaan sijoittuva roolipeli jossa on taikuutta ja fantasia-olentoja. Käytän projektissa ilmaisia ja maksettuja animaatioita ja malleja, joten sitä ei saa jakaa. Näytän kuitenkin pelimekaniikkojen idean ja niiden toteutukset. 
 Valmiista demosta tulee Youtube-video, josta näkee sen toimintoja. Pelistä ei ole tarkoitus tulla valmis, vaan ideana on näyttää miten GAS:n käyttöä voisi jatkaa pelin toteuttamiseen. Toiminnot on suunniteltu moninpelille, mutta moninpeli-toteutukset eivät ole optimaalisia, eivätkä valmiita julkaistavaksi.
