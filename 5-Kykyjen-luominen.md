@@ -1,6 +1,6 @@
 Tässä osiossa luodaan ensimmäinen kyky ja tarkastellaan sen toimintaperiaatteita sekä mitä kyky pitää sisällään. Tavoitteena on luoda pelihahmolle kyky joka aktivoituu valitun näppäimen painamisesta.
 
-### Ensimmäinen kyky
+## 5.1 Ensimmäinen kyky
 
 GameplayAbilityBase-luokasta kannattaa luoda Blueprint. Blueprinttiin lisätään ensimmäinen funktio jolla otetaan muistiin kyvyn omistaja (Kuva 53).
 
@@ -91,7 +91,7 @@ Kuva 66. CUE_HealthRegen
 ![U66](https://user-images.githubusercontent.com/55107172/148232944-8d912e9c-b992-46ca-b5ee-2eff1dcf5be7.PNG)
 Kuva 67. GE_HealthRegen
 
-### 5.1 Vaativampi kyky
+## 5.2 Vaativampi kyky
 
 Seuraava kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbilityBase-luokasta ja sen elinkaari on tämä:
 
