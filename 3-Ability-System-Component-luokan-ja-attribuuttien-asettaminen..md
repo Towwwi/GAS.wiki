@@ -9,7 +9,7 @@ Kuva 7. Aktivoitu GAS liitännäinen.
 
 Käynnistä nyt UE4 uudestaan ja näin GAS on aktivoitu käytettäväksi projektiin. (Epic Games, 2004–2021.)
 
-### 3.1	ASC-komponentin luominen
+## 3.1	ASC-komponentin luominen
 
 Seuraavaksi on tehtävä muokkauksia C++:n sisällä. Tämä toteutus on tehty ”Tranek’s GAS (2021)” dokumentaation kohdan ”3. Setting Up a Project Using GAS” ja ”4.1.2. Setup and Initialization” tavalla.
 
@@ -18,7 +18,7 @@ Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen t
 ![Kuva8](https://user-images.githubusercontent.com/55107172/144236763-1a2b7448-9c1a-4e7b-be60-5782bade995d.png)
 Kuva 8. ”Private Dependency Modules”
 
-### 3.1	ASC-komponentin alustaminen
+## 3.1	ASC-komponentin alustaminen
 
 Seuraavaksi pelihahmolle on annettava AbilitySystemComponent (ASC)-komponentti. Komponentin kuvaus ja idea lukee kohdassa ”6.1 Ability System Component” ja tässä osioissa asennamme sen vain valmiiksi käyttöön.
 Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voi-daan asettaa. Seuraavaksi luodaan myös uusi C++-luokka ASC:lle (kuva 9). UE4 saattaa ilmoittaa tässä vaiheessa ongelmasta, eikä ASC näy luokissa. Tämä ilmenee vanhemmilla UE4 versioilla ja korjaantuu seuraavan vaiheen jälkeen.
@@ -78,7 +78,7 @@ Kuva 17. HeroCharacter.cpp // Character-luokassa suoritettava ASC:n alustus OnRe
 
 Nyt pelihahmolla on käytössä ASC ja se on valmis GAS:n työkalujen käyttöön.
 
-### 3.2	Attribuuttien luominen
+## 3.2	Attribuuttien luominen
 
 Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä tarkoittaa että hahmot tarvitsevat sen nimiset attribuutit ja attribuutit sijaitsevat AttributeSet-luokassa. Luodaan ensimmäisenä AttributeSet C++-luokka (Kuva18). Lisäksi kannattaa luoda attribuutti vahingon tuottamiselle, esimerkiksi Damage(vahinko).
 
@@ -118,7 +118,7 @@ Kuva 24. AttributeSetBase.cpp // Jokainen replikoitava attribuutti täytyy lisä
 ![17](https://user-images.githubusercontent.com/55107172/145827374-f33294d7-4e5f-4027-9e93-91e3b9f01be7.PNG)
 Kuva 25. AttributeSetBase.cpp // Jokainen replikoitava attribuutti tarvitsee samanlaisen funktion.
 
-### 3.3 AttributeSet-luokan alustaminen
+## 3.3 AttributeSet-luokan alustaminen
 
 AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenkään voi vielä käyttää koska ei ole yhtään hahmoa, jolla AttributeSet olisi käytössä. Attribuutit lisätään InstantGameplayEffect-efektillä, Epic Gamesin suosittelemalla toteutuksella (Kuva 26).
 
@@ -179,7 +179,7 @@ Nyt pelin käynnistäessä voi kirjoittaa konsoliin "showdebug abilitysystem", j
 ![30](https://user-images.githubusercontent.com/55107172/146147822-3c03155e-6978-46e6-80b2-b9b5c3ea0cb9.PNG)
 Kuva 38. Pelinsisäinen GAS-debugger.
 
-### 3.3 Attribuuttien muuttaminen pelin sisällä
+## 3.3 Attribuuttien muuttaminen pelin sisällä
 
 Tällä hetkellä projektissa on käytössä attribuutteja, mutta mikään ei muuta niitä. Tavoitteena on luoda alusta, jossa seistäessä pelihahmo ottaa vahinkoa joka sekuntti. Actor-tyyppinen Blueprint on sopivat tälläiselle alustalle. Actor tarvitsee myös BoxCollision-alueen, joka tarkistaa mitä alustaan osuu sekä Plane-muodon visualisoimaan aluetta.
 
