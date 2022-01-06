@@ -1,6 +1,6 @@
 Tässä osiossa käydään läpi miten luodaan yksinkertainen kyky ja miten se annetaan pelihahmon käyttöön. Tavoitteena on luoda kyky joka lentää ilmassa ja tekee vahinkoa osuttuaan. Kyvyllä on myös rauhoittumisaika (Cooldown)-efekti, tunniste, vahinko määrä ja visuaalinen toteutus.
 
-### 4.1 Pelihahmon kykyjen aktivoiminen
+## 4.1 Pelihahmon kykyjen aktivoiminen
 
 Kyvyistä ja iskuista ei ole paljoa iloa, jos niitä ei pysty aktivoimaan. Demossa kyvyt tullaan aktivoimaan näppäimistön sekä hiiren painikkeilla.
 
@@ -47,7 +47,7 @@ if (!bASCInputBound && AbilitySystemComponent.IsValid() && IsValid(InputComponen
 
 ```
 
-### 4.2 Kykyjen antaminen hahmolle
+## 4.2 Kykyjen antaminen hahmolle
 
 Jotta pelihahmo pystyy käyttämään kykyjä, pitää kyvyt ensiksi antaa hahmolle. Olipa kyseessä pelaajan hahmo tai tekoälyhahmo, ne eivät pysty kykyjä käynnistämään ilman että ne omistavat kyvyn. Koska tekoäly sekä pelaajan hahmot tarvitsevat kummatkin kykyjä, CharacterBase-luokassa täytyy olla funktio jolla kyky annetaan.
 
@@ -117,6 +117,3 @@ Kuva 51. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä
 
 ![52](https://user-images.githubusercontent.com/55107172/147260740-ec0fc574-2064-4c59-953f-2b8834435c3f.PNG)
 Kuva 52. HeroCharacter.cpp // AddCharacterAbilities
-
-
-### 4.3 Ensimmäinen kyky
