@@ -472,17 +472,26 @@ Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän
 
 1. Nyt kannattaa viimeistään luoda EnemyCharacterBase-luokasta Blueprint. Blueprintin sisällä on tuttu Details-näkymä, joka pitää sisällään samanlaisen tavan lisätä AttributeSet-luokka efektillä ja uusia kykyjä kuin HeroCharacter-luokassa on lisätty. Details-näkymässä voi myös määritellä AIController-luokan joka tehdään seuraavaksi. Aluksi teen viholliselle vain liikkumis-ominaisuuden johon tarvitaan AIController-luokka, Blackboard-luokka, BehaviorTree-luokka ja BTTask-luokka (kuva 87). 
 
-Kuva 87. Tekoälyyn tarvittavat luokat (AI1 ja AI1_2)
+![ai1r](https://user-images.githubusercontent.com/55107172/149536025-cb6d4c95-33c7-4844-a017-928747358a4e.PNG)
+Kuva 87. Tekoälyyn tarvittavat luokat
 
 2. Otetaan luotu BehaviorTree-luokka sekä BlackBoard-luokka käyttöön(kuva 88).
 
+![ai2](https://user-images.githubusercontent.com/55107172/149536098-eac86e3b-cd77-4fac-8fce-4fdd8f69fd9a.PNG)
 Kuva 88. AIC_EnemyBase
 
 3. BlackBoard-luokassa lisätään kaksi avainta, MoveToLocation-vektori ja Target-objekti (kuva 89).
 
+![ai3](https://user-images.githubusercontent.com/55107172/149536133-24b3da28-5e50-4363-911c-9367ee4a93da.PNG)
 Kuva 89. BB_EnemyBase
 
-4. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa. Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla
+4. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 90). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
+
+![ai4](https://user-images.githubusercontent.com/55107172/149536290-0f310169-f48d-4524-9db2-6a80decf266b.PNG)
+Kuva 90. BTTask_FindRoamingLocation
+
+![ai5](https://user-images.githubusercontent.com/55107172/149536354-f2fae6de-f094-4c6b-a4e6-061236f22fe3.PNG)
+Kuva 91. BTTask_FindRoamingLocation
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
