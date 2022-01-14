@@ -333,6 +333,12 @@ Kuva 82. UI_HeroCharacter
 ![71](https://user-images.githubusercontent.com/55107172/148734699-4a7bc663-5ebd-41e0-b1ed-41f5f5ab41e7.PNG)
 Kuva 83. BP_HeroPlayerController
 
+### 7.1.1 Kykyjen visualisointi käyttöliittymässä
+
+Kyvyt täytyy olla merkitty käyttöliittymään selkeyden ja pelaajan auttamisen vuoksi. Kyvyt kovakoodataan projektissa niiden omille paikoilleen ja niiden visualisoimiseen käytetään nopeasti itsetehtyjä ikoneja. Kunnollisen käyttöliittymän suunnittelu vaatii työtä ja aikaa, joten tässä vaiheessa kykyjen ikonien ja Cooldown-efektin näyttäminen ikoneissa riittää. Toteutus luodaan mahdollisimman yksinkertaisesti.
+
+
+
 ## 7.2 Viholliset
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
