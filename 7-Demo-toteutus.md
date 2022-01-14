@@ -457,6 +457,33 @@ void AEnemyCharacterBase::HealthChanged(const FOnAttributeChangeData& Data)
 ```
 Nyt pääluokka on valmis ja siitä voi luoda Blueprintin.
 
+### 7.2.2 Vihollisten tekoäly
+
+Vihollisilla on tarkoitus pystyä muutamaan asiaan demossa:
+
+- liikkua
+- hyökätä
+- käyttää eri kykyjä
+- vaihtaa hyökättävää kohdetta
+- taistella
+- kuolla
+
+Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän esimerkin GAS:n käyttämisestä taistelusysteemiin.
+
+1. Nyt kannattaa viimeistään luoda EnemyCharacterBase-luokasta Blueprint. Blueprintin sisällä on tuttu Details-näkymä, joka pitää sisällään samanlaisen tavan lisätä AttributeSet-luokka efektillä ja uusia kykyjä kuin HeroCharacter-luokassa on lisätty. Details-näkymässä voi myös määritellä AIController-luokan joka tehdään seuraavaksi. Aluksi teen viholliselle vain liikkumis-ominaisuuden johon tarvitaan AIController-luokka, Blackboard-luokka, BehaviorTree-luokka ja BTTask-luokka (kuva 87). 
+
+Kuva 87. Tekoälyyn tarvittavat luokat (AI1 ja AI1_2)
+
+2. Otetaan luotu BehaviorTree-luokka sekä BlackBoard-luokka käyttöön(kuva 88).
+
+Kuva 88. AIC_EnemyBase
+
+3. BlackBoard-luokassa lisätään kaksi avainta, MoveToLocation-vektori ja Target-objekti (kuva 89).
+
+Kuva 89. BB_EnemyBase
+
+4. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa. Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla
+
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
 ## 7.4 Uudet funktiot
