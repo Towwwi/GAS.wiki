@@ -356,6 +356,107 @@ Nyt kun ASC:lla on Cooldown-tunniste, ikonit muuttuvat läpikuultaviksi. Kun Coo
 
 ## 7.2 Viholliset
 
+Viholliset oletettavasti ovat keskeinen osa roolipeliä, jossa taistellaan. Vihollisille kannattaa luoda oma pääluokka. Viholliset omistavat myös attribuutteja ja käyttävät kykyjä, joten niillä pitää olla myös ASC.
+
+### 7.2.1 EnemyCharacterBase-luokka
+
+1. Aluksi luodaan uusi C++-luokka, joka perityy CharacterBase-luokasta. Tämä on pääluokka kaikille vihollisille ja siitä luodaan myös Blueprint. Luokalle annetaan osoittimet ASC:en ja AttributeSetBase-luokkaan, BeginPlay-funktio, FDelegateHandle-rakenne ja HealthChanged-funktio.
+
+```c++
+UCLASS()
+class AEnemyCharacterBase : public ACharacterBase
+{
+	GENERATED_BODY()
+
+public:
+	AEnemyCharacterBase();
+
+protected:
+
+	// Actual hard pointer to AbilitySystemComponent
+	UPROPERTY()
+	class UASCBase* HardRefAbilitySystemComponent;
+
+	// Actual hard pointer to AttributeSetBase
+	UPROPERTY()
+	class UAttributeSetBase* HardRefAttributeSetBase;
+
+	virtual void BeginPlay() override;
+	
+	FDelegateHandle HealthChangedDelegateHandle;
+
+	// Attribute changed callbacks
+	virtual void HealthChanged(const FOnAttributeChangeData& Data);
+
+};
+
+
+```
+Konstruktorissa luodaan ASC-komponentti ja annetaan sille replikaatio-asetuksia sekä AttributeSet-komponentti. Asetetan myös kameran sivuttamaan Capsule-komponentin. Ilman tätä pelaajan kamera voi jumia vihollisten Capsule-komponentin takana.
+
+```c++
+
+AEnemyCharacterBase::AEnemyCharacterBase()
+{
+	// Create ability system component, and set it to be explicitly replicated
+	HardRefAbilitySystemComponent = CreateDefaultSubobject<UASCBase>(TEXT("ASC"));
+	HardRefAbilitySystemComponent->SetIsReplicated(true);
+
+	// Minimal Mode means that no GameplayEffects will replicate. They will only live on the Server. Attributes, GameplayTags, and GameplayCues will 
+        still replicate to us.
+	HardRefAbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Minimal);
+
+	// Set our parent's TWeakObjectPtr
+	AbilitySystemComponent = HardRefAbilitySystemComponent;
+
+	// Create the attribute set, this replicates by default
+	// Adding it as a subobject of the owning actor of an AbilitySystemComponent
+	// automatically registers the AttributeSet with the AbilitySystemComponent
+	HardRefAttributeSetBase = CreateDefaultSubobject<UAttributeSetBase>(TEXT("AttributeSet"));
+
+	// Set our parent's TWeakObjectPtr
+	AttributeSetBase = HardRefAttributeSetBase;
+
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
+
+
+}
+
+```
+BeginPlay-funktiossa annetaan vihollisen ASC:lle attribuutit ja kyvyt sekä tarkastellaan Health-attribuutin muuttumista.
+
+```c++
+void AEnemyCharacterBase::BeginPlay()
+{
+	Super::BeginPlay();
+
+	if (AbilitySystemComponent.IsValid())
+	{
+		AbilitySystemComponent->InitAbilityActorInfo(this, this);
+		InitializeAttributes();
+		AddCharacterAbilities();
+
+		// Attribute change callbacks
+		HealthChangedDelegateHandle = AbilitySystemComponent->GetGameplayAttributeValueChangeDelegate(AttributeSetBase->GetHealthAttribute()).AddUObject(this, &AEnemyCharacterBase::HealthChanged);
+
+		// Tag change callbacks
+		//AbilitySystemComponent->RegisterGameplayTagEvent(FGameplayTag::RequestGameplayTag(FName("State.Debuff.Stun")), EGameplayTagEventType::NewOrRemoved).AddUObject(this, &AEnemyCharacterBase::StunTagChanged);
+	}
+}
+
+```
+Viimeiseksi määritellään HealthChanged-funktio.
+
+```c++
+void AEnemyCharacterBase::HealthChanged(const FOnAttributeChangeData& Data)
+{
+	float Health = Data.NewValue;
+
+}
+
+```
+Nyt pääluokka on valmis ja siitä voi luoda Blueprintin.
+
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
 ## 7.4 Uudet funktiot
