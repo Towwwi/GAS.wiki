@@ -149,3 +149,144 @@ Kuva 75. Luodun GameplayAbility-luokan idea.
 
 ![64](https://user-images.githubusercontent.com/55107172/147585322-7f0965e9-5d24-401b-a80b-99b4ae68b5fb.PNG)
 Kuva 76. Luodun Projectile-luokan idea.
+
+## 5.3 Vahingon tuottaminen
+
+Vahingon tuottamiseen GAS:lla käytetään yleensä luokkaa, jossa määritellään miten attribuutit toimivat keskenään ja vaikuttavat vahingon tuottamiseen. Logiikka tähän tehdään GameplayEffectExecution-luokassa. Luokassa haetaan vahingon aiheuttajan sekä vahingon vastaanottajan ASC:t, tarkastetaan niiden tunnisteet ja attribuutit sekä laskelmoidaan miten ne vaikuutaa muokkaamattomaan Damage-attribuuttiin. Tämän jälkeen tieto lähetetään vastaanottajan ASC:lle.
+
+1. Aluksi luodaan GameplayEffectExecution-C++ luokka ja sille konstruktori ja ylikirjoitetaan Execute-funktio.
+```c++
+	// Constructor and overrides
+	UDefaultDamageExecutionCalc();
+	virtual void Execute_Implementation(const FGameplayEffectCustomExecutionParameters& ExecutionParams, OUT FGameplayEffectCustomExecutionOutput& 
+        OutExecutionOutput) const override;
+```
+
+2. Cpp-tiedostossa luodaan rakenne jossa määrittellään mitä attribuutteja vahingon laskemisessa otetaan huomioon. Huomioon otetaan ainakin muokkaamaton Damage-attribuutti, Suojaus/Panssari-attribuutti ja attribuutti joka mahdollistaa vahingon tehostamisen.
+```c++
+
+struct DefaultDamageStatics
+{
+	DECLARE_ATTRIBUTE_CAPTUREDEF(DefensePower);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(AttackPower);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(Damage);
+
+	DefaultDamageStatics()
+	{
+		// Capture the Target's DefensePower attribute. Do not snapshot it, because we want to use the health value at the moment we apply the 
+                execution.
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UAttributeSetBase, DefensePower, Target, false);
+
+		// Capture the Source's AttackPower. We do want to snapshot this at the moment we create the GameplayEffectSpec that will execute the 
+                damage.
+		// (imagine we fire a projectile: we create the GE Spec when the projectile is fired. When it hits the target, we want to use the 
+                AttackPower at the moment
+		// the projectile was launched, not when it hits).
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UAttributeSetBase, AttackPower, Source, true);
+
+		// Also capture the source's raw Damage, which is normally passed in directly via the execution
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UAttributeSetBase, Damage, Source, true);
+	}
+
+        static const DefaultDamageStatics& DamageStatics()
+        {
+	static DefaultDamageStatics DStatics;
+	return DStatics;
+        }
+
+
+};
+
+```
+3. Konstruktorissa lisätään attribuutit taulukkoon joka on valmiiksi luotu DefaultDamageExecutionCalc-luokkaan.
+```c++
+
+UDefaultDamageExecutionCalc::UDefaultDamageExecutionCalc()
+{
+	RelevantAttributesToCapture.Add(DamageStatics().AttackPowerDef);
+	RelevantAttributesToCapture.Add(DamageStatics().DefensePowerDef);
+	RelevantAttributesToCapture.Add(DamageStatics().DamageDef);
+}
+
+
+```
+
+4. Execute-funktiototeutuksessa haetaan tarvittavat komponentit kohteelle sekä aiheuttajalle, joita hyödynnetään vahingon lähettämiseen.
+```c++
+
+	UAbilitySystemComponent* TargetAbilitySystemComponent = ExecutionParams.GetTargetAbilitySystemComponent();
+	UAbilitySystemComponent* SourceAbilitySystemComponent = ExecutionParams.GetSourceAbilitySystemComponent();
+
+	AActor* SourceActor = SourceAbilitySystemComponent ? SourceAbilitySystemComponent->GetAvatarActor() : nullptr;
+	AActor* TargetActor = TargetAbilitySystemComponent ? TargetAbilitySystemComponent->GetAvatarActor() : nullptr;
+
+	const FGameplayEffectSpec& Spec = ExecutionParams.GetOwningSpec();
+
+	// Gather the tags from the source and target as that can affect which buffs should be used
+	const FGameplayTagContainer* SourceTags = Spec.CapturedSourceTags.GetAggregatedTags();
+	const FGameplayTagContainer* TargetTags = Spec.CapturedTargetTags.GetAggregatedTags();
+
+	FAggregatorEvaluateParameters EvaluationParameters;
+	EvaluationParameters.SourceTags = SourceTags;
+	EvaluationParameters.TargetTags = TargetTags;
+
+```
+5. Execute-funktiototeutuksessa myös määritellään miten vahinko laskelmoidaan. Vahingolla on toteutuksessa kaksi float-attribuuttia, UnmitigatedDamage ja MitigatedDamage. UnmitigatedDamage on vahinkoa johon kilvet tai muut suojaukset ei vaikuta ja MitigatedDamage laskelmoidaan halutulla tavalla. Pelistä riippuen, kannattaa miettiä miten vahinkoa pystyy tuottamaan sekä lisätä vahingon laskutoimituksiin uusia arvoja ja attribuutteja.
+ 
+```c++
+	float Armor = 0.0f;
+	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(DamageStatics().DefensePowerDef, EvaluationParameters, Armor);
+	Armor = FMath::Max<float>(Armor, 0.0f);
+
+	float Damage = 0.0f;
+	// Capture optional damage value set on the damage GE as a CalculationModifier under the ExecutionCalculation
+	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(DamageStatics().DamageDef, EvaluationParameters, Damage);
+	// Add SetByCaller damage if it exists
+	Damage += FMath::Max<float>(Spec.GetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag(FName("Data.Damage")), false, -1.0f), 0.0f);
+
+	float UnmitigatedDamage = Damage; // Can multiply any damage boosters here
+
+	float MitigatedDamage = (UnmitigatedDamage) * (100 / (100 + Armor));
+
+	if (MitigatedDamage > 0.f)
+	{
+		// Set the Target's damage meta attribute
+		OutExecutionOutput.AddOutputModifier(FGameplayModifierEvaluatedData(DamageStatics().DamageProperty, EGameplayModOp::Additive, 
+                MitigatedDamage));
+	}
+
+```
+6. Vastaanottajan ASC:lle täytyy vielä kertoa että sen täytyy ottaa vahinkoa. ReceiveDamage-funktiota ei ole vielä olemassa, joten se tehdään ASCBase-luokkaan kohdassa seitsemän.
+
+```c++
+	// Broadcast damages to Target ASC
+	UASCBase* TargetASC = Cast<UASCBase>(TargetAbilitySystemComponent);
+	if (TargetASC)
+	{
+		UASCBase* SourceASC = Cast<UASCBase>(SourceAbilitySystemComponent);
+		TargetASC->ReceiveDamage(SourceASC, UnmitigatedDamage, MitigatedDamage);
+	}
+
+```
+
+7. ASC:n Header-tiedostossa lisätään aluksi luokan toteutuksen yläpuolelle parametrejä, julkinen ReceivedDamage-rakenne ja ReceiveDamage-funktio. CPP-tiedostossa tehdään ReceiveDamage-funktion toteutus, joka on hyvin yksinkertainen.
+
+```c++
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FReceivedDamageDelegate, UASCBase*, SourceASC, float, UnmitigatedDamage, float, MitigatedDamage);
+```
+
+```c++
+	FReceivedDamageDelegate ReceivedDamage;
+
+	//Called from DamageExecution. Broadcasts on ReceivedDamage whenever this ASC receives damage.
+	virtual void ReceiveDamage(UASCBase* SourceASC, float UnmitigatedDamage, float MitigatedDamage);
+```
+
+```c++
+void UASCBase::ReceiveDamage(UASCBase* SourceASC, float UnmitigatedDamage, float MitigatedDamage)
+{
+		ReceivedDamage.Broadcast(SourceASC, UnmitigatedDamage, MitigatedDamage);
+}
+
+```
+Nyt DamageEffectExecutionCalculation-luokka on valmis. Seuraavaksi määritellään vielä muutos attribuuttien puolella.
