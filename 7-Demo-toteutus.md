@@ -495,6 +495,8 @@ Kuva 91. BTTask_FindRoamingLocation
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
+
+
 ## 7.4 Uudet funktiot
 
 ## 7.5 ...
