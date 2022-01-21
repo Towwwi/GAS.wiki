@@ -347,7 +347,7 @@ Nyt DamageEffectExecutionCalculation-luokka on valmis.
 		}
 	}
 ```
-2.  Funktio seuraavaksi yrittää purkaa HitResult-rakenteen. HitResult-rakenne pitää sisällään tietoa mihin, miten ja milloin kyky on osunut. Funktio tarkistaa että vahinkoa ei voi tuottaa haluamattomiin
+2.  Funktio seuraavaksi yrittää purkaa HitResult-rakenteen. HitResult-rakenne pitää sisällään tietoa mihin, miten ja milloin kyky on osunut. Funktio tarkistaa että vahinkoa ei voi tuottaa kuin haluttuun viholliseen ja käsitellään vahingon tuottaminen. Tässä funktiossa myös tarkistetaan että elämäpisteiden ja manan arvot eivät mene niiden maksimiarvojen ylitse ja määritellään FHitResult-rakenne jossa voi toistaa esimerkiksi kuolemisen animaatiot.
 
 ```c++
 if (Data.EvaluatedData.Attribute == GetDamageAttribute())
@@ -385,43 +385,14 @@ if (Data.EvaluatedData.Attribute == GetDamageAttribute())
 
 			if (TargetCharacter && WasAlive)
 			{
-				// This is the log statement for damage received. Turned off for live games.
-				//UE_LOG(LogTemp, Log, TEXT("%s() %s Damage Received: %f"), TEXT(__FUNCTION__), *GetOwningActor()->GetName(), LocalDamageDone);
+				// Damage received LOG
+				//UE_LOG(LogTemp, Log, TEXT("%s() %s Damage Received: %f"), TEXT(__FUNCTION__), *GetOwningActor()->GetName(), 
+                                LocalDamageDone);
 
 				// Play HitReact animation and sound with a multicast RPC.
 				const FHitResult* Hit = Data.EffectSpec.GetContext().GetHitResult();
 
-				//DAMAGE NUMBERS
-
-				// Show damage number for the Source player unless it was self damage
-				if (SourceActor != TargetActor)
-				{
-					APlayerControllerBase* PC = Cast<APlayerControllerBase>(SourceController);
-					if (PC)
-					{
-						//PC->ShowDamageNumber(LocalDamageDone, TargetCharacter);
-					}
-				}
-				else if (!TargetCharacter)
-				{
-					UE_LOG(LogTemp, Warning, TEXT("!TargetCharacter"));
-					return;
-				}
-				else if (!WasAlive)
-				{
-					UE_LOG(LogTemp, Warning, TEXT("!WasAlive"));
-					return;
-				}
-				if (!TargetCharacter->IsAlive())
-				{
-					// TargetCharacter was alive before this damage and now is not alive, give XP and Gold bounties to Source.
-					// Don't give bounty to self.
-					if (SourceController != TargetController)
-					{
-						UE_LOG(LogTemp, Warning, TEXT("Some warning message"));
-						return;
-					}
-				}
+	
 			}
 		}
 	}
@@ -440,6 +411,18 @@ if (Data.EvaluatedData.Attribute == GetDamageAttribute())
 		SetMana(FMath::Clamp(GetMana(), 0.0f, GetMaxMana()));
 	} // Mana
 ```
+
+3. Kyvylle voi luoda nyt vaikka erillisen vahinko-efektin. Kyky on välitön ja siinnä valitaan DamageExecution-luokka käyttöön. Samalla voi lisätä perus vahinkomäärän kyvylle (kuva 90). Kannattaa tarkistaa että DamageExecution-luokassa on valittu Damage-attribuutti. 
+
+![dmg](https://user-images.githubusercontent.com/55107172/150536740-2d0da7a4-0d59-417b-9358-3d4b0d447c3d.PNG)
+Kuva 90. GE_FireBallDmg
+
+4. Viimeiseksi kyvyn Ability-luokassa pitää luoda vahingon aiheuttaminen kun WaitGameplayEvent-funktio on saanut DamageActivation-tunnisteen. WaitGameplayEvent-funktiossa on myös sisällä GameplayeventData joka pitää purkaa. Nyt kohteesta voi ottaa dataa muistiin ja se otetaan käyttöön ApplyGameplayEffectToTarget-funktiolla, samassa funktiossa myös määritellään vahinkoefekti-luokka ja efektin taso (kuva 92).
+
+![dmgaplly2](https://user-images.githubusercontent.com/55107172/150540198-400747a1-af6c-47cb-b98f-7f287b383022.PNG)
+Kuva 92. GA_Fireball
+
+Kyky nyt tuottaa halutun määrän vahinkoa osuessaan. Kaikissa kyvyissä vahingon tuottaminen toimii samalla idealla.
 
 ```c++
 
