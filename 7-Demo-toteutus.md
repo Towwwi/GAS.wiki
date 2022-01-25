@@ -526,17 +526,151 @@ Kuva 97. UI_EnemyBar
 ![enemybar2](https://user-images.githubusercontent.com/55107172/150976007-a24b2c6f-5f92-4617-a95d-f477ac8c3655.PNG)
 Kuva 98. UI_EnemyBar
 
+5. EnemyCharacterBase-C++ luokkaan lisätään SubClass-luokka vihollisen elämäpistepalkin C++-luokasta ja kaksi osoitinta
 ```c++
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "HealthBar")
+	TSubclassOf<class UEnemyBar> EnemyBarClass;
+
+	UPROPERTY()
+	class UEnemyBar* EnemyBar;
+
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, Category = "HealthBar")
+	class UWidgetComponent* EnemyBarComponent;
 
 ```
+6. Luodaan elämäpistepalkki-komponentti konstruktorissa
+
+
 ```c++
+	EnemyBarComponent = CreateDefaultSubobject<UWidgetComponent>(FName("EnemyBarComponent"));
+	EnemyBarComponent->SetupAttachment(RootComponent);
+	EnemyBarComponent->SetRelativeLocation(FVector(0, 0, 120));
+	EnemyBarComponent->SetWidgetSpace(EWidgetSpace::Screen);
+	EnemyBarComponent->SetDrawSize(FVector2D(500, 500));
+
+	EnemyBarClass = StaticLoadClass(UObject::StaticClass(), nullptr, TEXT("/Game/Blueprints/UI/UI_EnemyBar.UI_EnemyBar_C"));
+	if (!EnemyBarClass)
+	{
+		UE_LOG(LogTemp, Error, TEXT("%s() Failed to find Enemybar. If it was moved, please update the reference location in C++."), 
+                *FString(__FUNCTION__));
+	}
 
 ```
+7. Asetetaan elämäpistepalkki näkymään pelaajille BeginPlay-funktiossa.
+
 ```c++
+
+		APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+		if (PC && PC->IsLocalPlayerController())
+		{
+			if (EnemyBarClass)
+			{
+				EnemyBar = CreateWidget<UEnemyBar>(PC, EnemyBarClass);
+				if (EnemyBar && EnemyBarComponent)
+				{
+					EnemyBarComponent->SetWidget(EnemyBar);
+
+					// Setup the floating status bar
+					EnemyBar->SetHealthPercentage(GetHealth() / GetMaxHealth());
+
+					EnemyBar->SetCharacterName(CharacterName);
+				}
+			}
+		}
+```
+8. HealthChanged-funktiossa päivitetään elämäpistepalkin arvoja.
+
+```c++
+	if (EnemyBar)
+	{
+		EnemyBar->SetHealthPercentage(Health / GetMaxHealth());
+	}
+```
+9. EnemyCharacterBase- ja vihollis-luokkien Blueprinteissä pystyy nyt valitsemaan halutun elämäpistepalkki luokan käyttöön ja asettamaan vihollisille halutun nimen.
+
+### 7.3.2 Vahinkonumero
+
+1. Luodaan vahinkonumeroille uusi WidgetComponent-C++-luokka.
+
+2. Luokkaan ei tule kuin yksi Blueprintissä käytettävä funktio.
+
+```c++
+
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void SetDamageText(float Damage);
 
 ```
-```c++
+3. ASCBase-luokkaan lisätään uusi funktio jota kutsutaan DamageExecution-luokasta. Funktion idea on ilmoittaa DamageExecution-funktiosta saatu vahinkomäärä.
 
+```c++
+	virtual void ReceiveDamage(UASCBase* SourceASC, float UnmitigatedDamage, float MitigatedDamage);
+
+```
+
+```c++
+	void UASCBase::ReceiveDamage(UASCBase* SourceASC, float UnmitigatedDamage, float MitigatedDamage)
+{
+	ReceivedDamage.Broadcast(SourceASC, UnmitigatedDamage, MitigatedDamage);
+}
+
+```
+4. DamageExecution-luokan Execution-funktioon lisätään kutsu kohdassa 3. luotuun funtioon. Tämä pitää olla funktiossa viimeisenä, että vahinkomäärä on oikea, kun se lähetetään ASC:lle.
+
+```c++
+	
+	UASCBase* TargetASC = Cast<UASCBase>(TargetAbilitySystemComponent);
+	if (TargetASC)
+	{
+		UASCBase* SourceASC = Cast<UASCBase>(SourceAbilitySystemComponent);
+		TargetASC->ReceiveDamage(SourceASC, UnmitigatedDamage, MitigatedDamage);
+	}
+```
+
+5. AttributeSetBase-luokassa Post
+
+```c++
+if (TargetCharacter && WasAlive)
+			{
+				// This is the log statement for damage received. Turned off for live games.
+				UE_LOG(LogTemp, Log, TEXT("%s() %s Damage Received: %f"), TEXT(__FUNCTION__), *GetOwningActor()->GetName(), LocalDamageDone);
+
+				// Play HitReact animation and sound with a multicast RPC.
+				const FHitResult* Hit = Data.EffectSpec.GetContext().GetHitResult();
+
+				//DAMAGE NUMBERS bugaa täs tai playercontroller
+
+				// Show damage number for the Source player unless it was self damage
+				if (SourceActor != TargetActor)
+				{
+					APlayerControllerBase* PC = Cast<APlayerControllerBase>(SourceController);
+					if (PC)
+					{
+						PC->ShowDamageNumber(LocalDamageDone, TargetCharacter);
+					}
+				}
+				else if (!TargetCharacter)
+				{
+					UE_LOG(LogTemp, Warning, TEXT("!TargetCharacter"));
+					return;
+				}
+				else if (!WasAlive)
+				{
+					UE_LOG(LogTemp, Warning, TEXT("!WasAlive"));
+					UE_LOG(LogTemp, Warning, TEXT("!WasAlive"));
+					return;
+				}
+				if (!TargetCharacter->IsAlive())
+				{
+					// TargetCharacter was alive before this damage and now is not alive, give XP and Gold bounties to Source.
+					// Don't give bounty to self.
+					if (SourceController != TargetController)
+					{
+						UE_LOG(LogTemp, Warning, TEXT("Some warning message"));
+						return;
+					}
+				}
+			}
 ```
 ## 7.4 Uudet funktiot
 
