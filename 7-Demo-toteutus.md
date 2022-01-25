@@ -496,7 +496,48 @@ Kuva 91. BTTask_FindRoamingLocation
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
 
+Peli tarvitsee tavan näyttää viholliseen tehty vahinkomäärä ja niiden elämäpisteet. Vihollisilla on oltava myös jonkinlainen elämäpistepalkki josta pelaaja voi hahmottaa, paljon vihollisella on elämäpisteitä jäljellä. Kun pelaaja vahingoittaa vihollista, elämäpistepalkki menee harmaammaksi ja taivaalle ilmestyy tuotettu vahinkomäärä. 
 
+### 7.3.1 Elämäpistepalkki
+
+1. Luodaan C++-luokka elämäpistepalkille. Palkki on UserWidget-luokka.
+
+2. Annetaan luokalle kolme funktiota jotai käytetään Blueprintissä. Funktiot asettaa arvon haluttaville rakenteille ja attribuuteille jotka näkyvät vihollisen päällä pelattaessa.
+
+```c++
+public:
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void SetHealthPercentage(float HealthPercentage);
+
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void SetManaPercentage(float ManaPercentage);
+
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
+	void SetCharacterName(const FText& NewName);
+
+```
+3. C++-luokasta tehdään Blueprint, johon lisätään ProgressBar- sekä Text-rakenne (kuva 97).
+
+![EnemyBar1](https://user-images.githubusercontent.com/55107172/150975025-f38ce231-850f-4f8a-b356-479d739acba1.PNG)
+Kuva 97. UI_EnemyBar
+
+4. Luokassa myös kutsutaan C++-luokassa tehtyjä funktiota ja niiden kohteeksi annetaan luotu ProgressBar ja Text-rakenne (kuva 98).
+
+![enemybar2](https://user-images.githubusercontent.com/55107172/150976007-a24b2c6f-5f92-4617-a95d-f477ac8c3655.PNG)
+Kuva 98. UI_EnemyBar
+
+```c++
+
+```
+```c++
+
+```
+```c++
+
+```
+```c++
+
+```
 ## 7.4 Uudet funktiot
 
 ## 7.5 ...
