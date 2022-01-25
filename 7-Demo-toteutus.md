@@ -593,8 +593,7 @@ Kuva 98. UI_EnemyBar
 
 1. Luodaan vahinkonumeroille uusi WidgetComponent-C++-luokka.
 
-2. Luokkaan ei tule kuin yksi Blueprintissä käytettävä funktio.
-
+2. Luokkaan ei tule kuin yksi Blueprintissä käytettävä funktio. Lukasta luodaan Blueprint.
 ```c++
 
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable)
@@ -627,18 +626,86 @@ Kuva 98. UI_EnemyBar
 	}
 ```
 
-5. AttributeSetBase-luokassa Post
+5. Tässä välissä on hyvä valmistella Blueprint-luokat vahinkomäärän näyttämiseen. Luodaan uusi Widget-Blueprint joka pitää sisällään kaiken visuaalisen vahinkomäärään liittyen. Luokassa pitää olla ainakin RetainerBox ja TextBlock (kuva 100). Luokassa myös määritellään mahdollinen toistettava animaatio ja tehdään uusi CustomEvent-funktio, joka muuttaa vahinkomäärä-tekstin arvoa (kuva 101).
+
+![dmgnum1](https://user-images.githubusercontent.com/55107172/150982917-3e66419e-f608-4cf8-ab6c-4a4254f0a9ce.PNG)
+Kuva 100. UI_DamageNumber 
+
+![dmgnum2](https://user-images.githubusercontent.com/55107172/150983051-cf886d30-682f-44dd-8d96-ef9bbe2e0f1d.PNG)
+Kuva 101. UI_DamageNumber
+
+6. Kohdassa kaksi luodussa Blueprintissä kutsutaan C++-luokassa sijaitsevaa SetDamageText-funktiota ja äsken luotua CustomEvent-funktiota ja määritellään sen Text-arvo SetDamageText-funktiosta saadulla Float-attribuutilla (kuva 102).
+
+
+![dmgnum3](https://user-images.githubusercontent.com/55107172/150984573-da41955f-4061-4540-967c-fc0bd986966e.PNG)
+Kuva 102. UI_DamageText
+
+
+7. PlayerControllerBase-luokassa luodaan funktiot vahinkonumeroiden näyttämiseen.
+
+```c++
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<class UDamageTextWidget> DamageNumberClass;
+
+	UFUNCTION(Client, Reliable, WithValidation)
+	void ShowDamageNumber(float DamageAmount, ACharacterBase* TargetCharacter);
+	void ShowDamageNumber_Implementation(float DamageAmount, ACharacterBase* TargetCharacter);
+	bool ShowDamageNumber_Validate(float DamageAmount, ACharacterBase* TargetCharacter);
+```
+
+8. Luokan CreateHud-funktiossa määritellään käytettävä vahinkonumeron-luokka. DamageText-luokan sijainti täytyy olla täsmälleen oikein määritelty.
+
+```c++
+	DamageNumberClass = StaticLoadClass(UObject::StaticClass(), nullptr, TEXT("/Game/HUD/WC_DamageText.WC_DamageText_C"));
+	if (!DamageNumberClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("DamageNumberClass is null at playercontroller"));
+		return;
+	}
+```
+9. Funktiossa määritellään miten vahinkomäärä ilmaantuu pelaajalle.
+
+void APlayerControllerBase::ShowDamageNumber_Implementation(float DamageAmount, ACharacterBase* TargetCharacter)
+{
+	if (TargetCharacter)
+	{
+		UDamageTextWidget* DamageText = NewObject<UDamageTextWidget>(TargetCharacter, DamageNumberClass);
+		DamageText->RegisterComponent();
+		DamageText->AttachToComponent(TargetCharacter->GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+		DamageText->SetDamageText(DamageAmount);
+
+		if (DamageText == nullptr)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("DamageText == nullptr"));
+
+			return;
+		}
+	}
+	else if (TargetCharacter == nullptr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("TargetCharacter == nullptr"));
+		return;
+	}
+}
+
+bool APlayerControllerBase::ShowDamageNumber_Validate(float DamageAmount, ACharacterBase* TargetCharacter)
+{
+	return true;
+}
+
+
+10. AttributeSetBase-luokassa PostGamePlayEffectExecute-funktiossa määritetään milloin vahinkomäärä näytetään pelaajalle. Määritys tehdään vain jos kohde on elossa ja käytettävissä.
 
 ```c++
 if (TargetCharacter && WasAlive)
 			{
 				// This is the log statement for damage received. Turned off for live games.
-				UE_LOG(LogTemp, Log, TEXT("%s() %s Damage Received: %f"), TEXT(__FUNCTION__), *GetOwningActor()->GetName(), LocalDamageDone);
+				//UE_LOG(LogTemp, Log, TEXT("%s() %s Damage Received: %f"), TEXT(__FUNCTION__), *GetOwningActor()->GetName(), LocalDamageDone);
 
 				// Play HitReact animation and sound with a multicast RPC.
 				const FHitResult* Hit = Data.EffectSpec.GetContext().GetHitResult();
 
-				//DAMAGE NUMBERS bugaa täs tai playercontroller
+				//VAHINKOMÄÄRÄN NÄYTTÄMINEN
 
 				// Show damage number for the Source player unless it was self damage
 				if (SourceActor != TargetActor)
