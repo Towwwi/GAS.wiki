@@ -741,4 +741,89 @@ if (TargetCharacter && WasAlive)
 ```
 ## 7.4 Uudet funktiot
 
-## 7.5 ...
+## 7.5 Esineet
+
+Roolipeleistä yleensä löytyy myös esineitä. Esineet pystyvät antamaan pelaajalle mahdollisesti uusia kykyjä tai ominaisuuksia. Tässä osiossa luon pääluokan esineille, aseille ja luon aseesta käytettävän Blueprintin. Pelaaja voi nostaa kyvyllä aseen maasta ja ase antaa pelaajalle uuden kyvyn.
+
+### 7.5.6 ItemBase-luokka
+
+Luodaan uusi C++-Actor-luokka. Kaikki pelin esineet perityvät tästä luokasta.
+
+1. Esineelle lisätään Sphere-luokka ja Component-luokka.
+
+```c++
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Collision")
+	class USphereComponent* CollisionVolume;
+
+	/** mesh component*/
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Mesh")
+	class UStaticMeshComponent* Mesh;
+```
+
+2. Esineen pitää myös tarkkailla osuuko se pelaajaan kahdella funktiolla
+
+```c++
+	UFUNCTION()
+	virtual void OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 
+        OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION()
+	virtual void OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+```
+
+3. Konstruktorissa luodaan komponentit.
+
+```c++
+AItemBase::AItemBase()
+{
+	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+
+	CollisionVolume = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionVolume"));
+	RootComponent = CollisionVolume;
+
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
+	Mesh->SetupAttachment(GetRootComponent());
+}
+```
+4. Funktioiden toteutus, joilla tarkastellaan osuuko pelaaja esineeseen.
+
+```c++
+void AItemBase::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	UE_LOG(LogTemp, Warning, TEXT("OnOverLapbegin on Pickup"));
+}
+
+void AItemBase::OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	UE_LOG(LogTemp, Warning, TEXT("OnOverLapEnd on Pickup"));
+}
+```
+
+
+5. BeginPlay-funktiossa yhdistetään Collision-komponentti Overlap-funktioihin.
+
+```c++
+void AItemBase::BeginPlay()
+{
+	Super::BeginPlay();
+
+	CollisionVolume->OnComponentBeginOverlap.AddDynamic(this, &AItemBase::OnOverlapBegin);
+	CollisionVolume->OnComponentEndOverlap.AddDynamic(this, &AItemBase::OnOverlapEnd);
+}
+```
+6. Seraavaksi luodaan uusi C++-luokka aseille, joka periytyy ItemBase-luokasta.
+
+7. Luokan alkuun lisätään enumeraatio-luokka, jossa määritellään aseen tila.
+
+```c++
+UENUM(BlueprintType)
+enum class EWeaponState : uint8
+{
+	EWS_Pickup UMETA(DisplayName = "Pickup"),
+	EWS_Equipped UMETA(DisplayName = "Equipped"),
+	EWS_Max UMETA(DisplayName = "DefaultMAX")
+};
+```
+
+8.
