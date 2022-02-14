@@ -745,7 +745,7 @@ if (TargetCharacter && WasAlive)
 
 Roolipeleistä yleensä löytyy myös esineitä. Esineet pystyvät antamaan pelaajalle mahdollisesti uusia kykyjä tai ominaisuuksia. Tässä osiossa luon pääluokan esineille, aseille ja luon aseesta käytettävän Blueprintin. Pelaaja voi nostaa kyvyllä aseen maasta ja ase antaa pelaajalle uuden kyvyn.
 
-### 7.5.6 ItemBase-luokka
+### 7.5.6 ItemBase- ja WeaponBase-luokka
 
 Luodaan uusi C++-Actor-luokka. Kaikki pelin esineet perityvät tästä luokasta.
 
@@ -826,4 +826,208 @@ enum class EWeaponState : uint8
 };
 ```
 
-8.
+8.  Enumeraatiolle luodaan Getter- ja Setter-funktiot. 
+
+```c++
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Item")
+	EWeaponState WeaponState;
+
+	FORCEINLINE void SetWeaponState(EWeaponState) { WeaponState = WeaponState; }
+
+	FORCEINLINE EWeaponState GetWeaponState() { return WeaponState; }
+
+```
+9.  Ylikirjoitetaan ItemBase-luokan OverlapBegin ja OverlapEnd funktiot. Aseiden luokille tulee myös Collision-komponentti, joilla tarkastetaan mihin ase osuu lyödessä sekä funktiot Collision-komponenttien aktivoimiseen ja sammuttamiseen.
+
+```c++
+	virtual void OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult) override;
+
+	virtual void OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) override;
+
+
+	UFUNCTION(BlueprintCallable)
+	void CombatOnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION(BlueprintCallable)
+	void CombatOnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+
+	UFUNCTION(BlueprintCallable)
+	void ActivateCollision();
+
+	UFUNCTION(BlueprintCallable)
+	void DeActivateCollision();
+
+```
+10. Luokkaan myös lisätään osoittimet tarvittaviin komponentteihin ja funktio aseen poimimiseen sekä GetLifetimeReplicatedProps-funktio.
+
+```c++
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item // Combat")
+	class UBoxComponent* CombatCollision;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Item // Particles")
+	bool bWeaponParticles;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "skeletal mesh")
+	class USkeletalMeshComponent* SkeletalMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item // Sound ")
+	class USoundCue* EquipWeaponSound;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item // Sound ")
+	USoundCue* SwingSound;
+
+	UPROPERTY(BlueprintReadOnly, Replicated, Category = "Character")
+	AHeroCharacter* OwningCharacter;
+
+
+	// Required network scaffolding
+	void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
+
+	UFUNCTION(BlueprintCallable)
+	void Equip(class AHeroCharacter* character);
+
+```
+
+11. Aseet pystyy antamaan pelaajalle kykyjä.
+
+```c++
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
+	TArray<TSubclassOf<UGameplayAbilityBase>> Abilities;
+
+	UFUNCTION(BlueprintCallable)
+	TArray<TSubclassOf<UGameplayAbilityBase>> GetAbilities();
+
+	UPROPERTY(BlueprintReadOnly, Category = "Abilities")
+	TArray<FGameplayAbilitySpecHandle> AbilitySpecHandles;
+
+	virtual int32 GetAbilityLevel(EAbilityInputID AbilityID);
+
+```
+12. Konstruktorissa luodaan komponentit ja asetetaan replikaatio todeksi.
+
+```c++
+AWeaponBase::AWeaponBase()
+{
+	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+	SkeletalMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Skeletal mesh"));
+	SkeletalMesh->SetupAttachment(GetRootComponent());
+
+	CombatCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("Combat collision"));
+	CombatCollision->SetupAttachment(GetRootComponent());
+
+	bReplicates = true;
+
+
+}
+```
+13.  Yksinkertaisimmillaan Equip-funktiossa kiinnitetään ase haluttuun socket-kohtaan hahmon luurangossa. Itsellä ase asettuu WeaponSocket nimiseen kohtaan, joka on lisätty pelaajahahmon luurangon oikeaan käyteen.
+
+```c++
+void AWeaponBase::Equip(class AHeroCharacter* character)
+{
+
+	SkeletalMesh->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
+	SkeletalMesh->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Ignore);
+	SkeletalMesh->SetSimulatePhysics(false);
+
+                // WeaponSocket
+		const USkeletalMeshSocket* RightHandSocket = character->GetMesh()->GetSocketByName("WeaponSocket");
+		if (RightHandSocket)
+		{
+			RightHandSocket->AttachActor(this, character->GetMesh());
+
+
+			//character->GetEquippedWeapon()->Destroy();
+			character->SetEquippedWeapon(this);
+			character->SetActiveOverlappingItem(nullptr);
+
+
+		}
+		else
+		{
+			UE_LOG(LogTemp, Warning, TEXT("righthandsocket null"));
+		}
+	}
+
+}
+
+```
+14.  Kun pelaaja kävelee aseen päälle, sen tila pitää tarkistaa. HeroCharacter-luokalle asetetaan seuraavaksi tieto, minkä päällä se seisoo. Kun hahmo liikkuu aseen päältä pois, tieto asetetaan arvolle "NULL". Kohdassa 16 lisätään HeroCharacter-luokkaan käytettävät funtkiot.
+
+```c++
+void AWeaponBase::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	Super::OnOverlapBegin(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
+	if (WeaponState == EWeaponState::EWS_Pickup && OtherActor)
+	{
+		AHeroCharacter* Main = Cast<AHeroCharacter>(OtherActor);
+		if (Main)
+		{
+			Main->SetActiveOverlappingItem(this);
+		}
+	}
+}
+
+void AWeaponBase::OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+{
+	Super::OnOverlapEnd(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex);
+	if (OtherActor)
+	{
+		AHeroCharacter* Main = Cast<AHeroCharacter>(OtherActor);
+		if (Main)
+		{
+			Main->SetActiveOverlappingItem(nullptr); // if endoverlap with weapon, set overlappeditem to nullpointer
+		}
+	}
+}
+```
+15. GetAbilities-ja GetAbilityLevel-funktiot palauttaa vain halutut arvot. Muihin funktiohin riittää vain tyhjä runko, että se menee kääntäjästä läpi.
+
+```c++
+int32 AWeaponBase::GetAbilityLevel(EAbilityInputID AbilityID)
+{
+	// All abilities for now are level 1
+	return 1;
+}
+
+
+TArray<TSubclassOf<UGameplayAbilityBase>> AWeaponBase::GetAbilities()
+{
+	return Abilities;
+}
+
+```
+16. Viimeiseksi HeroCharacter-C++-luokassa viimeistellään aseiden käyttöönottaminen.
+
+```c++
+public:
+
+	void SetEquippedWeapon(AWeaponBase* WeaponToset);
+	FORCEINLINE AWeaponBase* GetEquippedWeapon() { return EquippedWeapon; }
+	FORCEINLINE void SetActiveOverlappingItem(AItemBase* Pickup) { ActiveOverlappingItem = Pickup; }
+
+	// ITEMS AND WEAPONS
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Items")
+	class AWeaponBase* EquippedWeapon;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Items")
+	class AItemBase* ActiveOverlappingItem;
+
+```
+17.  C++-tiedostoon lisätään vielä SetEquippedWeapon-funktion toteutus. Funktio tarkistaa onko pelaajalla jo valmiiksi asetta käytössä ja tuhoaa sen. Seuraavaksi asetetaan uusi ase käytettäväksi.
+
+```c++
+
+void AHeroCharacter::SetEquippedWeapon(AWeaponBase* WeaponToset)
+{
+	if (EquippedWeapon)
+	{
+		EquippedWeapon->Destroy();
+	}
+	EquippedWeapon = WeaponToset;
+}
+
+```
+
