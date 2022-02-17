@@ -1030,4 +1030,24 @@ void AHeroCharacter::SetEquippedWeapon(AWeaponBase* WeaponToset)
 }
 
 ```
+## 7.6 Kuoleminen
 
+Kun pelihahmon tai vihollisten elämäpisteet menee nollaan, hahmo kuolee. Vihollisen menehtyminen nostattaa pelaajan tasoa.
+
+Luodaan CharacterBase-C++-luokkaan kaksi uutta funktiota kuolemiselle.
+
+```c++
+
+
+```
+
+```c++
+```
+```c++
+```
+
+```c++
+```
+
+```c++
+```
