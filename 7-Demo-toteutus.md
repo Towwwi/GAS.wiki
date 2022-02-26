@@ -466,7 +466,6 @@ Vihollisilla on tarkoitus pystyä muutamaan asiaan demossa:
 - käyttää eri kykyjä
 - vaihtaa hyökättävää kohdetta
 - taistella
-- kuolla
 
 Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän esimerkin GAS:n käyttämisestä taistelusysteemiin.
 
@@ -485,7 +484,9 @@ Kuva 88. AIC_EnemyBase
 ![ai3](https://user-images.githubusercontent.com/55107172/149536133-24b3da28-5e50-4363-911c-9367ee4a93da.PNG)
 Kuva 89. BB_EnemyBase
 
-4. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 90). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
+#### 7.2.2.1 Liikkuminen
+
+1. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 90). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
 
 ![ai4](https://user-images.githubusercontent.com/55107172/149536290-0f310169-f48d-4524-9db2-6a80decf266b.PNG)
 Kuva 90. BTTask_FindRoamingLocation
@@ -493,8 +494,16 @@ Kuva 90. BTTask_FindRoamingLocation
 ![ai5](https://user-images.githubusercontent.com/55107172/149536354-f2fae6de-f094-4c6b-a4e6-061236f22fe3.PNG)
 Kuva 91. BTTask_FindRoamingLocation
 
-## 7.3 Vahinkonumero ja elämäpistepalkki
+2. Hahmon BehaviorTree-luokassa tarkistetaan onko Target-objekti asetettu. Jos Target-objekti ei ole asetettu, etsitään uusi paikka minne vaeltaa. Hahmo seuraavaksi liikkuu valittuun kohteeseen ja odottaa hetken. Tämän jälkeen aloitetaan alusta(kuva 92).
 
+![image](https://user-images.githubusercontent.com/55107172/155842910-7541d6e2-aa4e-47ac-abad-955d481a5309.png)
+Kuva 92. BT_EnemyBase
+
+### 7.2.2.2 Kykyjen käyttäminen
+
+### 7.2.2.3 Kohteeseen tähtääminen
+
+## 7.3 Vahinkonumero ja elämäpistepalkki
 
 Peli tarvitsee tavan näyttää viholliseen tehty vahinkomäärä ja niiden elämäpisteet. Vihollisilla on oltava myös jonkinlainen elämäpistepalkki josta pelaaja voi hahmottaa, paljon vihollisella on elämäpisteitä jäljellä. Kun pelaaja vahingoittaa vihollista, elämäpistepalkki menee harmaammaksi ja taivaalle ilmestyy tuotettu vahinkomäärä. 
 
