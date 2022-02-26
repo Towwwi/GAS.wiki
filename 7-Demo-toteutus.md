@@ -1030,7 +1030,8 @@ void AHeroCharacter::SetEquippedWeapon(AWeaponBase* WeaponToset)
 }
 
 ```
-### 7.5.1 Kyvyn antaminen esineellä
+
+### 7.5.2 Kyvyn antaminen esineellä
 
 Aseen pystyy nyt nostamaan käteen, mutta se ei vielä oikeastaan tee mitään. Haluan että ase lisää pelaajalle kyvyn, kun se nostetaan.
 
@@ -1054,6 +1055,26 @@ void ACharacterBase::AddNewAbilities(TArray<TSubclassOf<UGameplayAbilityBase>> N
 
 }
 ```
+
+### 7.5.3 Kyky esineen poimimiselle
+
+1. Luodaan uusi kyky esineiden poimimiselle.
+
+2. Kyky aluksi ottaa hahmon tiedot ja tarkastataa Actor-luokat, minkä päällä seisoo. Actor-luokista valitaan yksi satunnaisesti (kuva p1).
+
+![pickup1](https://user-images.githubusercontent.com/55107172/155841705-87e22e56-d457-4f01-8c6c-47a8a5f7ad08.PNG)
+Kuva p1. GA_PickUp
+
+3. Projektissa ei ole minkäänlaista varastoa tai tilaa esineille, joten tarkistamme mistä luokasta esine periytyy ja toiminnot tapahtuu sen perusteella. Jos esine on WeaponBase-luokka, kutsutaan sen Equip-funktiota ja GetAbilities-funktiota (kuva p2).
+
+![Capture](https://user-images.githubusercontent.com/55107172/155841944-7b7b36a9-9349-48b4-a6f7-018aa119aef8.PNG)
+Kuva p2. GA_PickUp
+
+4. GetAbilities-funktiosta saamme kaikki kyvyt jotka haluamme antaa hahmolle. Jokaisen aseen Blueprint-luokassa voi määritellä erikseen uudet kyvyt aseelle. Viimeisenä kutsutaan CharacterBase-luokan AddNewAbilities-funktiota. Funktiossa kohde on HeroCharacter-luokka joka saadaan GetCharacterInfo-funktiolla ja WeaponBase-luokan GetAbilities-funktiolla määritellään uuden kyvyt (kuva p3).
+
+![p3](https://user-images.githubusercontent.com/55107172/155842012-e9a44012-a8ef-46d7-afd0-a2ceedfc4a41.PNG)
+Kuva p3. GA_PickUp
+
 ## 7.6 Kuoleminen
 
 Kun pelihahmon tai vihollisten elämäpisteet menee nollaan, hahmo kuolee. Vihollisen menehtyminen nostattaa pelaajan tasoa.
