@@ -812,6 +812,17 @@ void AItemBase::BeginPlay()
 	CollisionVolume->OnComponentEndOverlap.AddDynamic(this, &AItemBase::OnOverlapEnd);
 }
 ```
+
+### 7.5.2 Ensimmäinen esine
+
+1. Luodaan uusi Blueprint-luokka, joka periytyy ItemBase-luokasta.
+
+2. Luokassa tarkastellaan kuka seisoo kolikon päällä ja otetaan sen ASC muistiin. ASC:lle annetaan sen jälkeen efekti joka nostaa kerran tietyn määrän haluttua attribuuttia. Kolikko esimerkiksi lisäisi oletettavasti pelaajan kultakolikkomäärää, jolla voisi esimerkiksi ostaa jotain (kuva gold1).
+
+![gold](https://user-images.githubusercontent.com/55107172/155842484-24b6b3c8-8b67-4a0c-b195-d984a61417eb.PNG)
+Kuva Gold1. BP_GoldCoin
+
+### 7.5.3 Aseet
 6. Seraavaksi luodaan uusi C++-luokka aseille, joka periytyy ItemBase-luokasta.
 
 7. Luokan alkuun lisätään enumeraatio-luokka, jossa määritellään aseen tila.
@@ -1174,6 +1185,10 @@ void AEnemyCharacterBase::HealthChanged(const FOnAttributeChangeData& Data)
 ![dfdfdfde](https://user-images.githubusercontent.com/55107172/155840974-ed649308-208d-4a42-88c7-4bc116221ecb.PNG)
 Kuva 1. Vihollinen pudottaa kolikon jonka voi nostaa.
 
+6. PickUp-kykyyn pitää vielä lisätä mitä tapahtuu kun kolikon nostaa (kuva gg1).
+
+![image](https://user-images.githubusercontent.com/55107172/155842671-7480d87e-9018-416e-9815-f6647105e724.png)
+Kuva gg1. GA_PickUp // Jos poimittava esine ei ole miekka, kutsutaan AddGoldToTarget-funktiota.
 
 ```c++
 ```
