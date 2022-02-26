@@ -745,7 +745,7 @@ if (TargetCharacter && WasAlive)
 
 Roolipeleistä yleensä löytyy myös esineitä. Esineet pystyvät antamaan pelaajalle mahdollisesti uusia kykyjä tai ominaisuuksia. Tässä osiossa luon pääluokan esineille, aseille ja luon aseesta käytettävän Blueprintin. Pelaaja voi nostaa kyvyllä aseen maasta ja ase antaa pelaajalle uuden kyvyn.
 
-### 7.5.6 ItemBase- ja WeaponBase-luokka
+### 7.5.1 ItemBase- ja WeaponBase-luokka
 
 Luodaan uusi C++-Actor-luokka. Kaikki pelin esineet perityvät tästä luokasta.
 
@@ -999,7 +999,7 @@ TArray<TSubclassOf<UGameplayAbilityBase>> AWeaponBase::GetAbilities()
 }
 
 ```
-16. Viimeiseksi HeroCharacter-C++-luokassa viimeistellään aseiden käyttöönottaminen.
+16. HeroCharacter-C++-luokassa viimeistellään aseiden käyttöönottaminen.
 
 ```c++
 public:
@@ -1030,24 +1030,129 @@ void AHeroCharacter::SetEquippedWeapon(AWeaponBase* WeaponToset)
 }
 
 ```
+### 7.5.1 Kyvyn antaminen esineellä
+
+Aseen pystyy nyt nostamaan käteen, mutta se ei vielä oikeastaan tee mitään. Haluan että ase lisää pelaajalle kyvyn, kun se nostetaan.
+
+1. Lisätään CharacterBase-C++-luokkaan uusi funktio, jolla lisätään uusia kykyjä hahmolle
+
+```c++
+	UFUNCTION(BlueprintCallable, Category = "Abilities")
+	virtual void AddNewAbilities(TArray<TSubclassOf<UGameplayAbilityBase>> NewAbilities);
+```
+
+```c++
+//Give new abilities to character
+void ACharacterBase::AddNewAbilities(TArray<TSubclassOf<UGameplayAbilityBase>> NewAbilities)
+{
+
+
+	for (TSubclassOf<UGameplayAbilityBase> AbilityItem : NewAbilities)
+	{
+	AddNewAbility(AbilityItem);
+	}
+
+}
+```
 ## 7.6 Kuoleminen
 
 Kun pelihahmon tai vihollisten elämäpisteet menee nollaan, hahmo kuolee. Vihollisen menehtyminen nostattaa pelaajan tasoa.
 
-Luodaan CharacterBase-C++-luokkaan kaksi uutta funktiota kuolemiselle.
+1. Luodaan CharacterBase-C++-luokkaan kaksi uutta funktiota ja MulticastDelegate-rakenne kuolemiselle.
 
 ```c++
-
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDyingDelegate, ACharacterBase*, Character);
 
 ```
 
 ```c++
+
+	UPROPERTY(BlueprintAssignable, Category = "GASDocumentation|GDCharacter")
+	FDyingDelegate OnCharacterDied;
+
+	virtual void Die();
+
+	UFUNCTION(BlueprintCallable, Category = "GASDocumentation|GDCharacter")
+	virtual void FinishDying();
+
 ```
-```c++
-```
+2. Hahmo tarvitsee myös kaksi uutta tunnistetta. Toinen tunniste ilmoittaa hahmon kuolleen ja toista käytetään hyväksi poistamaan efektejä hahmolta sen kuoltua. DeathMontage on animaatio joka toistetaan hahmon kuoltua.
 
 ```c++
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Visuals")
+	UAnimMontage* DeathMontage;
+	FGameplayTag DeadTag;
+	FGameplayTag EffectRemoveOnDeathTag;
 ```
+
+3. Kuoleman yhteydessä asetetaan uudet törmäys-asetukset, lopetetaan kykyjen käyttäminen, poistetaan halutut efektit ja lisätään LooseGameplayTag-tunniste joka merkkaa hahmon kuolleeksi. Viimeiseksi toistetaan kuolemis-animaatio ja  tuhotaan hahmo.
+
+```c++
+// Run on Server and all clients
+void ACharacterBase::Die()
+{
+	UE_LOG(LogTemp, Warning, TEXT("DYING"));
+
+	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GetCharacterMovement()->GravityScale = 0;
+	GetCharacterMovement()->Velocity = FVector(0);
+
+	OnCharacterDied.Broadcast(this);
+
+	if (AbilitySystemComponent.IsValid())
+	{
+		AbilitySystemComponent->CancelAllAbilities();
+
+		FGameplayTagContainer EffectTagsToRemove;
+		EffectTagsToRemove.AddTag(EffectRemoveOnDeathTag);
+		int32 NumEffectsRemoved = AbilitySystemComponent->RemoveActiveEffectsWithTags(EffectTagsToRemove);
+
+		AbilitySystemComponent->AddLooseGameplayTag(DeadTag);
+	}
+
+	if (DeathMontage)
+	{
+		PlayAnimMontage(DeathMontage);
+	}
+	else
+	{
+		FinishDying();
+	}
+	FinishDying();
+}
+
+void ACharacterBase::FinishDying()
+{
+	UE_LOG(LogTemp, Warning, TEXT("DESTROY"));
+	Destroy();
+}
+```
+4. Kuolemis-funktiota kutsutaan hahmon HealthChanged-funktiossa. Tässä vaiheessa haluan vain että AI-hahmot pystyvät kuolemaan, joten lisään funktio kutsun vain EnemyCharacterBase-luokkaan.
+
+```c++
+void AEnemyCharacterBase::HealthChanged(const FOnAttributeChangeData& Data)
+{
+	float Health = Data.NewValue;
+
+	// Update floating status bar
+	if (EnemyBar)
+	{
+		EnemyBar->SetHealthPercentage(Health / GetMaxHealth());
+	}
+
+	// Death
+	if (!IsAlive() && !AbilitySystemComponent->HasMatchingGameplayTag(DeadTag))
+	{
+		Die();
+	}
+}
+```
+
+5. Vihollisen Blueprint-luokkaan voi lisätä valmiin Event-funktion joka hahmon tuhoutuessa luo uuden Actor-luokan. Tässä tapauksessa haluan että vihollinen luo kolikon tuhoutuessaan (Kuva 1). 
+
+![dfdfdfde](https://user-images.githubusercontent.com/55107172/155840974-ed649308-208d-4a42-88c7-4bc116221ecb.PNG)
+Kuva 1. Vihollinen pudottaa kolikon jonka voi nostaa.
+
 
 ```c++
 ```
