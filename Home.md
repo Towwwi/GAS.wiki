@@ -1,2 +1,1 @@
-- [1 Gameplay Ability System](#1-gameplay-ability-system)
-  * [1.1 Mikä on Gameplay Ability System https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System](#11-mik--on-gameplay-ability-system-https---githubcom-towwwi-gas-wiki-1-gameplay-ability-system)
+<small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>Table of contents generated with markdown-toc</a></i></small>
