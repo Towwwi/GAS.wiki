@@ -1,5 +1,4 @@
-- [Paste Your Document In Here](#paste-your-document-in-here)
-  * [And a table of contents](#and-a-table-of-contents)
-  * [On the right](#on-the-right)
+- [1 Gameplay Ability System](#1-gameplay-ability-system)
+  * [1.1 Mikä on Gameplay Ability System](#11-mik--on-gameplay-ability-system)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
