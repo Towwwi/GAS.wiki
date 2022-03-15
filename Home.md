@@ -1,1 +1,1 @@
-<small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>Table of contents generated with markdown-toc</a></i></small>
+#<small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
