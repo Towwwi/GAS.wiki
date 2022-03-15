@@ -2,7 +2,9 @@
 
 
 ## <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
-* <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System#11mik%C3%A4-on-gameplay-ability-system'>1.1 Mikä on Gameplay Ability System?</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System#12gasn-hy%C3%B6dyt'>1.2 GAS:n hyödyt</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System#13iskut-ja-kyvyt'>1.3 Iskut ja kyvyt</a></i></small>
 
 ## <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit'>2 GAS konseptit</a></i></small>
 * 
