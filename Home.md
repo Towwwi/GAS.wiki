@@ -1,11 +1,14 @@
-# <i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i>
+
+
+
+## <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
 * <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
 
-<small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System'>1 Gameplay Ability System</a></i></small>
+## <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit'>2 GAS konseptit</a></i></small>
+* 
+* 
 
-<small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit'>2 GAS konseptit</a></i></small>
-
-<small><i><a href='https://github.com/Towwwi/GAS/wiki/3-Ability-System-Componentluokka-ja-attribuuttien-asettaminen'>3 Ability System Componentluokka ja attribuuttien asettaminen</a></i></small>
+## <small><i><a href='https://github.com/Towwwi/GAS/wiki/3-Ability-System-Componentluokka-ja-attribuuttien-asettaminen'>3 Ability System Componentluokka ja attribuuttien asettaminen</a></i></small>
 
 <small><i><a href='https://github.com/Towwwi/GAS/wiki/4-Kykyjen-aktivointi-ja-antaminen'>4 Kykyjen aktivointi ja antaminen</a></i></small>
 
