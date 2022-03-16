@@ -70,12 +70,12 @@ Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio �
 Kohdassa ”4 Iskut ja kyvyt” käytiin läpi, millaisia kyvyt ja iskut voisi olla ja millaisia niiden ei välttämättä kannata olla. Tässä luvussa tarkastellaan tarkemmin, miten yksinkertainen kyky luodaan, miten kyky annetaan ja miten se aktivoidaan.
 
 Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 6): 
-> - 1.	Pystyykö kykyä aktivoimaan? Aktivoijan pitää tietää, onko kyky valmis suoritettavaksi, ilman sen suorittamista. Esimerkkinä, kyvyn kuvake voidaan  ottaa pois käytöstä silloin kun se ei ole käytettävissä.
-> - 2.	Kutsutaan kyvyn aktivointi eventtiä ”ActivateAbility”, jonka ohjelmoija yli kirjoittaa.
-> - 2.1	Kyvyt käynnistävät AbilityTaskeja aktivoinnin aikana, jotka hoitavat suurimman osan kykyjen suorittamisesta. ”Tick” funktiota ei käytetä   kyvyissä niin kuin useimmissa Actoreissa ja komponenteissa. 
-> - 2.2	Onko resursseja aktivoida Ability? CommitAbility tarkastaa onko aktivoijalla esimerkiksi riittävästi manaa. 
-> - 3.	Aktivoidaan GameplayEvent/AnimationMontage tai Gameplay Effect (tai vaikka nämä kaikki).
-> - 4.	Lopeta kyky funktiolla (EndAbility). (Epic Games, 2004–2021.)
+> 1.	Pystyykö kykyä aktivoimaan? Aktivoijan pitää tietää, onko kyky valmis suoritettavaksi, ilman sen suorittamista. Esimerkkinä, kyvyn kuvake voidaan  ottaa pois käytöstä silloin kun se ei ole käytettävissä.
+> 2.	Kutsutaan kyvyn aktivointi eventtiä ”ActivateAbility”, jonka ohjelmoija yli kirjoittaa.
+> 2.1	Kyvyt käynnistävät AbilityTaskeja aktivoinnin aikana, jotka hoitavat suurimman osan kykyjen suorittamisesta. ”Tick” funktiota ei käytetä   kyvyissä niin kuin useimmissa Actoreissa ja komponenteissa. 
+> 2.2	Onko resursseja aktivoida Ability? CommitAbility tarkastaa onko aktivoijalla esimerkiksi riittävästi manaa. 
+> 3.	Aktivoidaan GameplayEvent/AnimationMontage tai Gameplay Effect (tai vaikka nämä kaikki).
+> 4.	Lopeta kyky funktiolla (EndAbility). (Epic Games, 2004–2021.)
 
 ![Kuva6](https://user-images.githubusercontent.com/55107172/144236180-6bc90c01-571d-4e05-96d1-d0e6e9627887.png)
 
