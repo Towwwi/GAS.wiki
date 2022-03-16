@@ -2,7 +2,8 @@ Tässä osiossa on tarkoitus toteuttaa pakollinen c++-ohjelmointi osuus. Tavoitt
 
 
 GAS ei automaattisesti ole käytössä pelimoottorissa. Se on ollut jo pitkään pelimoottorin koodeissa mutta siitä tehtiin erillinen liitännäinen vasta jälkeenpäin. Liitännäinen pitää laittaa päälle käyttääkseen GAS-ominaisuuksia.
-UE4 yläpalkissa kohta > Settings -> Plugins -> etsi kohta ”Gameplay Abilities”> (kuva 7).
+UE4 yläpalkissa kohta:
+> Settings -> Plugins -> etsi kohta ”Gameplay Abilities”> (kuva 7).
 
 ![Kuva7](https://user-images.githubusercontent.com/55107172/144236545-bc8432e4-e717-449d-9bac-d0a2d5e0af92.png)
 
