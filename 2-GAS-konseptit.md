@@ -11,7 +11,7 @@ Olipa Omistaja-Actor ja Avatar-Actor erillinen tai sama luokka, pitää kummanki
 ## 2.2 Gameplay Tags (Tunnisteet)
 GAS:ia käyttäessä huomaa monessa tilanteessa välttävän ”Boolean”-muuttujien käyttämistä.  Boolean-muuttujalla useasti tarkistetaan, mitä kohtaa koodista pitää toteuttaa, GAS:ia käyttäessä useat toteutettavat ominaisuudet tarkastetaan tunnisteilla. Tunnisteet ovat hierarkkisia nimilistoja ”FGameplayTags”. Tunnisteet ovat muodossa ”Vanhempi. Lapsi. Lapsenlapsi…” ja niillä on todella helppo luokitella ja kuvailla objektien tilaa. (Tranek 2021, 4.2.)
 
-Seuraavassa kuvassa (Kuva 3) on tunniste ”Element.Fire. Burning”. Tässä tapauksessa kyseinen tunniste voisi tulla pelaajalle, jos hahmo osuu palavaan esineeseen. Vanhempi on ”Elementti”, lapsi on ”Tuli” ja lapsenlapsi on ”Palaminen”. Jos hahmo osuu veteen, voisi se saada Tagin ”Elementti.Vesi. Sam-muminen”. Jos tulelle ja vedelle ei tule olemaan muita ominaisuuksia kuin palaminen ja sammuminen, voisi tunnisteet olla myös vain ”Element.Fire” ja ”Element.Water”.
+Seuraavassa kuvassa (Kuva 3) on tunniste ”Element.Fire. Burning”. Tässä tapauksessa kyseinen tunniste voisi tulla pelaajalle, jos hahmo osuu palavaan esineeseen. Vanhempi on ”Elementti”, lapsi on ”Tuli” ja lapsenlapsi on ”Palaminen”. Jos hahmo osuu veteen, voisi se saada Tagin ”Elementti.Vesi. Sammuminen”. Jos tulelle ja vedelle ei tule olemaan muita ominaisuuksia kuin palaminen ja sammuminen, voisi tunnisteet olla myös vain ”Element.Fire” ja ”Element.Water”.
 
  ![Kuva5](https://user-images.githubusercontent.com/55107172/144235336-d6cdd82b-abb4-41f9-a6ab-5cef8b55d2a3.png)
 Kuva 3. Hahmolle tai asialle annetaan tällainen tunniste, kun se on tulessa.
