@@ -7,7 +7,8 @@ Tässä osioissa käydään läpi, mikä on GAS-liitännäinen, mitä hyötyä s
 ”Gameplay Ability System (GAS eli kykyjärjestelmä)” on Epic Gamesin luoma laajennus Unreal Engine-pelimoottorille. Se luotiin alun perin pelin Paragon-hahmojen iskujen ja kykyjen luomiseen. Paragon kuitenkaan ei ikinä päässyt julkaisupisteeseen asti, mutta siinnä käytetyt työkalut ja mallit jäivät Unreal Engine 4:n ja Unreal Engine 5:n käyttöön ilmaiseksi. Myöhemmin Epic Games hyödynsi GAS:ia pelissä Fortnite, joka oli jättimenestys (kuva 1). (Prinke 2021.)
 
 ![1200px-Fortnite_gameplay](https://user-images.githubusercontent.com/55107172/144231425-0e46546f-b08d-4bf5-bcf3-6a0246fc7d77.png)
-Kuva 1. Pelin Fortnite kaikki kyvyt ja rakentaminen on tehty käyttäen GAS-liitännäistä (Wikipedia 2021).
+
+*Kuva 1. Pelin Fortnite kaikki kyvyt ja rakentaminen on tehty käyttäen GAS-liitännäistä (Wikipedia 2021).*
 
 GAS ei kuitenkaan heti tullut pelikehittäjien suosioon. Pitkään GAS ei ollut valittavissa laajennuksien joukosta ja se oli vain sisällä pelimoottorin koodissa. Pelikehittäjät eivät siis välttämättä tienneet edes sen olemassaoloa, tai sitä ei osattu hyödyntää. Myös dokumentaatio oli äärimmäisen puutteellista. Myöhemmin Epic Games kuitenkin lisäsi erillisen valinnan laajennukset valikkoon nimeltä ”Gameplay Ability System”. Siitä lähtien GAS:n käyttö on yleistynyt suuresti ja dokumentaatiota aiheesta löytyy jo paljon enemmän. (Sabre-DartStudios 2018.)
 
