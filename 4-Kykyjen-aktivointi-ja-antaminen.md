@@ -6,25 +6,29 @@ Kyvyistä ja iskuista ei ole paljoa iloa, jos niitä ei pysty aktivoimaan. Demos
 
 1. Luodaan GameplayAbilityBase niminen C++-luokka, joka periytyy GameplayAbility-luokasta. Tähän luokkaan lisätään tarvittavia enumeraatioita, ominaisuuksia ja tunnisteita. C++-luokasta tehdään Blueprint, josta kaikki pelin kyvyt periytyvät.
 
-2. Kaikilla Unreal Engine projekteilla on Header-tiedosto nimeltä ProjektinNimi.h. Header-tiedostoon luodaan enumeraatio-luokka. Kaikki kyvyt tullaan lisäämään Input-asetuksiin Unreal Enginessä ja siellä niille valitaan sopiva näppäin. Header-tiedostoon lisättyjen enumeraatioiden nimet täytyy olla samat kuin Unreal Enginen Input-asetuksissa (Kuva 47, 48). 
+2. Kaikilla Unreal Engine projekteilla on Header-tiedosto nimeltä ProjektinNimi.h. Header-tiedostoon luodaan enumeraatio-luokka. Kaikki kyvyt tullaan lisäämään Input-asetuksiin Unreal Enginessä ja siellä niille valitaan sopiva näppäin. Header-tiedostoon lisättyjen enumeraatioiden nimet täytyy olla samat kuin Unreal Enginen Input-asetuksissa (kuva 46, 47). 
 
 ![45](https://user-images.githubusercontent.com/55107172/146435077-d70fb21b-2c2b-4c38-9a17-9e5bb2a4b0d1.PNG)
-Kuva 47. ProjektinNimi.h // Enumeraatio-luokka
+
+*Kuva 46. ProjektinNimi.h // Enumeraatio-luokka*
 
 ![46](https://user-images.githubusercontent.com/55107172/146435086-cc3063b0-458b-4089-88a8-948042dfbd0b.PNG)
-Kuva 48. Unreal enginessä lisätyt Input-asetukset.
+
+*Kuva 47. Unreal enginessä lisätyt Input-asetukset.*
 
 Confirm ja Cancel-enumeraatiot ovat kykyjä varten, missä esimerkiksi täytyy valita iskun tippumispaikka tai peruuttaa sen valitsemisen. None-enumeraatio on kyvyille joita pelaajan ei tarvitse käynnistää näppäimellä.
 
-3. Jokaiselle abilitylle tulee olemaan oma näppäimensä joten se pitää saada helposti määriteltyä, tämä tapahtuu GameplayAbilityBase-luokassa. AbilityBase-luokka tarvitsee konstruktorin sekä kaksi enumeraatiota, joidenka arvon voi valita Unreal Enginessä. !!!! SELITÄ TÄHÄN MITÄ ENUMERAATIOT TEKEE !!!!!!!!!!!!. Luokkaan kannattaa myös lisätä boolean-attribuutti joka määrittelee, pitääkö kyvyn aktivoitua heti kun pelihahmo saa sen käyttöönsä(Kuva 49).
+3. Jokaiselle abilitylle tulee olemaan oma näppäimensä joten se pitää saada helposti määriteltyä, tämä tapahtuu GameplayAbilityBase-luokassa. AbilityBase-luokka tarvitsee konstruktorin sekä kaksi enumeraatiota, joidenka arvon voi valita Unreal Enginessä. !!!! SELITÄ TÄHÄN MITÄ ENUMERAATIOT TEKEE !!!!!!!!!!!!. Luokkaan kannattaa myös lisätä boolean-attribuutti joka määrittelee, pitääkö kyvyn aktivoitua heti kun pelihahmo saa sen käyttöönsä (kuva 48).
 
 ![47](https://user-images.githubusercontent.com/55107172/146437760-b29f78db-4ef3-434c-91a5-ffb17e11a8a3.PNG)
-Kuva 49. GameplayAbilityBase.h
 
-4. Konstruktorin sisällä voi määritelle tunnisteita jotka ovat jokaiselle kyvyille vakioita. Jos pelihahmo on kuollut tai taintunut, se voisi saada kuvanmukaiset tunnisteet (Kuva 50). Konstruktorissa määritellään myös kyvyn ilmentymäkäytäntö.
+*Kuva 48. GameplayAbilityBase.h*
+
+4. Konstruktorin sisällä voi määritelle tunnisteita jotka ovat jokaiselle kyvyille vakioita. Jos pelihahmo on kuollut tai taintunut, se voisi saada kuvanmukaiset tunnisteet (kuva 49). Konstruktorissa määritellään myös kyvyn ilmentymäkäytäntö.
 
 ![49](https://user-images.githubusercontent.com/55107172/146438359-928171e3-2ca7-4621-82e5-688337459c89.PNG)
-Kuva 50. GameplayAbilityBase.cpp
+
+*Kuva 49. GameplayAbilityBase.cpp*
 
 5. HeroCharacter-luokkaan lisätään vielä funktio joka kytkee pelihahmolle ASC:n syötteet päälle. Tätä funktiota kutsutaan HeroCharacter-luokan OnPosessed-funktiossa sekä varmistamiseksi myös OnRep-funktiossa.
 
@@ -108,12 +112,12 @@ void ACharacterBase::AddCharacterAbilities()
 }
 
 ```
-5. Nyt HeroCharacter-Blueprintissä pystyy määrittelemään, mitkä kyvyt hahmolle annetaan syntyessä (Kuva 51). Tällä hetkellä ei kuitenkaan vielä ole luotu kykyä, minkä hahmo pystyisi aktivoimaan.
+5. Nyt HeroCharacter-Blueprintissä pystyy määrittelemään, mitkä kyvyt hahmolle annetaan syntyessä (kuva 50). Tällä hetkellä ei kuitenkaan vielä ole luotu kykyä, minkä hahmo pystyisi aktivoimaan.
 
 ![50](https://user-images.githubusercontent.com/55107172/146950827-27043110-9c36-4648-997c-e4294dc79711.PNG)
-Kuva 51. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä
+*Kuva 50. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä.*
 
-6. HeroCharacter-luokan PosessedBy-funktiossa kutsutaan luotua AddCharacterAbilities-funktiota (Kuva 52).
+6. HeroCharacter-luokan PosessedBy-funktiossa kutsutaan luotua AddCharacterAbilities-funktiota (kuva 51).
 
 ![52](https://user-images.githubusercontent.com/55107172/147260740-ec0fc574-2064-4c59-953f-2b8834435c3f.PNG)
-Kuva 52. HeroCharacter.cpp // AddCharacterAbilities
+*Kuva 51. HeroCharacter.cpp // AddCharacterAbilities*
