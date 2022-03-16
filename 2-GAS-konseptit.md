@@ -77,4 +77,5 @@ Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 7):
 4.	Lopeta kyky funktiolla (EndAbility). (Epic Games, 2004–2021.)
 
 ![Kuva6](https://user-images.githubusercontent.com/55107172/144236180-6bc90c01-571d-4e05-96d1-d0e6e9627887.png)
+
 *Kuva 5. Tässä on yksinkertaisen kyvyn elinkaari, joka toistaa animaation ja asettaa efektin kyvyn aktivoijaan. Elinkaaren vaiheet ovat kommentoitu eri väreillä.*
