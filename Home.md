@@ -7,12 +7,11 @@
 * <small><i><a href='https://github.com/Towwwi/GAS/wiki/1-Gameplay-Ability-System#13iskut-ja-kyvyt'>1.3 Iskut ja kyvyt</a></i></small>
 
 ## <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit'>2 GAS konseptit</a></i></small>
-* <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
-* <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
-* <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
-* <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
-* <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
-
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit#21ability-system-component'>2.1 Ability System Component</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit#22-gameplay-tags-tunnisteet'>2.2 Gameplay Tags (Tunnisteet)</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit#23attributes'>2.3 Attributes</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit#24gameplay-effects'>2.4 Gameplay Effects</a></i></small>
+* <small><i><a href='https://github.com/Towwwi/GAS/wiki/2-GAS-konseptit#55gameplay-ability'>5.5 Gameplay Ability</a></i></small>
 
 ## <small><i><a href='https://github.com/Towwwi/GAS/wiki/3-Ability-System-Componentluokka-ja-attribuuttien-asettaminen'>3 Ability System Componentluokka ja attribuuttien asettaminen</a></i></small>
 * <small><i><a href='@@@@@@@@@@@@@@@@@@@@@@'>@@@@@@@@@@@@@@@</a></i></small>
