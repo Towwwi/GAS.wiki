@@ -194,8 +194,7 @@ struct DefaultDamageStatics
 
 	DefaultDamageStatics()
 	{
-		// Capture the Target's DefensePower attribute. Do not snapshot it, because we want to use the health value at the moment we apply the 
-                execution.
+                // Capture attributes
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UAttributeSetBase, DefensePower, Target, false);
 
 		// Capture the Source's AttackPower. We do want to snapshot this at the moment we create the GameplayEffectSpec that will execute the 
