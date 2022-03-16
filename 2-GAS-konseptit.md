@@ -11,7 +11,7 @@ Olipa Omistaja-Actor ja Avatar-Actor erillinen tai sama luokka, pitää kummanki
 ## 2.2 Gameplay Tags (Tunnisteet)
 GAS:ia käyttäessä huomaa monessa tilanteessa välttävän ”Boolean”-muuttujien käyttämistä.  Boolean-muuttujalla useasti tarkistetaan, mitä kohtaa koodista pitää toteuttaa, GAS:ia käyttäessä useat toteutettavat ominaisuudet tarkastetaan tunnisteilla. Tunnisteet ovat hierarkkisia nimilistoja ”FGameplayTags”. Tunnisteet ovat muodossa ”Vanhempi. Lapsi. Lapsenlapsi…” ja niillä on todella helppo luokitella ja kuvailla objektien tilaa. (Tranek 2021, 4.2.)
 
-Seuraavassa kuvassa (Kuva 3) on tunniste ”Element.Fire. Burning”. Tässä tapauksessa kyseinen tunniste voisi tulla pelaajalle, jos hahmo osuu palavaan esineeseen. Vanhempi on ”Elementti”, lapsi on ”Tuli” ja lapsenlapsi on ”Palaminen”. Jos hahmo osuu veteen, voisi se saada Tagin ”Elementti.Vesi. Sammuminen”. Jos tulelle ja vedelle ei tule olemaan muita ominaisuuksia kuin palaminen ja sammuminen, voisi tunnisteet olla myös vain ”Element.Fire” ja ”Element.Water”.
+Seuraavassa kuvassa (kuva 2) on tunniste ”Element.Fire. Burning”. Tässä tapauksessa kyseinen tunniste voisi tulla pelaajalle, jos hahmo osuu palavaan esineeseen. Vanhempi on ”Elementti”, lapsi on ”Tuli” ja lapsenlapsi on ”Palaminen”. Jos hahmo osuu veteen, voisi se saada Tagin ”Elementti.Vesi. Sammuminen”. Jos tulelle ja vedelle ei tule olemaan muita ominaisuuksia kuin palaminen ja sammuminen, voisi tunnisteet olla myös vain ”Element.Fire” ja ”Element.Water”.
 
  ![Kuva5](https://user-images.githubusercontent.com/55107172/144235336-d6cdd82b-abb4-41f9-a6ab-5cef8b55d2a3.png)
 
@@ -35,7 +35,7 @@ Päätapa muuttaa attribuuttien arvoja on aina GAS:n ”GameplayEffect”.  (Tra
 Attribuutit koostuvat kahdesta arvosta, ”BaseValue (perusarvo)” ja ”CurrentValue (nykyarvo)”. Perusarvo on alkuperäinen arvo attribuutille, joka sille on annettu, esimerkiksi elämäpisteen perusarvo voisi olla sata. Nykyarvo on alkuperäinen arvo, johon lisätään jonkin efektin seurauksena plus- tai miinusarvoinen luku. Jos perusarvo on elämäpisteissä sata, eikä pelihahmo ole vahingoittunut, on myös nykyarvo sata. Jos pelihahmo vahingoittuu, hahmo ottaa -25 vahinkoa viholliselta, jonka jälkeen perusarvo edelleen on sata, mutta nykyarvoon lisätään vahingon määrä ja nyt nykyarvo on 75, koska lisätty summa oli miinusmerkkinen. (Tranek 2021, 4.3.2.)
 
 ### 2.3.2	Attribute set
-Attribuutit luodaan ”UAttributeSet”-luokkaan, eli attribuuttikokoelmaan. Ohjel-moijan kannattaa tehdä UAttributeSet-luokasta aliluokka (kuva 4). AttributeSet luodaan Omistaja-Actorin konstruktorissa ja se automaattisesti rekisteröityy sen ASC:hen. Tämä on tehtävä hyödyntäen C++-ohjelmointikieltä. (Tranek 2021, 4.4.1.)
+Attribuutit luodaan ”UAttributeSet”-luokkaan, eli attribuuttikokoelmaan. Ohjel-moijan kannattaa tehdä UAttributeSet-luokasta aliluokka (kuva 3). AttributeSet luodaan Omistaja-Actorin konstruktorissa ja se automaattisesti rekisteröityy sen ASC:hen. Tämä on tehtävä hyödyntäen C++-ohjelmointikieltä. (Tranek 2021, 4.4.1.)
 
 ![Kuva1](https://user-images.githubusercontent.com/55107172/144233815-6b11a395-39d6-49b5-9e72-511e780bac9f.png)
 
@@ -49,26 +49,26 @@ Olen aiemmissa osioissa puhunut efekteistä, joilla vaikutetaan attribuutteihin 
 
 Efektejä käytetään attribuuttien ja GameplayTagien muuttamiseen, sekä ”GameplayCue” lisäämiseen ja käynnistämiseen. Esimerkkinä voisi olla tilanne, jossa vihollinen vahingoittaa pelaajaa. Vihollinen osuu pelaajaan ja efekti aiheuttaa vahinkoa pelaajan elämäpisteisiin, eli vähentää tietyn määrän pelaajan attribuutista ”CurrentHealth (Nykyiset elämäpisteet)”. Efektit muuttavat attribuutteja ”Modifiers (muunnin)” ja ”Executions (toteutuksien)” kautta. (Tranek 2021, 4.5.1.)
 
-Efekteillä on kolme eri pituusmäärettä: ”Instant (välitön)”, ”Duration (kestoaika)” ja ”Infinite (loputon)” (kuva 5).
+Efekteillä on kolme eri pituusmäärettä: ”Instant (välitön)”, ”Duration (kestoaika)” ja ”Infinite (loputon)” (kuva 4).
 
 -	Välitöntä efektiä käytetään välittömiin attribuuttien muutoksiin. Esimerk-kinä kyseisestä efektistä voisi olla hahmon vahingon ottaminen
 -	Kestoaika efektiä voisi käyttää esimerkiksi kyvyissä tai juomissa, jotka nostavat hahmon voimia tai nopeutta väliaikaisesti.
 -	Loputtomat efektit poistuvat vain viittaamalla hahmon ASC:hen ja pois-tamalla ne manuaalisesti. (Tranek 2021, 4.5.1.)
 
 ![Kuva2](https://user-images.githubusercontent.com/55107172/144234712-20afa191-a24b-4791-9d57-d5d7843c07ee.png)
-Kuva 5. Tässä on välitön efekti, jolla määritetään pelihahmon täydet elämäpisteet (MaxHealth)-attribuutin arvoksi kymmenentuhatta. 
+*Kuva 4. Tässä on välitön efekti, jolla määritetään pelihahmon täydet elämäpisteet (MaxHealth)-attribuutin arvoksi kymmenentuhatta. *
 
 ### 2.4.1	Gameplay Efektin asettaminen
-Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio ”ApplyGameplayEffectToSelf” tai ”ApplyGameplayEffectToTarget”. Tämä funk-tio ottaa parametrinä viittauksen ASC:hen ja lisää valitun efektin siihen (kuva 6). (Tranek, 2021, 4.5.2.)
+Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio ”ApplyGameplayEffectToSelf” tai ”ApplyGameplayEffectToTarget”. Tämä funk-tio ottaa parametrinä viittauksen ASC:hen ja lisää valitun efektin siihen (kuva 5). (Tranek, 2021, 4.5.2.)
 
 ![Kuva3](https://user-images.githubusercontent.com/55107172/144234848-65c36122-5a55-4b8d-8898-e6556d24c295.png)
 
-*Kuva 4. Kuvassa on tilanne isku, jossa ammus on osunut kohteeseen, kohteesta on otettu dataa, data kertoo meille mihin osuimme ja nyt kohteeseen pystyy lisäämään halutun efektin.*
+*Kuva 5. Kuvassa on tilanne isku, jossa ammus on osunut kohteeseen, kohteesta on otettu dataa, data kertoo meille mihin osuimme ja nyt kohteeseen pystyy lisäämään halutun efektin.*
 
 ## 5.5	Gameplay Ability
 Kohdassa ”4 Iskut ja kyvyt” käytiin läpi, millaisia kyvyt ja iskut voisi olla ja millaisia niiden ei välttämättä kannata olla. Tässä luvussa tarkastellaan tarkemmin, miten yksinkertainen kyky luodaan, miten kyky annetaan ja miten se aktivoidaan.
 
-Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 7): 
+Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 6): 
 1.	Pystyykö kykyä aktivoimaan? Aktivoijan pitää tietää, onko kyky valmis suoritettavaksi, ilman sen suorittamista. Esimerkkinä, kyvyn kuvake voi-daan ottaa pois käytöstä silloin kun se ei ole käytettävissä.
 2.	Kutsutaan kyvyn aktivointi eventtiä ”ActivateAbility”, jonka ohjelmoija yli kirjoittaa.
 2.1	Kyvyt käynnistävät AbilityTaskeja aktivoinnin aikana, jotka hoitavat suu-rimman osan kykyjen suorittamisesta. ”Tick” funktiota ei käytetä kyvyissä niin kuin useimmissa Actoreissa ja komponenteissa. 
@@ -78,4 +78,4 @@ Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 7):
 
 ![Kuva6](https://user-images.githubusercontent.com/55107172/144236180-6bc90c01-571d-4e05-96d1-d0e6e9627887.png)
 
-*Kuva 5. Tässä on yksinkertaisen kyvyn elinkaari, joka toistaa animaation ja asettaa efektin kyvyn aktivoijaan. Elinkaaren vaiheet ovat kommentoitu eri väreillä.*
+*Kuva 6. Tässä on yksinkertaisen kyvyn elinkaari, joka toistaa animaation ja asettaa efektin kyvyn aktivoijaan. Elinkaaren vaiheet ovat kommentoitu eri väreillä.*
