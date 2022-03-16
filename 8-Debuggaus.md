@@ -2,8 +2,14 @@ Tässä osiossa katsotaan miten GAS:ia pystyy debuggaamaan. Tavoitteena on oppia
 
 ## 8.1 Debugger ja kykyjen debuggaus
 
-### 1. Kykyä ei pysty aktivoimaan näppäimellä.
-Kyvyn GameplayAbility-blueprintistä kannattaa tarkistaa että kyvylle on annettu sopiva AbilityID ja InputID. C++ tiedostossa määritellyt kykyjen Input-enumeraatiot pitää olla täysin samat kuin Unreal Enginen Input-asetuksissa. Kannattaa tarkistaa myös onko hahmon blueprintille annettu kyseistä kykyä. Debuggerilla pystyy katsomaan mitä kykyjä on käynnissä. Käynnissä oleva kyky mahdollisesti estää uusien kykyjen aktivoitumisen.
+GAS:n debuggaustyökalu aukeaa kirjoittamalla editorin konsoliin "showdebug abilitysystem". Kirjoittamalla konsoliin "AbilitySystem.Debug.NextCategor" voi vaihtaa debuggaustyökalun sivua (kuva 1000).
 
-### 2. Kyky ei ota vastaan projektiilin GameplayEvent-tapahtumaa
-Kaikki kyvyn Wait-funktiot sammuvat kun kyky sammuu. Kannattaa tarkistaa onko kyky enää käynnissä kun projektiili osuu kohteeseen esimerkiksi, poistamalla kyvyn EndAbility-funktiota väliaikaisesti. 
+![image](https://user-images.githubusercontent.com/55107172/158522440-6ead1941-662b-4d55-b66b-d1a3731fcb4b.png)
+Kuva 1000. Showdebug abilitysystem
+
+Katsomalla vihollista ja painamalla (')-näppäintä voi myös avata Apostrophe-debuggerin. NumPad3-näppäimellä aukeaa Ability-debugger, josta näkee hyödyllistä tietoa esimerkiksi, aktiiviset tunnisteet, efektit ja kyvyt (kuva 1001).
+
+![image](https://user-images.githubusercontent.com/55107172/158523092-7cd997c5-dfe1-48db-8836-774388168138.png)
+Kuva 1001. Apostrophe-AbilityDebugger
+
+
