@@ -44,6 +44,6 @@
 * <small><i><a href='https://github.com/Towwwi/GAS/wiki/8-Debuggaus#81-debugger-ja-kykyjen-debuggaus'>8.1 Debugger ja kykyjen debuggaus</a></i></small>
 
 
-### <small><i><a href='https://github.com/Towwwi/GAS/wiki/7-Demo-toteutus'>9 Lähdeluettelo</a></i></small>
+## <small><i><a href='https://github.com/Towwwi/GAS/wiki/7-Demo-toteutus'>9 Lähdeluettelo</a></i></small>
 
-### <small><i><a href='https://github.com/Towwwi/GAS/wiki/K%C3%A4sitteet'>Käsitteet</a></i></small>
+## <small><i><a href='https://github.com/Towwwi/GAS/wiki/K%C3%A4sitteet'>Käsitteet</a></i></small>
