@@ -20,4 +20,4 @@ RPG-peleissä taistelutyylejä on monenlaisia. Minun demossani vihollinen pitä�
 
 Kun pelaaja tai vihollinen iskee, pitää toteuttaa jonkinlainen tapa tarkastaa, osuuko ase tai isku kohteeseen/kohteisiin. Osuessa kohteen elämäpisteet vähentyvät ja samalla siihen pystyy määritellä muun valitun ominaisuuden, esimerkiksi myrkytyksen. Iskun voi tähdätä huti tai sen pystyy väistämään. Iskut maksavat manaa ja tuottavat erimäärän vahinkoa. Joitakin iskuja voi myös käyttää nopeammin uudestaan kuin toisia. 
 
-Aikaa on rajatusti ja tuotan demo:n yksin, joten pelitoimintoihin jää puutteita. Tavoitteeni on kuitenkin saada demosta pelattava.
+Aikaa on rajatusti ja tuotan demo:n yksin, joten pelitoimintoihin jää puutteita. Tavoitteeni on kuitenkin saada demosta pelattavan näköinen toteutus, josta näkee helposti mahdollisuuksia jatkaa valmiin pelin tuottamista.
