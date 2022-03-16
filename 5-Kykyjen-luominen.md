@@ -83,24 +83,27 @@ Kyky koostuu viidestä luokasta, GameplayAblityBase-luokka, kolme GameplayEffect
 
 *Kuva 62. GA_HealthRegen*
 
-Nyt kyky maksaa valitun määrän Mana-attribuuttia ja sitä ei voi käyttää peräkkäin. Jos kyky ei toimi halutusti, kannattaa lukea dokumentaatiosta kohta [Debuggaus](https://github.com/Towwwi/GAS/wiki/8-Debuggaus)
+Nyt kyky maksaa valitun määrän Mana-attribuuttia ja sitä ei voi käyttää peräkkäin. Jos kyky ei toimi halutusti, kannattaa lukea dokumentaatiosta kohta [debuggaus](https://github.com/Towwwi/GAS/wiki/8-Debuggaus)
 
 12. Kykyyn voi halutessaan luoda vielä visuaalisen-efektin. Visuaaliset asiat hoidetaan yleensä GameplayCue-luokilla. CUE-luokka replikoituu automaattisesti kaikille pelaajille eikä niiden replikointi ole niin raskasta serverille. Optimaalisessa moninpelissä kaikki kykyjen toiminnot pitäisi tapahtua vain serverillä, ja mitä pelaajille näkyy on vain visuaalinen esitys siitä. Visuaalinen esitys yleensä on CUE-luokassa tehty partikkeli ja ääni. GameplayCueNotify_Static on luokka jota HealthRegen-kyky käyttää.
 
-13. CUE-luokassa on valmiita funktiota jotka voi ylikirjoittaa. HealthRegen-kyvyssä tarvitaan niistä vain OnExecute-funktiota. Kun CUE-luokka käynnistyy se luo partikkelin. Partikkeli jää elämään loputtomiin jos sitä ei ole määritetty loppumaan. Demossa partikkeli on määritetty syntymään vain kerran ParticleSystem-luokassa (Kuva 65).
+13. CUE-luokassa on valmiita funktiota jotka voi ylikirjoittaa. HealthRegen-kyvyssä tarvitaan niistä vain OnExecute-funktiota. Kun CUE-luokka käynnistyy se luo partikkelin. Partikkeli jää elämään loputtomiin jos sitä ei ole määritetty loppumaan. Demossa partikkeli on määritetty syntymään vain kerran ParticleSystem-luokassa (kuva 63).
 
 ![U65](https://user-images.githubusercontent.com/55107172/148232267-a9e07a66-1eab-4902-bb98-58533b9ea414.PNG)
-Kuva 65. CUE_HealthRegen
 
-14. ClassDefaults-valikossa pystyy lisäämään myös GameplayCue-luokalle tunnisteen. Kun GE_HealthRegen-efekti aktivoituu se aktivoi myös GameplayCue-luokan tunnisteen perusteella (Kuva 66).
+*Kuva 63. CUE_HealthRegen*
+
+14. ClassDefaults-valikossa pystyy lisäämään myös GameplayCue-luokalle tunnisteen. Kun GE_HealthRegen-efekti aktivoituu se aktivoi myös GameplayCue-luokan tunnisteen perusteella (kuva 64).
 
 ![U64](https://user-images.githubusercontent.com/55107172/148232378-882b198d-11ad-4468-9209-90c73c23aeb3.PNG)
-Kuva 66. CUE_HealthRegen
 
-15. GE_HealthRegen-luokassa ClassDefaults-valikossa on kohta "Display", johon lisätään GameplayCueTag-tunniste (Kuva 67).
+*Kuva 64. CUE_HealthRegen*
+
+15. GE_HealthRegen-luokassa ClassDefaults-valikossa on kohta "Display", johon lisätään GameplayCueTag-tunniste (kuva 65).
 
 ![U66](https://user-images.githubusercontent.com/55107172/148232944-8d912e9c-b992-46ca-b5ee-2eff1dcf5be7.PNG)
-Kuva 67. GE_HealthRegen
+
+*Kuva 65. GE_HealthRegen*
 
 ## 5.2 Vaativampi kyky
 
@@ -114,52 +117,59 @@ Seuraava kyky on nimeltään tulipallo(GA_Fireball). Kyky periytyy GameplayAbili
 
 Tällä hetkellä projektiili ei kuitenkaan vielä tuota vahinkoa.
 
-1. Otetaan kyvyn omistaja muistiin ja tarkistetaan pystyykö kykyä aktivoimaan (Kuva 68).
+1. Otetaan kyvyn omistaja muistiin ja tarkistetaan pystyykö kykyä aktivoimaan (kuva 66).
 
 ![53](https://user-images.githubusercontent.com/55107172/147578006-6401a886-7273-4e72-85a0-76947365f4c8.PNG)
-Kuva 68. GA_Fireball
 
-2. Toistetaan animaatio ja määritellään kyky loppumaan On-tapahtumissa (Kuva 69).
+*Kuva 66. GA_Fireball*
 
-3. Tässä kyvyssä synnytetään projektiili, joka on erillinen luokkansa. Projektiili luodaan SpawnActorFromClass-funktiolla. Funktiossa määritellään luotava luokka, miten päin se syntyy maailmaan, törmäys-asetuksia sekä omistaja ja Instigator-luokka. Projektiili luodaan kohdassa neljä, joten Class-funktion voi vielä jättää tyhjäksi. Omistaja ja Instigator-luokka on GetPlayerCharacter-funktiolla saatu HeroCharacter-luokka. HeroCharacter-luokasta voi myös ottaa GetActorTransform-funktiolla arvon projektiilin SpawnTransform-muuttujaan (Kuva 69).
+2. Tässä kyvyssä synnytetään projektiili, joka on erillinen luokkansa. Projektiili luodaan SpawnActorFromClass-funktiolla. Funktiossa määritellään luotava luokka, miten päin se syntyy maailmaan, törmäys-asetuksia sekä omistaja ja Instigator-luokka. Projektiili luodaan kohdassa neljä, joten Class-funktion voi vielä jättää tyhjäksi. Omistaja ja Instigator-luokka on GetPlayerCharacter-funktiolla saatu HeroCharacter-luokka. HeroCharacter-luokasta voi myös ottaa GetActorTransform-funktiolla arvon projektiilin SpawnTransform-muuttujaan (kuva 67).
 
 ![54](https://user-images.githubusercontent.com/55107172/147578028-d36d6210-e65a-4428-a4ac-ef7f9afdc99a.PNG)
-Kuva 69. GA_Fireball // Toistetaan animaatio ja synnytetään projektiili.
 
-4. Nyt on hyvä aika luoda alustava projektiili-Blueprint. Tarkoituksena projektiililla on lentää määritelty matka ja tarkastaa mihin se osuu. Osuttuaan se lähettää tapahtuman EvenTag-muodossa projektiilin Instigator-luokalle, eli tässä tapauksessa HeroCharacter-luokalle. Luodaan siis uusi Actor-Blueprint, esimerkiksi PROJ_Fireball (PROJ=projectile). Myöhemmin luodaan vielä ProjectileBase-Blueprint, josta kaikki projektiilit periytyvät. Projektiilille luodaan Sphere-muoto, Box/SphereCollision-törmäysmuoto ja ProjectileMovement-komponentti (Kuva 70). 
+*Kuva 67. GA_Fireball // Toistetaan animaatio ja synnytetään projektiili.*
+
+3. Nyt on hyvä aika luoda alustava projektiili-Blueprint. Tarkoituksena projektiililla on lentää määritelty matka ja tarkastaa mihin se osuu. Osuttuaan se lähettää tapahtuman EvenTag-muodossa projektiilin Instigator-luokalle, eli tässä tapauksessa HeroCharacter-luokalle. Luodaan siis uusi Actor-Blueprint, esimerkiksi PROJ_Fireball (PROJ=projectile). Myöhemmin luodaan vielä ProjectileBase-Blueprint, josta kaikki projektiilit periytyvät. Projektiilille luodaan Sphere-muoto, Box/SphereCollision-törmäysmuoto ja ProjectileMovement-komponentti (kuva 68). 
 Projektiili-luokka on nyt olemassa, joten sen pystyy laittamaan nyt kohdassa viisi määriteltyyn funktioon synnytettäväksi luokaksi GA_Fireball-luokan sisällä.
 
 ![59](https://user-images.githubusercontent.com/55107172/147578239-0f09d576-95b6-4b65-8dce-41087a87bde9.PNG)
-Kuva 70. PROJ_Fireball
 
-5. Määritellään BeginPlay-tapahtumassa miten pitkään projektiili kuuluu lentää ilmassa, ennen kuin se katoaa (Kuva 71).
+*Kuva 68. PROJ_Fireball*
+
+4. Määritellään BeginPlay-tapahtumassa miten pitkään projektiili kuuluu lentää ilmassa, ennen kuin se katoaa (kuva 69).
 
 ![60](https://user-images.githubusercontent.com/55107172/147578260-66106176-80b6-4734-b88a-93cf839927f6.PNG)
-Kuva 71. PROJ_Fireball // Projektiilin lentomatka määrittely
 
-6. Tarkistetaan mihin Collision-komponentti osuu OverLap-funktiolla. Nyt haluan että projektiili reagoi vain luomaani BP_TestEnemyCharacter-Blueprinttiin, joka on vain HeroCharacter-aliluokka erivärisenä. Jatkossa luodaan EnemyCharacterBase-luokka josta kaikki viholliset periytyvät ja osumaa voi tarkastella niihin. Kannattaa myös huomioida että ensimmäisenä Collision-komponentti luultavasti osuu projektiilin luojaan ja pitääkö sen tuhoutua jos se osuu vaikka seinään. Tällä hetkellä riittää kuitenkin että se reagoi vain yhteen haluttuun kohteeseen (Kuva 72).
+*Kuva 69. PROJ_Fireball // Projektiilin lentomatka määrittely*
+
+5. Tarkistetaan mihin Collision-komponentti osuu OverLap-funktiolla. Nyt haluan että projektiili reagoi vain luomaani BP_TestEnemyCharacter-Blueprinttiin, joka on vain HeroCharacter-aliluokka erivärisenä. Jatkossa luodaan EnemyCharacterBase-luokka josta kaikki viholliset periytyvät ja osumaa voi tarkastella niihin. Kannattaa myös huomioida että ensimmäisenä Collision-komponentti luultavasti osuu projektiilin luojaan ja pitääkö sen tuhoutua jos se osuu vaikka seinään. Tällä hetkellä riittää kuitenkin että se reagoi vain yhteen haluttuun kohteeseen (kuva 70).
 
 ![61](https://user-images.githubusercontent.com/55107172/147580266-b6e1e234-c8c9-42e3-89c1-6ebe4bd058f5.PNG)
-Kuva 72.  PROJ_Fireball
 
-7. Jos projektiili osuu oikeaan kohteeseen siitä kannattaa ottaa ylös tietoa jota voi hyödyntää. Tähän tarvitaan osutun kohteen ASC, jonka saa helposti GetAbilitySystemComponent-funktiolla. Kun ASC on muistissa, siitä voi luoda GameplayEventData-rakenteen. Rakenteeseen kannattaa tässä tapauksessa lisätä Target-viittaus, joka on osuttu Actor-luokka ja valinnaiseksi objektiksi voi laittaa sen ASC:n.
-Nyt kyvyn Instigator-luokalle on ilmoitettava että kyky on osunut kohteeseen. Tämä tehdään SendGameplayEventToActor-funktiolla johon luodaan uusi Event-tunniste. Tunniste kannattaa olla tapahtumaa kuvaava ja sen tyyli on sama kuin kaikissa GAS:n tunnisteissa, esimerkiksi Projectile.DamageActivation. Funktioon liitetään myös Payload-rakenteeseen äsken luotu GameplayEventData-rakenne sekä Actor-määrittelyyn GetInstigator-funktiolla projektiilin Instigator-luokka. Viimeisenä tuhotaan projektiili DestroyActor-funktiolla (Kuva 73).
+*Kuva 70.  PROJ_Fireball*
+
+6. Jos projektiili osuu oikeaan kohteeseen siitä kannattaa ottaa ylös tietoa jota voi hyödyntää. Tähän tarvitaan osutun kohteen ASC, jonka saa helposti GetAbilitySystemComponent-funktiolla. Kun ASC on muistissa, siitä voi luoda GameplayEventData-rakenteen. Rakenteeseen kannattaa tässä tapauksessa lisätä Target-viittaus, joka on osuttu Actor-luokka ja valinnaiseksi objektiksi voi laittaa sen ASC:n.
+Nyt kyvyn Instigator-luokalle on ilmoitettava että kyky on osunut kohteeseen. Tämä tehdään SendGameplayEventToActor-funktiolla johon luodaan uusi Event-tunniste. Tunniste kannattaa olla tapahtumaa kuvaava ja sen tyyli on sama kuin kaikissa GAS:n tunnisteissa, esimerkiksi Projectile.DamageActivation. Funktioon liitetään myös Payload-rakenteeseen äsken luotu GameplayEventData-rakenne sekä Actor-määrittelyyn GetInstigator-funktiolla projektiilin Instigator-luokka. Viimeisenä tuhotaan projektiili DestroyActor-funktiolla (kuva 71).
 
 ![62](https://user-images.githubusercontent.com/55107172/147582889-6eb92f39-f812-438b-bc8c-9ca8b7a85a86.PNG)
-Kuva 73. PROJ_Fireball
 
-10. Viimeseinä kyvyn sisällä pitää ottaa vastaan kohdassa yhdeksän luotu Projectile.DamageActivation-tapahtumatunniste. Kun projektiili on synnytetty kyvyn sisällä, pitää kyvyn odottaa tapahtumaa ja määrittää mitä sitten tapahtuu. Tämä onnistuu WaitGameplayEvent-funktiolla. Funktiossa valitaan mitä tapahtumaa odotetaan ja se määritetään tunnisteella. Tunniste on projektiili-luokassa lähetetty Projectile.DamageAction-tunniste. Seuraavaksi määritellään mitä tapahtuu kun tunniste on saatu ja tällä hetkellä riittää että tiedämme että kyky on saanut Event-tunnisteen onnistuneesti. Viimeiseki lopetetaan ability EndAbility-funktiolla (Kuva 74).
+*Kuva 71. PROJ_Fireball*
+
+7. Viimeseinä kyvyn sisällä pitää ottaa vastaan kohdassa yhdeksän luotu Projectile.DamageActivation-tapahtumatunniste. Kun projektiili on synnytetty kyvyn sisällä, pitää kyvyn odottaa tapahtumaa ja määrittää mitä sitten tapahtuu. Tämä onnistuu WaitGameplayEvent-funktiolla. Funktiossa valitaan mitä tapahtumaa odotetaan ja se määritetään tunnisteella. Tunniste on projektiili-luokassa lähetetty Projectile.DamageAction-tunniste. Seuraavaksi määritellään mitä tapahtuu kun tunniste on saatu ja tällä hetkellä riittää että tiedämme että kyky on saanut Event-tunnisteen onnistuneesti. Viimeiseki lopetetaan ability EndAbility-funktiolla (kuva 72).
 
 ![57](https://user-images.githubusercontent.com/55107172/147583522-0548a539-a22f-445f-85b1-42d4c4785613.PNG)
-Kuva 74. GA_Fireball
+
+*Kuva 72. GA_Fireball*
 
 Kyky nyt on toiminnassa ja se toimii halutulla tavalla. Tällä hetkellä se ei kuitenkaan ole kovin näyttävä eikä se tuota vielä vahinkoa. Kyky toimii myös moninpelissä, mutta se ei ole sille optimaalinen. Moninpelissä olisi suositeltavaa että vain serveri luo projektiilin ja kukaan muu ei sitä näe. Muille näkyisi vain visuaalinen esitys joka kuvaa projektiilia mutta ei sisällä mitään peliin vaikuttavia toimintoja. Jos kyky ei kuitenkaan toimi halutulla tavalla, kannattaa katsoa dokumentaatiosta kohta Debug.
 
 ![63](https://user-images.githubusercontent.com/55107172/147585316-c4b1e933-0edc-4a0b-8f3a-cbcb58739f55.PNG)
-Kuva 75. Luodun GameplayAbility-luokan idea.
+
+*Kuva 73. Luodun GameplayAbility-luokan idea.*
 
 ![64](https://user-images.githubusercontent.com/55107172/147585322-7f0965e9-5d24-401b-a80b-99b4ae68b5fb.PNG)
-Kuva 76. Luodun Projectile-luokan idea.
+
+*Kuva 76. Luodun Projectile-luokan idea.*
 
 ## 5.3 Vahingon tuottaminen
 
@@ -423,18 +433,16 @@ if (Data.EvaluatedData.Attribute == GetDamageAttribute())
 	} // Mana
 ```
 
-3. Kyvylle voi luoda nyt vaikka erillisen vahinko-efektin. Kyky on välitön ja siinnä valitaan DamageExecution-luokka käyttöön. Samalla voi lisätä perus vahinkomäärän kyvylle (kuva 90). Kannattaa tarkistaa että DamageExecution-luokassa on valittu Damage-attribuutti. 
+3. Kyvylle voi luoda nyt vaikka erillisen vahinko-efektin. Kyky on välitön ja siinnä valitaan DamageExecution-luokka käyttöön. Samalla voi lisätä perus vahinkomäärän kyvylle (kuva 77). Kannattaa tarkistaa että DamageExecution-luokassa on valittu Damage-attribuutti. 
 
 ![dmg](https://user-images.githubusercontent.com/55107172/150536740-2d0da7a4-0d59-417b-9358-3d4b0d447c3d.PNG)
-Kuva 90. GE_FireBallDmg
 
-4. Viimeiseksi kyvyn Ability-luokassa pitää luoda vahingon aiheuttaminen kun WaitGameplayEvent-funktio on saanut DamageActivation-tunnisteen. WaitGameplayEvent-funktiossa on myös sisällä GameplayeventData joka pitää purkaa. Nyt kohteesta voi ottaa dataa muistiin ja se otetaan käyttöön ApplyGameplayEffectToTarget-funktiolla, samassa funktiossa myös määritellään vahinkoefekti-luokka ja efektin taso (kuva 92).
+*Kuva 77. GE_FireBallDmg*
+
+4. Viimeiseksi kyvyn Ability-luokassa pitää luoda vahingon aiheuttaminen kun WaitGameplayEvent-funktio on saanut DamageActivation-tunnisteen. WaitGameplayEvent-funktiossa on myös sisällä GameplayeventData joka pitää purkaa. Nyt kohteesta voi ottaa dataa muistiin ja se otetaan käyttöön ApplyGameplayEffectToTarget-funktiolla, samassa funktiossa myös määritellään vahinkoefekti-luokka ja efektin taso (kuva 78).
 
 ![dmgaplly2](https://user-images.githubusercontent.com/55107172/150540198-400747a1-af6c-47cb-b98f-7f287b383022.PNG)
-Kuva 92. GA_Fireball
+
+*Kuva 78. GA_Fireball*
 
 Kyky nyt tuottaa halutun määrän vahinkoa osuessaan. Kaikissa kyvyissä vahingon tuottaminen toimii samalla idealla.
-
-```c++
-
-```
