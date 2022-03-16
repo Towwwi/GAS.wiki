@@ -205,6 +205,7 @@ AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenk�
 Nyt pelin käynnistäessä voi kirjoittaa konsoliin "showdebug abilitysystem", jolloin näkee pelihahmon attribuutit ja niiden arvot. Minun tapauksessani elämäpisteet, mana ja niiden maksimi määrät ovat sata. Damage-attribuutti on 0, koska sille ei ole määritelty mitään arvoa (Kuva 37).
 
 ![30](https://user-images.githubusercontent.com/55107172/146147822-3c03155e-6978-46e6-80b2-b9b5c3ea0cb9.PNG)
+
 *Kuva 37. Pelinsisäinen GAS-debugger.*
 
 ## 3.5 Attribuuttien muuttaminen pelin sisällä
@@ -216,11 +217,13 @@ Luodaan myös uusi GameplayEffect-Blueprint, GE_DamageTileDamage. Tässä efekti
 1. Vahingon pitää tapahtua joka sekuntti ja serverillä (kuva 38).
 
 ![40](https://user-images.githubusercontent.com/55107172/146164170-5a54dae2-8d6e-4fed-9faf-a345b3b62ec6.PNG)
+
 *Kuva 38. BP_DamageTile*
 
 2. Tarkistetaan osuuko alueeseen HeroCharacter (kuva 39).
 
 ![41](https://user-images.githubusercontent.com/55107172/146164236-759c2788-052f-4550-a322-187d423d28c7.PNG)
+
 *Kuva 39. BP_DamageTile*
 
 3. Tarkistetaan että ASC on käytössä ja tehdään siitä muuttuja selkeyden vuoksi (kuva 40).
@@ -231,24 +234,29 @@ Luodaan myös uusi GameplayEffect-Blueprint, GE_DamageTileDamage. Tässä efekti
 4. Luodaan ja annetaan ASC:lle DamageTile.Damage-tunniste (kuva 41).
 
 ![tiledamagetag](https://user-images.githubusercontent.com/55107172/146164812-81352f4c-5cff-4f70-93eb-cde13425bc62.PNG)
+
 *Kuva 41. BP_DamageTIle*
 
 5. Otetaan muistiin tietoa ASC:sta sekä valitaan haluttu efekti-luokka (kuva 42).
 
 ![43](https://user-images.githubusercontent.com/55107172/146164944-a77d2d6e-2c5b-40ee-96ea-85518456f9e9.PNG)
+
 *Kuva 42. BP_DamageTile*
 
 6. Asetetaan efektin määrittely ASC:en, kutsutaan CharacterBase-luokan GetHealth-funktiota ja tulostetaan sen arvo näytölle (kuva 43).
 
 ![44](https://user-images.githubusercontent.com/55107172/146164978-86af925f-cd25-46cb-a2bb-d8dbaf2d9992.PNG)
+
 *Kuva 43. BP_DamageTile*
 
 7. GE_DamageTileDamage-Blueprintissä lisätään Health-attribuuttiin -10. Vähennystä valikosta ei löydy, siksi efekteissä lisätään miinusmerkkinen luku (kuva 44).
 
 ![damage](https://user-images.githubusercontent.com/55107172/146166102-ef1f9f6e-22bc-4ba5-8896-8bc466ca9924.PNG)
+
 *Kuva 44. GE_DamageTileDamage*
 
 Nyt pelihahmon attribuutti vähenee joka sekuntti, jos se on alueella (kuva 45). Pelihahmolle ei tällä hetkellä ole määritelty minimiarvoa attribuuteille, joten elämäpisteet menevät negatiivisen puolelle ja jatkuu loputtomiin.
 
 ![hp](https://user-images.githubusercontent.com/55107172/146166370-e9fa02aa-9c22-4bfe-bf40-da8afb76e2f2.PNG)
+
 *Kuva 45. Laatta tekee kymmenen vahinkoa pelaajaan joka sekunti.*
