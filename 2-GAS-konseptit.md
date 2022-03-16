@@ -56,7 +56,8 @@ Efekteillä on kolme eri pituusmäärettä: ”Instant (välitön)”, ”Durati
 -	Loputtomat efektit poistuvat vain viittaamalla hahmon ASC:hen ja pois-tamalla ne manuaalisesti. (Tranek 2021, 4.5.1.)
 
 ![Kuva2](https://user-images.githubusercontent.com/55107172/144234712-20afa191-a24b-4791-9d57-d5d7843c07ee.png)
-*Kuva 4. Tässä on välitön efekti, jolla määritetään pelihahmon täydet elämäpisteet (MaxHealth)-attribuutin arvoksi kymmenentuhatta. *
+
+*Kuva 4. Tässä on välitön efekti, jolla määritetään pelihahmon täydet elämäpisteet (MaxHealth)-attribuutin arvoksi kymmenentuhatta.*
 
 ### 2.4.1	Gameplay Efektin asettaminen
 Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio ”ApplyGameplayEffectToSelf” tai ”ApplyGameplayEffectToTarget”. Tämä funk-tio ottaa parametrinä viittauksen ASC:hen ja lisää valitun efektin siihen (kuva 5). (Tranek, 2021, 4.5.2.)
