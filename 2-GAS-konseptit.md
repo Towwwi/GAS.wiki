@@ -15,7 +15,7 @@ Seuraavassa kuvassa (Kuva 3) on tunniste ”Element.Fire. Burning”. Tässä ta
 
  ![Kuva5](https://user-images.githubusercontent.com/55107172/144235336-d6cdd82b-abb4-41f9-a6ab-5cef8b55d2a3.png)
 
-*Kuva 3. Hahmolle tai asialle annetaan tällainen tunniste, kun se on tulessa.*
+*Kuva 2. Hahmolle tai asialle annetaan tällainen tunniste, kun se on tulessa.*
 
 Kun tunniste annetaan objektille, se menee säilytettäväksi objektin ASC:hen. ASC perii C++-luokan ”IGameplayTagAssetInterface”, jolloin GAS:in funktiot pääsevät käsiksi objektin omistamiin tunnisteisiin. (Tranek 2021, 4.2.)
 
@@ -39,7 +39,7 @@ Attribuutit luodaan ”UAttributeSet”-luokkaan, eli attribuuttikokoelmaan. Ohj
 
 ![Kuva1](https://user-images.githubusercontent.com/55107172/144233815-6b11a395-39d6-49b5-9e72-511e780bac9f.png)
 
-Kuva 4. AttributeSet C++-luokasta kannattaa tehdä aliluokka.
+*Kuva 3. AttributeSet C++-luokasta kannattaa tehdä aliluokka.*
 
 Pelissä kaikilla hahmoilla voi olla käytössä yksi yhteinen attribuuttikokoelma tai vaihtoehtoisesti esimerkkinä vihollisilla voi olla oma ja pelaajalla oma kokoelma. Muistin kannalta tällä ei ole suurta merkitystä, mutta useampi kokoelma voi selkeyttää toimintaa editorissa.
 ASC:lla voi olla käytössä useampi attribuuttikokoelma ja ohjelmoija voi itse määrän päättää. Saman luokan kokoelmaa ei kuitenkaan kannata olla kuin yksi ASC:lla. Jos saman luokan kokoelmia on useampi, ASC valitsee niistä vain yhden käyttöön satunnaisesti. (Tranek 2021, 4.4.2)
@@ -62,7 +62,8 @@ Kuva 5. Tässä on välitön efekti, jolla määritetään pelihahmon täydet el
 Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio ”ApplyGameplayEffectToSelf” tai ”ApplyGameplayEffectToTarget”. Tämä funk-tio ottaa parametrinä viittauksen ASC:hen ja lisää valitun efektin siihen (kuva 6). (Tranek, 2021, 4.5.2.)
 
 ![Kuva3](https://user-images.githubusercontent.com/55107172/144234848-65c36122-5a55-4b8d-8898-e6556d24c295.png)
-Kuva 6. Kuvassa on tilanne isku, jossa ammus on osunut kohteeseen, kohteesta on otettu dataa, data kertoo meille mihin osuimme ja nyt kohteeseen pystyy lisäämään halutun efektin.
+
+*Kuva 4. Kuvassa on tilanne isku, jossa ammus on osunut kohteeseen, kohteesta on otettu dataa, data kertoo meille mihin osuimme ja nyt kohteeseen pystyy lisäämään halutun efektin.*
 
 ## 5.5	Gameplay Ability
 Kohdassa ”4 Iskut ja kyvyt” käytiin läpi, millaisia kyvyt ja iskut voisi olla ja millaisia niiden ei välttämättä kannata olla. Tässä luvussa tarkastellaan tarkemmin, miten yksinkertainen kyky luodaan, miten kyky annetaan ja miten se aktivoidaan.
@@ -76,4 +77,4 @@ Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 7):
 4.	Lopeta kyky funktiolla (EndAbility). (Epic Games, 2004–2021.)
 
 ![Kuva6](https://user-images.githubusercontent.com/55107172/144236180-6bc90c01-571d-4e05-96d1-d0e6e9627887.png)
-Kuva 7. Tässä on yksinkertaisen kyvyn elinkaari, joka toistaa animaation ja asettaa efektin kyvyn aktivoijaan. Elinkaaren vaiheet ovat kommentoitu eri väreillä.
+*Kuva 5. Tässä on yksinkertaisen kyvyn elinkaari, joka toistaa animaation ja asettaa efektin kyvyn aktivoijaan. Elinkaaren vaiheet ovat kommentoitu eri väreillä.*
