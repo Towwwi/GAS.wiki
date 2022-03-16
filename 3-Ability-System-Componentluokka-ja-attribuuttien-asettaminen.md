@@ -15,7 +15,7 @@ Käynnistä nyt UE4 uudestaan ja näin GAS on aktivoitu käytettäväksi projekt
 
 Seuraavaksi on tehtävä muokkauksia C++:n sisällä. Tämä toteutus on tehty ”Tranek’s GAS (2021)” dokumentaation kohdan ”3. Setting Up a Project Using GAS” ja ”4.1.2. Setup and Initialization” tavalla.
 
-Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen tie-dosto. GAS käyttöä varten sinne on lisättävä kolme ”string(merkkijono)”-arvoa (DependencyModule) (kuva 8). (Tranek, 2021, 3.)
+Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen tiedosto. GAS käyttöä varten sinne on lisättävä kolme ”string(merkkijono)”-arvoa (DependencyModule) (kuva 8). (Tranek, 2021, 3.)
 
 ![Kuva8](https://user-images.githubusercontent.com/55107172/144236763-1a2b7448-9c1a-4e7b-be60-5782bade995d.png)
 
@@ -24,7 +24,7 @@ Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen t
 ## 3.2	ASC-komponentin alustaminen
 
 Seuraavaksi pelihahmolle on annettava AbilitySystemComponent (ASC)-komponentti. Komponentin kuvaus ja idea lukee kohdassa ”6.1 Ability System Component” ja tässä osioissa asennamme sen vain valmiiksi käyttöön.
-Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voi-daan asettaa. Seuraavaksi luodaan myös uusi C++-luokka ASC:lle (kuva 9). UE4 saattaa ilmoittaa tässä vaiheessa ongelmasta, eikä ASC näy luokissa. Tämä ilmenee vanhemmilla UE4 versioilla ja korjaantuu seuraavan vaiheen jälkeen.
+Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voidaan asettaa. Seuraavaksi luodaan myös uusi C++-luokka ASC:lle (kuva 9). UE4 saattaa ilmoittaa tässä vaiheessa ongelmasta, eikä ASC näy luokissa. Tämä ilmenee vanhemmilla UE4 versioilla ja korjaantuu seuraavan vaiheen jälkeen.
 
 ![luokat](https://user-images.githubusercontent.com/55107172/145399226-cfc1cc9e-8e4b-41ea-855e-e54f7ab7b7e4.PNG)
 
@@ -105,9 +105,9 @@ Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä ta
 
 2. Seuraavaksi ylikirjoitetaan kolme funktiota (kuva 20):
 
-- PreAttributeChange
-- PostGameplayEffectExecute
-- GetLifetimeReplicatedProps.
+> PreAttributeChange
+> PostGameplayEffectExecute
+> GetLifetimeReplicatedProps
 
 ![attributeoverride](https://user-images.githubusercontent.com/55107172/145462890-57bf06b6-d6bb-4900-b0f8-adfff752c000.PNG)
 
