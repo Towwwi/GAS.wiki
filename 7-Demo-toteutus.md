@@ -749,6 +749,54 @@ if (TargetCharacter && WasAlive)
 			}
 ```
 ## 7.4 Videoiden kyvyt
+Tässä osiossa näytetään kuvilla projektin videoilla esiintyvät kyvyt.
+
+### 7.4.1 Miekkailu
+
+Kun demossa poimii miekan, saa käyttöönsä SwordSlash-kyvyn. Kyky tarkastaa pelaajan tai aseen luokasta mihin se osuu ja lähettää tunnisteen HeroCharacter-luokalle. Videolla tähän on käytetty CombatComponents-liitännäistä mutta samalla idealla pystyy hahmolle lisäämään vain BoxCollision-komponentin, joka menee päälle ja pois miekalla lyödessä. Itse käytän CombatComponents-liitännäistä koska se on suoraan tehty moninpeleihin ja siinnä pystyy valita eri Collision-kohtia pelihahmoista (kuva 98, 99). HeroCharacter-luokassa on myös neljä funktiota, jotka lähettää tunnisteita kertomaan itselleen, missä vaiheessa kykyä ollaan menossa (kuva 100).
+
+![image](https://user-images.githubusercontent.com/55107172/158516797-50506576-7acb-4da5-8342-bf54734fa199.png)
+Kuva 98. BP_HeroCharacter
+
+![image](https://user-images.githubusercontent.com/55107172/158516866-0e5003aa-728e-4de0-ab7a-db1e0812c384.png)
+Kuva 99. BP_HeroCharacter
+
+![image](https://user-images.githubusercontent.com/55107172/158518369-acb19b08-e0a2-419f-8259-076053ef290a.png)
+Kuva 100. BP_HeroCharacter
+
+Collision-komponentin aktivoiminen sekä nämä neljä funktiota kutsutaan kyvyn animaatioista. Hahmon AnimationBlueprint-luokassa luodaan kuusi AnimationNotify-funktiota (Kuva 101, 102).
+
+![image](https://user-images.githubusercontent.com/55107172/158518768-565cfc93-3688-49ff-87a6-24e6c0d3d50f.png)
+Kuva 101. Hahmon AnimationBlueprint-luokka
+
+![image](https://user-images.githubusercontent.com/55107172/158518984-d11d8bfd-d8f7-4598-b529-a7df27aaae87.png)
+Kuva 102. Hahmon AnimationBlueprint-luokka
+
+Kyvyn AnimationMontage-luokissa kutsutaan luotuja AnimationNotify-funktioita vastaavalla tavalla (kuva 103).
+
+![image](https://user-images.githubusercontent.com/55107172/158517701-36242031-e948-4054-9d22-b4665691c804.png)
+Kuva 103. AM_EnsimmainenIsku
+
+Kun hahmo lyömiekalla, se liikkuu eteenpäin. Liikkuminen on toteutettu yksinkertaisella funktiolla AbilityBase-luokassa(kuva 101).
+Kuva 104. BP_GameplayAbilityBase
+
+Itse kyky aloitetaan normaalisti kutsumalla GetCharacterInfo-funtkiota sekä CommitAbility-funktiota. Ensiksi toistetaan ensimmäinen animaatio ja liikutetaan hahmoa (kuva 105). Kuvassa näkyvillä Boolean-muuttujilla tarkastellaan mikä lyönti on seuraavaksi. Seuraavaksi kyky jää odottamaan DamageActivation-tunnistetta taustalle.
+
+![image](https://user-images.githubusercontent.com/55107172/158519454-cca1f8fd-9481-4fcb-9a3c-2308013abb36.png)
+Kuva 105. GA_SwordSlash
+
+Aina kun kyky saa DamageActivation-tunnisteen se tarkistaa mikä efekti kohteelle asetetaan. Kyvyllä on kolme efektiä koska lyöntejä on kolme. Efektit tuottavat vain erimäärän vahinkoa (kuva 106, 107).
+
+![image](https://user-images.githubusercontent.com/55107172/158520223-3e7deaab-02ae-4570-ae8e-eb1855199c91.png)
+Kuva 106. GA_SwordSlash
+
+![image](https://user-images.githubusercontent.com/55107172/158520299-6f4f4602-3df6-47fb-9c23-178c23ef7479.png)
+Kuva 107. GA_SwordSlash
+
+WaitGameplayEvent-funktiosta siirrytään seuraavaan WaitGamplayEvent-funktioon. Jos ASC saa tunnisteen DefaultMeleeCombo.Start, se jää odottamaan hetkeksi näppäimen painamista. Jos näppäintä ei paineta, kyky loppuu. Näppäintä painaessa toistetaan seuraava animaatio ja liikutetaan hahmoa. Jos lyönti osuu, se aktivoi aiemmin määritellyn DamageActivation-tapahtuman, mutta tällä kertaa aktivoi toisen efektin kohteelle (Kuva 108). Kolmas lyönti tapahtuu täysin samalla tavalla, mutta käyttäen toisia tunnisteita.
+
+![image](https://user-images.githubusercontent.com/55107172/158521272-c9d143fc-e23e-4470-b9ba-e1bb7a5f5645.png)
+Kuva 108. GA_SwordSlash
 
 ## 7.5 Esineet
 
