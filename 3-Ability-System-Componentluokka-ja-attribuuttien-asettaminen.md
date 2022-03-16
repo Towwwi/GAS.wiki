@@ -213,42 +213,42 @@ Tällä hetkellä projektissa on käytössä attribuutteja, mutta mikään ei mu
 
 Luodaan myös uusi GameplayEffect-Blueprint, GE_DamageTileDamage. Tässä efektissä määritellään mitä muokkauksia attribuutteihin tulee.
 
-1. Vahingon pitää tapahtua joka sekuntti ja serverillä (Kuva 38).
+1. Vahingon pitää tapahtua joka sekuntti ja serverillä (kuva 38).
 
 ![40](https://user-images.githubusercontent.com/55107172/146164170-5a54dae2-8d6e-4fed-9faf-a345b3b62ec6.PNG)
-Kuva 38.
+*Kuva 38. BP_DamageTile*
 
-2. Tarkistetaan osuuko alueeseen HeroCharacter (Kuva 40).
+2. Tarkistetaan osuuko alueeseen HeroCharacter (kuva 39).
 
 ![41](https://user-images.githubusercontent.com/55107172/146164236-759c2788-052f-4550-a322-187d423d28c7.PNG)
-Kuva 40.
+*Kuva 39. BP_DamageTile*
 
-3. Tarkistetaan että ASC on käytössä ja tehdään siitä muuttuja selkeyden vuoksi (Kuva 41).
+3. Tarkistetaan että ASC on käytössä ja tehdään siitä muuttuja selkeyden vuoksi (kuva 40).
 
 ![42](https://user-images.githubusercontent.com/55107172/146164337-758c578f-fb07-4392-835e-0dfc42c5c484.PNG)
-Kuva 41.
+*Kuva 40. BP_DamageTile*
 
-4. Luodaan ja annetaan ASC:lle DamageTile.Damage-tunniste (Kuva 42).
+4. Luodaan ja annetaan ASC:lle DamageTile.Damage-tunniste (kuva 41).
 
 ![tiledamagetag](https://user-images.githubusercontent.com/55107172/146164812-81352f4c-5cff-4f70-93eb-cde13425bc62.PNG)
-Kuva 42.
+*Kuva 41. BP_DamageTIle*
 
-5. Otetaan muistiin tietoa ASC:sta sekä valitaan haluttu efekti-luokka (Kuva 43).
+5. Otetaan muistiin tietoa ASC:sta sekä valitaan haluttu efekti-luokka (kuva 42).
 
 ![43](https://user-images.githubusercontent.com/55107172/146164944-a77d2d6e-2c5b-40ee-96ea-85518456f9e9.PNG)
-Kuva 43.
+*Kuva 42. BP_DamageTile*
 
-6. Asetetaan efektin määrittely ASC:en, kutsutaan CharacterBase-luokan GetHealth-funktiota ja tulostetaan sen arvo näytölle (Kuva 44).
+6. Asetetaan efektin määrittely ASC:en, kutsutaan CharacterBase-luokan GetHealth-funktiota ja tulostetaan sen arvo näytölle (kuva 43).
 
 ![44](https://user-images.githubusercontent.com/55107172/146164978-86af925f-cd25-46cb-a2bb-d8dbaf2d9992.PNG)
-Kuva 44.
+*Kuva 43. BP_DamageTile*
 
-7. GE_DamageTileDamage-Blueprintissä lisätään Health-attribuuttiin -10. Vähennystä valikosta ei löydy, siksi efekteissä lisätään miinusmerkkinen luku (Kuva 45).
+7. GE_DamageTileDamage-Blueprintissä lisätään Health-attribuuttiin -10. Vähennystä valikosta ei löydy, siksi efekteissä lisätään miinusmerkkinen luku (kuva 44).
 
 ![damage](https://user-images.githubusercontent.com/55107172/146166102-ef1f9f6e-22bc-4ba5-8896-8bc466ca9924.PNG)
-Kuva 45.
+*Kuva 44. GE_DamageTileDamage*
 
-Nyt pelihahmon attribuutti vähenee joka sekuntti, jos se on alueella (Kuva 46). Pelihahmolle ei tällä hetkellä ole määritelty minimiarvoa attribuuteille, joten elämäpisteet menevät negatiivisen puolelle ja jatkuu loputtomiin.
+Nyt pelihahmon attribuutti vähenee joka sekuntti, jos se on alueella (kuva 45). Pelihahmolle ei tällä hetkellä ole määritelty minimiarvoa attribuuteille, joten elämäpisteet menevät negatiivisen puolelle ja jatkuu loputtomiin.
 
 ![hp](https://user-images.githubusercontent.com/55107172/146166370-e9fa02aa-9c22-4bfe-bf40-da8afb76e2f2.PNG)
-Kuva 46.
+*Kuva 45. Laatta tekee kymmenen vahinkoa pelaajaan joka sekunti.*
