@@ -115,9 +115,11 @@ void ACharacterBase::AddCharacterAbilities()
 5. Nyt HeroCharacter-Blueprintissä pystyy määrittelemään, mitkä kyvyt hahmolle annetaan syntyessä (kuva 50). Tällä hetkellä ei kuitenkaan vielä ole luotu kykyä, minkä hahmo pystyisi aktivoimaan.
 
 ![50](https://user-images.githubusercontent.com/55107172/146950827-27043110-9c36-4648-997c-e4294dc79711.PNG)
+
 *Kuva 50. BP_HeroCharacter // Kykyjen lisääminen hahmolle Blueprintissä.*
 
 6. HeroCharacter-luokan PosessedBy-funktiossa kutsutaan luotua AddCharacterAbilities-funktiota (kuva 51).
 
 ![52](https://user-images.githubusercontent.com/55107172/147260740-ec0fc574-2064-4c59-953f-2b8834435c3f.PNG)
+
 *Kuva 51. HeroCharacter.cpp // AddCharacterAbilities*
