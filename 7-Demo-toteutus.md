@@ -748,7 +748,7 @@ if (TargetCharacter && WasAlive)
 				}
 			}
 ```
-## 7.4 Uudet funktiot
+## 7.4 Videoiden kyvyt
 
 ## 7.5 Esineet
 
