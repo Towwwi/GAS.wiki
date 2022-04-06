@@ -307,31 +307,39 @@ Funktiot tarkastelee kykyjen Cooldown-tunnisteen tilaa ja sen perusteella voi mu
 4. Luodusta UserWidget C++-luokasta tehdään Blueprint, joka sisältää Canvas-paneelin, manalle ja elämäpisteille ProgressBar-palkit ja kuva kykyjen ikonien kehikolle (Kuva 79).
 
 ![65](https://user-images.githubusercontent.com/55107172/148731024-a210e9f5-3091-4f9f-9a2f-932c96539b0c.PNG)
+
 Kuva 79. UI_HeroCharacter // Pelatessa näkyvä käyttöliittymä.
 
 6. Käyttöliittymä-blueprint tarvitsee Current,- ja Max,- Float-muuttujat elämäpisteille. UserWidget C++-luokassa luodut Set-funktiot kutsutaan Käyttöliittymän Blueprintissä, ja muuttujien arvot asetetaan niiden kautta (Kuva 80). Blueprintille luodaan myös kaksi funktiota, SetHealth ja SetMana (Kuva 81).
 
 ![66](https://user-images.githubusercontent.com/55107172/148733198-3ebfa7d5-3208-4be8-8b36-c4d07394550b.PNG)
+
 Kuva 80. UI_HeroCharacter
 
 ![67](https://user-images.githubusercontent.com/55107172/148733320-5e36ce49-ac12-4a99-b916-5647fd6a6115.PNG)
+
 Kuva 81. UI_HeroCharacter
 
 7. Attribuuttien muutoksien kuuntelemiseen tarvitsee aluksi ASC:n, joka haetaan käyttöliittymän omistajalta (Kuva 82). Haluan kuunnella Health,- ja Mana-attribuuttia joten kutsun luotua ASyncListenForAttributesChange-funktiota ja luon sille taulukon joka pitää sisällään halutut attribuutit (Kuva 83). Seuraavaksi tarkistetaan kumpaa attribuuttia muutetaan ja asetetaan sen perusteella CurrentHealth-attribuutin tai CurrentMana-attribuutin arvo (Kuva 84).
 
 ![68](https://user-images.githubusercontent.com/55107172/148734387-091b8265-4b5c-4ce3-a5ea-71a6ecede03d.PNG)
+
 Kuva 82. UI_HeroCharacter
 
 ![69](https://user-images.githubusercontent.com/55107172/148734397-302d841f-1f0e-488d-8035-9b46c67bb0c7.PNG)
+
 Kuva 83. UI_HeroCharacter
 
 ![70](https://user-images.githubusercontent.com/55107172/148734407-fded8a3c-a143-4171-accd-28e8971f006b.PNG)
+
 Kuva 84. UI_HeroCharacter
 
 8. Viimeisenä luodaan pelihahmon Controller-luokasta Blueprint ja laitetaan käyttöliittymä näkymään pelaajalle (Kuva 85).
 
 ![71](https://user-images.githubusercontent.com/55107172/148734699-4a7bc663-5ebd-41e0-b1ed-41f5f5ab41e7.PNG)
+
 Kuva 85. BP_HeroPlayerController
+
 ### 7.1.1 Kykyjen visualisointi käyttöliittymässä
 
 Kyvyt täytyy olla merkitty käyttöliittymään selkeyden ja pelaajan auttamisen vuoksi. Kyvyt kovakoodataan projektissa niiden omille paikoilleen ja niiden visualisoimiseen käytetään nopeasti itsetehtyjä ikoneja. Kunnollisen käyttöliittymän suunnittelu vaatii työtä ja aikaa, joten tässä vaiheessa kykyjen ikonien ja Cooldown-efektin näyttäminen ikoneissa riittää. Toteutus luodaan mahdollisimman yksinkertaisesti.
@@ -339,16 +347,19 @@ Kyvyt täytyy olla merkitty käyttöliittymään selkeyden ja pelaajan auttamise
 1. Aluksi tarvitaan kehikko mihin kykyjen ikonit sijoitetaan. Ikonien päälle voi halutessa myös lisätä teksti-laatikolla kirjaimen, joka kuvastaa mistä näppäimestä kyky aktivoidaan (kuva 86).
 
 ![hud1](https://user-images.githubusercontent.com/55107172/149519420-5221f221-2a5a-4353-8ab2-522094c420a6.PNG)
+
 Kuva 86. UI_HeroCharacter
 
 2. ListenForAttributesChange-funktiosta jatketaan liittämällä Exec-pinni ListenForCooldownChange-funktioon. Funktioon liitetään PlayerState-luokasta saatu ASC ja luodaan taulukko käsitellyistä tunnisteista. Tällä hetkellä minulla on kaksi kykyä ja niillä kummallakin on Cooldown-efektille tunnisteet. UseServerCooldown-boolean muuttuja laitetaan myös todeksi (kuva 87).
 
 ![hud2](https://user-images.githubusercontent.com/55107172/149519464-c02490ad-6ade-4818-be5c-0658b59a679f.PNG)
+
 Kuva 87. UI_HeroCharacter
 
 3. ListenForCooldownChange-funktiossa on määritelty kaksi funktiota, OnCooldownBegin ja OnCooldownEnd. Molemmissa tarkistetaan aluksi minkä kyvyn tunniste on kyseessä. OnCooldownEnd-funktiossa laitetaan vain kuvien läpikuultamattomuus arvolle yksi. OnCooldownBegin-funktiossa voidaan tarkistaa paljon aikaa on jälellä ja asettaa kuville sen perusteella läpikuultamattomuus arvo (kuva 88).
 
 ![Hud4](https://user-images.githubusercontent.com/55107172/149519693-3d134673-eaba-4468-9a18-c95f5b76a29b.PNG)
+
 kuva 88. UI_HeroCharacter
 
 Nyt kun ASC:lla on Cooldown-tunniste, ikonit muuttuvat läpikuultaviksi. Kun Cooldown-tunniste lähtee, ikonit muuttuvat normaaliksi.
@@ -472,32 +483,38 @@ Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän
 1. Nyt kannattaa viimeistään luoda EnemyCharacterBase-luokasta Blueprint. Blueprintin sisällä on tuttu Details-näkymä, joka pitää sisällään samanlaisen tavan lisätä AttributeSet-luokka efektillä ja uusia kykyjä kuin HeroCharacter-luokassa on lisätty. Details-näkymässä voi myös määritellä AIController-luokan joka tehdään seuraavaksi. Aluksi teen viholliselle vain liikkumis-ominaisuuden johon tarvitaan AIController-luokka, Blackboard-luokka, BehaviorTree-luokka ja BTTask-luokka (kuva 89). 
 
 ![ai1r](https://user-images.githubusercontent.com/55107172/149536025-cb6d4c95-33c7-4844-a017-928747358a4e.PNG)
+
 Kuva 89. Tekoälyyn tarvittavat luokat
 
 2. Otetaan luotu BehaviorTree-luokka sekä BlackBoard-luokka käyttöön(kuva 90).
 
 ![ai2](https://user-images.githubusercontent.com/55107172/149536098-eac86e3b-cd77-4fac-8fce-4fdd8f69fd9a.PNG)
+
 Kuva 90. AIC_EnemyBase
 
 3. BlackBoard-luokassa lisätään kaksi avainta, MoveToLocation-vektori ja Target-objekti (kuva 91).
 
 ![ai3](https://user-images.githubusercontent.com/55107172/149536133-24b3da28-5e50-4363-911c-9367ee4a93da.PNG)
+
 Kuva 91. BB_EnemyBase
 
 #### 7.2.2.1 Liikkuminen
 
-1. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 92). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
+1. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 92, kuva 93). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
 
 ![ai4](https://user-images.githubusercontent.com/55107172/149536290-0f310169-f48d-4524-9db2-6a80decf266b.PNG)
+
 Kuva 92. BTTask_FindRoamingLocation
 
 ![ai5](https://user-images.githubusercontent.com/55107172/149536354-f2fae6de-f094-4c6b-a4e6-061236f22fe3.PNG)
+
 Kuva 93. BTTask_FindRoamingLocation
 
-2. Hahmon BehaviorTree-luokassa tarkistetaan onko Target-objekti asetettu. Jos Target-objekti ei ole asetettu, etsitään uusi paikka minne vaeltaa. Hahmo seuraavaksi liikkuu valittuun kohteeseen ja odottaa hetken. Tämän jälkeen aloitetaan alusta(kuva 93).
+2. Hahmon BehaviorTree-luokassa tarkistetaan onko Target-objekti asetettu. Jos Target-objekti ei ole asetettu, etsitään uusi paikka minne vaeltaa. Hahmo seuraavaksi liikkuu valittuun kohteeseen ja odottaa hetken. Tämän jälkeen aloitetaan alusta(kuva 94).
 
 ![image](https://user-images.githubusercontent.com/55107172/155842910-7541d6e2-aa4e-47ac-abad-955d481a5309.png)
-Kuva 92. BT_EnemyBase
+
+Kuva 94. BT_EnemyBase
 
 ### 7.2.2.2 Kykyjen käyttäminen
 
@@ -525,15 +542,17 @@ public:
 	void SetCharacterName(const FText& NewName);
 
 ```
-3. C++-luokasta tehdään Blueprint, johon lisätään ProgressBar- sekä Text-rakenne (kuva 97).
+3. C++-luokasta tehdään Blueprint, johon lisätään ProgressBar- sekä Text-rakenne (kuva 95).
 
 ![EnemyBar1](https://user-images.githubusercontent.com/55107172/150975025-f38ce231-850f-4f8a-b356-479d739acba1.PNG)
-Kuva 97. UI_EnemyBar
 
-4. Luokassa myös kutsutaan C++-luokassa tehtyjä funktiota ja niiden kohteeksi annetaan luotu ProgressBar ja Text-rakenne (kuva 98).
+Kuva 95. UI_EnemyBar
+
+4. Luokassa myös kutsutaan C++-luokassa tehtyjä funktiota ja niiden kohteeksi annetaan luotu ProgressBar ja Text-rakenne (kuva 96).
 
 ![enemybar2](https://user-images.githubusercontent.com/55107172/150976007-a24b2c6f-5f92-4617-a95d-f477ac8c3655.PNG)
-Kuva 98. UI_EnemyBar
+
+Kuva 96. UI_EnemyBar
 
 5. EnemyCharacterBase-C++ luokkaan lisätään SubClass-luokka vihollisen elämäpistepalkin C++-luokasta ja kaksi osoitinta
 ```c++
@@ -635,19 +654,22 @@ Kuva 98. UI_EnemyBar
 	}
 ```
 
-5. Tässä välissä on hyvä valmistella Blueprint-luokat vahinkomäärän näyttämiseen. Luodaan uusi Widget-Blueprint joka pitää sisällään kaiken visuaalisen vahinkomäärään liittyen. Luokassa pitää olla ainakin RetainerBox ja TextBlock (kuva 100). Luokassa myös määritellään mahdollinen toistettava animaatio ja tehdään uusi CustomEvent-funktio, joka muuttaa vahinkomäärä-tekstin arvoa (kuva 101).
+5. Tässä välissä on hyvä valmistella Blueprint-luokat vahinkomäärän näyttämiseen. Luodaan uusi Widget-Blueprint joka pitää sisällään kaiken visuaalisen vahinkomäärään liittyen. Luokassa pitää olla ainakin RetainerBox ja TextBlock (kuva 97). Luokassa myös määritellään mahdollinen toistettava animaatio ja tehdään uusi CustomEvent-funktio, joka muuttaa vahinkomäärä-tekstin arvoa (kuva 98).
 
 ![dmgnum1](https://user-images.githubusercontent.com/55107172/150982917-3e66419e-f608-4cf8-ab6c-4a4254f0a9ce.PNG)
-Kuva 100. UI_DamageNumber 
+
+Kuva 97. UI_DamageNumber 
 
 ![dmgnum2](https://user-images.githubusercontent.com/55107172/150983051-cf886d30-682f-44dd-8d96-ef9bbe2e0f1d.PNG)
-Kuva 101. UI_DamageNumber
 
-6. Kohdassa kaksi luodussa Blueprintissä kutsutaan C++-luokassa sijaitsevaa SetDamageText-funktiota ja äsken luotua CustomEvent-funktiota ja määritellään sen Text-arvo SetDamageText-funktiosta saadulla Float-attribuutilla (kuva 102).
+Kuva 98. UI_DamageNumber
+
+6. Kohdassa kaksi luodussa Blueprintissä kutsutaan C++-luokassa sijaitsevaa SetDamageText-funktiota ja äsken luotua CustomEvent-funktiota ja määritellään sen Text-arvo SetDamageText-funktiosta saadulla Float-attribuutilla (kuva 99).
 
 
 ![dmgnum3](https://user-images.githubusercontent.com/55107172/150984573-da41955f-4061-4540-967c-fc0bd986966e.PNG)
-Kuva 102. UI_DamageText
+
+Kuva 99. UI_DamageText
 
 
 7. PlayerControllerBase-luokassa luodaan funktiot vahinkonumeroiden näyttämiseen.
@@ -753,50 +775,61 @@ Tässä osiossa näytetään kuvilla projektin videoilla esiintyvät kyvyt.
 
 ### 7.4.1 Miekkailu
 
-Kun demossa poimii miekan, saa käyttöönsä SwordSlash-kyvyn. Kyky tarkastaa pelaajan tai aseen luokasta mihin se osuu ja lähettää tunnisteen HeroCharacter-luokalle. Videolla tähän on käytetty CombatComponents-liitännäistä mutta samalla idealla pystyy hahmolle lisäämään vain BoxCollision-komponentin, joka menee päälle ja pois miekalla lyödessä. Itse käytän CombatComponents-liitännäistä koska se on suoraan tehty moninpeleihin ja siinnä pystyy valita eri Collision-kohtia pelihahmoista (kuva 98, 99). HeroCharacter-luokassa on myös neljä funktiota, jotka lähettää tunnisteita kertomaan itselleen, missä vaiheessa kykyä ollaan menossa (kuva 100).
+Kun demossa poimii miekan, saa käyttöönsä SwordSlash-kyvyn. Kyky tarkastaa pelaajan tai aseen luokasta mihin se osuu ja lähettää tunnisteen HeroCharacter-luokalle. Videolla tähän on käytetty CombatComponents-liitännäistä mutta samalla idealla pystyy hahmolle lisäämään vain BoxCollision-komponentin, joka menee päälle ja pois miekalla lyödessä. Itse käytän CombatComponents-liitännäistä koska se on suoraan tehty moninpeleihin ja siinnä pystyy valita eri Collision-kohtia pelihahmoista (kuva 100, kuva 101). HeroCharacter-luokassa on myös neljä funktiota, jotka lähettää tunnisteita kertomaan itselleen, missä vaiheessa kykyä ollaan menossa (kuva 102).
 
 ![image](https://user-images.githubusercontent.com/55107172/158516797-50506576-7acb-4da5-8342-bf54734fa199.png)
-Kuva 98. BP_HeroCharacter
 
-![image](https://user-images.githubusercontent.com/55107172/158516866-0e5003aa-728e-4de0-ab7a-db1e0812c384.png)
-Kuva 99. BP_HeroCharacter
-
-![image](https://user-images.githubusercontent.com/55107172/158518369-acb19b08-e0a2-419f-8259-076053ef290a.png)
 Kuva 100. BP_HeroCharacter
 
-Collision-komponentin aktivoiminen sekä nämä neljä funktiota kutsutaan kyvyn animaatioista. Hahmon AnimationBlueprint-luokassa luodaan kuusi AnimationNotify-funktiota (Kuva 101, 102).
+![image](https://user-images.githubusercontent.com/55107172/158516866-0e5003aa-728e-4de0-ab7a-db1e0812c384.png)
+
+Kuva 101. BP_HeroCharacter
+
+![image](https://user-images.githubusercontent.com/55107172/158518369-acb19b08-e0a2-419f-8259-076053ef290a.png)
+
+Kuva 102. BP_HeroCharacter
+
+Collision-komponentin aktivoiminen sekä nämä neljä funktiota kutsutaan kyvyn animaatioista. Hahmon AnimationBlueprint-luokassa luodaan kuusi AnimationNotify-funktiota (kuva 103, kuva 104).
 
 ![image](https://user-images.githubusercontent.com/55107172/158518768-565cfc93-3688-49ff-87a6-24e6c0d3d50f.png)
-Kuva 101. Hahmon AnimationBlueprint-luokka
+
+Kuva 103. Hahmon AnimationBlueprint-luokka
 
 ![image](https://user-images.githubusercontent.com/55107172/158518984-d11d8bfd-d8f7-4598-b529-a7df27aaae87.png)
-Kuva 102. Hahmon AnimationBlueprint-luokka
 
-Kyvyn AnimationMontage-luokissa kutsutaan luotuja AnimationNotify-funktioita vastaavalla tavalla (kuva 103).
+Kuva 104. Hahmon AnimationBlueprint-luokka
+
+Kyvyn AnimationMontage-luokissa kutsutaan luotuja AnimationNotify-funktioita vastaavalla tavalla (kuva 105).
 
 ![image](https://user-images.githubusercontent.com/55107172/158517701-36242031-e948-4054-9d22-b4665691c804.png)
-Kuva 103. AM_EnsimmainenIsku
 
-Kun hahmo lyömiekalla, se liikkuu eteenpäin. Liikkuminen on toteutettu yksinkertaisella funktiolla AbilityBase-luokassa(kuva 101).
-Kuva 104. BP_GameplayAbilityBase
+Kuva 105. AM_EnsimmainenIsku
 
-Itse kyky aloitetaan normaalisti kutsumalla GetCharacterInfo-funtkiota sekä CommitAbility-funktiota. Ensiksi toistetaan ensimmäinen animaatio ja liikutetaan hahmoa (kuva 105). Kuvassa näkyvillä Boolean-muuttujilla tarkastellaan mikä lyönti on seuraavaksi. Seuraavaksi kyky jää odottamaan DamageActivation-tunnistetta taustalle.
+Kun hahmo lyömiekalla, se liikkuu eteenpäin. Liikkuminen on toteutettu yksinkertaisella funktiolla AbilityBase-luokassa(kuva 106).
+
+Kuva 106. BP_GameplayAbilityBase
+
+Itse kyky aloitetaan normaalisti kutsumalla GetCharacterInfo-funtkiota sekä CommitAbility-funktiota. Ensiksi toistetaan ensimmäinen animaatio ja liikutetaan hahmoa (kuva 107). Kuvassa näkyvillä Boolean-muuttujilla tarkastellaan mikä lyönti on seuraavaksi. Seuraavaksi kyky jää odottamaan DamageActivation-tunnistetta taustalle.
 
 ![image](https://user-images.githubusercontent.com/55107172/158519454-cca1f8fd-9481-4fcb-9a3c-2308013abb36.png)
-Kuva 105. GA_SwordSlash
 
-Aina kun kyky saa DamageActivation-tunnisteen se tarkistaa mikä efekti kohteelle asetetaan. Kyvyllä on kolme efektiä koska lyöntejä on kolme. Efektit tuottavat vain erimäärän vahinkoa (kuva 106, 107).
-
-![image](https://user-images.githubusercontent.com/55107172/158520223-3e7deaab-02ae-4570-ae8e-eb1855199c91.png)
-Kuva 106. GA_SwordSlash
-
-![image](https://user-images.githubusercontent.com/55107172/158520299-6f4f4602-3df6-47fb-9c23-178c23ef7479.png)
 Kuva 107. GA_SwordSlash
 
-WaitGameplayEvent-funktiosta siirrytään seuraavaan WaitGamplayEvent-funktioon. Jos ASC saa tunnisteen DefaultMeleeCombo.Start, se jää odottamaan hetkeksi näppäimen painamista. Jos näppäintä ei paineta, kyky loppuu. Näppäintä painaessa toistetaan seuraava animaatio ja liikutetaan hahmoa. Jos lyönti osuu, se aktivoi aiemmin määritellyn DamageActivation-tapahtuman, mutta tällä kertaa aktivoi toisen efektin kohteelle (Kuva 108). Kolmas lyönti tapahtuu täysin samalla tavalla, mutta käyttäen toisia tunnisteita.
+Aina kun kyky saa DamageActivation-tunnisteen se tarkistaa mikä efekti kohteelle asetetaan. Kyvyllä on kolme efektiä koska lyöntejä on kolme. Efektit tuottavat vain erimäärän vahinkoa (kuva 108, kuva 109).
+
+![image](https://user-images.githubusercontent.com/55107172/158520223-3e7deaab-02ae-4570-ae8e-eb1855199c91.png)
+
+Kuva 108. GA_SwordSlash
+
+![image](https://user-images.githubusercontent.com/55107172/158520299-6f4f4602-3df6-47fb-9c23-178c23ef7479.png)
+
+Kuva 109. GA_SwordSlash
+
+WaitGameplayEvent-funktiosta siirrytään seuraavaan WaitGamplayEvent-funktioon. Jos ASC saa tunnisteen DefaultMeleeCombo.Start, se jää odottamaan hetkeksi näppäimen painamista. Jos näppäintä ei paineta, kyky loppuu. Näppäintä painaessa toistetaan seuraava animaatio ja liikutetaan hahmoa. Jos lyönti osuu, se aktivoi aiemmin määritellyn DamageActivation-tapahtuman, mutta tällä kertaa aktivoi toisen efektin kohteelle (kuva 110). Kolmas lyönti tapahtuu täysin samalla tavalla, mutta käyttäen toisia tunnisteita.
 
 ![image](https://user-images.githubusercontent.com/55107172/158521272-c9d143fc-e23e-4470-b9ba-e1bb7a5f5645.png)
-Kuva 108. GA_SwordSlash
+
+Kuva 110. GA_SwordSlash
 
 ## 7.5 Esineet
 
@@ -874,10 +907,11 @@ void AItemBase::BeginPlay()
 
 1. Luodaan uusi Blueprint-luokka, joka periytyy ItemBase-luokasta.
 
-2. Luokassa tarkastellaan kuka seisoo kolikon päällä ja otetaan sen ASC muistiin. ASC:lle annetaan sen jälkeen efekti joka nostaa kerran tietyn määrän haluttua attribuuttia. Kolikko esimerkiksi lisäisi oletettavasti pelaajan kultakolikkomäärää, jolla voisi esimerkiksi ostaa jotain (kuva gold1).
+2. Luokassa tarkastellaan kuka seisoo kolikon päällä ja otetaan sen ASC muistiin. ASC:lle annetaan sen jälkeen efekti joka nostaa kerran tietyn määrän haluttua attribuuttia. Kolikko esimerkiksi lisäisi oletettavasti pelaajan kultakolikkomäärää, jolla voisi esimerkiksi ostaa jotain (kuva 111).
 
 ![gold](https://user-images.githubusercontent.com/55107172/155842484-24b6b3c8-8b67-4a0c-b195-d984a61417eb.PNG)
-Kuva Gold1. BP_GoldCoin
+
+Kuva 111. BP_GoldCoin
 
 ### 7.5.3 Aseet
 6. Seraavaksi luodaan uusi C++-luokka aseille, joka periytyy ItemBase-luokasta.
@@ -1128,20 +1162,23 @@ void ACharacterBase::AddNewAbilities(TArray<TSubclassOf<UGameplayAbilityBase>> N
 
 1. Luodaan uusi kyky esineiden poimimiselle.
 
-2. Kyky aluksi ottaa hahmon tiedot ja tarkastataa Actor-luokat, minkä päällä seisoo. Actor-luokista valitaan yksi satunnaisesti (kuva p1).
+2. Kyky aluksi ottaa hahmon tiedot ja tarkastataa Actor-luokat, minkä päällä seisoo. Actor-luokista valitaan yksi satunnaisesti (kuva 112).
 
 ![pickup1](https://user-images.githubusercontent.com/55107172/155841705-87e22e56-d457-4f01-8c6c-47a8a5f7ad08.PNG)
-Kuva p1. GA_PickUp
 
-3. Projektissa ei ole minkäänlaista varastoa tai tilaa esineille, joten tarkistamme mistä luokasta esine periytyy ja toiminnot tapahtuu sen perusteella. Jos esine on WeaponBase-luokka, kutsutaan sen Equip-funktiota ja GetAbilities-funktiota (kuva p2).
+Kuva 112. GA_PickUp
+
+3. Projektissa ei ole minkäänlaista varastoa tai tilaa esineille, joten tarkistamme mistä luokasta esine periytyy ja toiminnot tapahtuu sen perusteella. Jos esine on WeaponBase-luokka, kutsutaan sen Equip-funktiota ja GetAbilities-funktiota (kuva 113).
 
 ![Capture](https://user-images.githubusercontent.com/55107172/155841944-7b7b36a9-9349-48b4-a6f7-018aa119aef8.PNG)
-Kuva p2. GA_PickUp
 
-4. GetAbilities-funktiosta saamme kaikki kyvyt jotka haluamme antaa hahmolle. Jokaisen aseen Blueprint-luokassa voi määritellä erikseen uudet kyvyt aseelle. Viimeisenä kutsutaan CharacterBase-luokan AddNewAbilities-funktiota. Funktiossa kohde on HeroCharacter-luokka joka saadaan GetCharacterInfo-funktiolla ja WeaponBase-luokan GetAbilities-funktiolla määritellään uuden kyvyt (kuva p3).
+Kuva 113. GA_PickUp
+
+4. GetAbilities-funktiosta saamme kaikki kyvyt jotka haluamme antaa hahmolle. Jokaisen aseen Blueprint-luokassa voi määritellä erikseen uudet kyvyt aseelle. Viimeisenä kutsutaan CharacterBase-luokan AddNewAbilities-funktiota. Funktiossa kohde on HeroCharacter-luokka joka saadaan GetCharacterInfo-funktiolla ja WeaponBase-luokan GetAbilities-funktiolla määritellään uuden kyvyt (kuva 114).
 
 ![p3](https://user-images.githubusercontent.com/55107172/155842012-e9a44012-a8ef-46d7-afd0-a2ceedfc4a41.PNG)
-Kuva p3. GA_PickUp
+
+Kuva 114. GA_PickUp
 
 ## 7.6 Kuoleminen
 
@@ -1237,15 +1274,14 @@ void AEnemyCharacterBase::HealthChanged(const FOnAttributeChangeData& Data)
 }
 ```
 
-5. Vihollisen Blueprint-luokkaan voi lisätä valmiin Event-funktion joka hahmon tuhoutuessa luo uuden Actor-luokan. Tässä tapauksessa haluan että vihollinen luo kolikon tuhoutuessaan (Kuva 1). 
+5. Vihollisen Blueprint-luokkaan voi lisätä valmiin Event-funktion joka hahmon tuhoutuessa luo uuden Actor-luokan. Tässä tapauksessa haluan että vihollinen luo kolikon tuhoutuessaan (kuva 115). 
 
 ![dfdfdfde](https://user-images.githubusercontent.com/55107172/155840974-ed649308-208d-4a42-88c7-4bc116221ecb.PNG)
-Kuva 1. Vihollinen pudottaa kolikon jonka voi nostaa.
 
-6. PickUp-kykyyn pitää vielä lisätä mitä tapahtuu kun kolikon nostaa (kuva gg1).
+Kuva 115. Vihollinen pudottaa kolikon jonka voi nostaa.
+
+6. PickUp-kykyyn pitää vielä lisätä mitä tapahtuu kun kolikon nostaa (kuva 116).
 
 ![image](https://user-images.githubusercontent.com/55107172/155842671-7480d87e-9018-416e-9815-f6647105e724.png)
-Kuva gg1. GA_PickUp // Jos poimittava esine ei ole miekka, kutsutaan AddGoldToTarget-funktiota.
 
-```c++
-```
+Kuva 116. GA_PickUp // Jos poimittava esine ei ole miekka, kutsutaan AddGoldToTarget-funktiota.
