@@ -304,52 +304,52 @@ bool UAsyncTaskCooldownChanged::GetCooldownRemainingForTag(FGameplayTagContainer
 ```
 Funktiot tarkastelee kykyjen Cooldown-tunnisteen tilaa ja sen perusteella voi muokata käyttöliittymän ikoneja. 
 
-4. Luodusta UserWidget C++-luokasta tehdään Blueprint, joka sisältää Canvas-paneelin, manalle ja elämäpisteille ProgressBar-palkit ja kuva kykyjen ikonien kehikolle (Kuva 77).
+4. Luodusta UserWidget C++-luokasta tehdään Blueprint, joka sisältää Canvas-paneelin, manalle ja elämäpisteille ProgressBar-palkit ja kuva kykyjen ikonien kehikolle (Kuva 79).
 
 ![65](https://user-images.githubusercontent.com/55107172/148731024-a210e9f5-3091-4f9f-9a2f-932c96539b0c.PNG)
-Kuva 77. UI_HeroCharacter // Pelatessa näkyvä käyttöliittymä.
+Kuva 79. UI_HeroCharacter // Pelatessa näkyvä käyttöliittymä.
 
-6. Käyttöliittymä-blueprint tarvitsee Current,- ja Max,- Float-muuttujat elämäpisteille. UserWidget C++-luokassa luodut Set-funktiot kutsutaan Käyttöliittymän Blueprintissä, ja muuttujien arvot asetetaan niiden kautta (Kuva 78). Blueprintille luodaan myös kaksi funktiota, SetHealth ja SetMana (Kuva 79).
+6. Käyttöliittymä-blueprint tarvitsee Current,- ja Max,- Float-muuttujat elämäpisteille. UserWidget C++-luokassa luodut Set-funktiot kutsutaan Käyttöliittymän Blueprintissä, ja muuttujien arvot asetetaan niiden kautta (Kuva 80). Blueprintille luodaan myös kaksi funktiota, SetHealth ja SetMana (Kuva 81).
 
 ![66](https://user-images.githubusercontent.com/55107172/148733198-3ebfa7d5-3208-4be8-8b36-c4d07394550b.PNG)
-Kuva 78. UI_HeroCharacter
-
-![67](https://user-images.githubusercontent.com/55107172/148733320-5e36ce49-ac12-4a99-b916-5647fd6a6115.PNG)
-Kuva 79. UI_HeroCharacter
-
-7. Attribuuttien muutoksien kuuntelemiseen tarvitsee aluksi ASC:n, joka haetaan käyttöliittymän omistajalta (Kuva 80). Haluan kuunnella Health,- ja Mana-attribuuttia joten kutsun luotua ASyncListenForAttributesChange-funktiota ja luon sille taulukon joka pitää sisällään halutut attribuutit (Kuva 81). Seuraavaksi tarkistetaan kumpaa attribuuttia muutetaan ja asetetaan sen perusteella CurrentHealth-attribuutin tai CurrentMana-attribuutin arvo (Kuva 82).
-
-![68](https://user-images.githubusercontent.com/55107172/148734387-091b8265-4b5c-4ce3-a5ea-71a6ecede03d.PNG)
 Kuva 80. UI_HeroCharacter
 
-![69](https://user-images.githubusercontent.com/55107172/148734397-302d841f-1f0e-488d-8035-9b46c67bb0c7.PNG)
+![67](https://user-images.githubusercontent.com/55107172/148733320-5e36ce49-ac12-4a99-b916-5647fd6a6115.PNG)
 Kuva 81. UI_HeroCharacter
 
-![70](https://user-images.githubusercontent.com/55107172/148734407-fded8a3c-a143-4171-accd-28e8971f006b.PNG)
+7. Attribuuttien muutoksien kuuntelemiseen tarvitsee aluksi ASC:n, joka haetaan käyttöliittymän omistajalta (Kuva 82). Haluan kuunnella Health,- ja Mana-attribuuttia joten kutsun luotua ASyncListenForAttributesChange-funktiota ja luon sille taulukon joka pitää sisällään halutut attribuutit (Kuva 83). Seuraavaksi tarkistetaan kumpaa attribuuttia muutetaan ja asetetaan sen perusteella CurrentHealth-attribuutin tai CurrentMana-attribuutin arvo (Kuva 84).
+
+![68](https://user-images.githubusercontent.com/55107172/148734387-091b8265-4b5c-4ce3-a5ea-71a6ecede03d.PNG)
 Kuva 82. UI_HeroCharacter
 
-8. Viimeisenä luodaan pelihahmon Controller-luokasta Blueprint ja laitetaan käyttöliittymä näkymään pelaajalle (Kuva 83).
+![69](https://user-images.githubusercontent.com/55107172/148734397-302d841f-1f0e-488d-8035-9b46c67bb0c7.PNG)
+Kuva 83. UI_HeroCharacter
+
+![70](https://user-images.githubusercontent.com/55107172/148734407-fded8a3c-a143-4171-accd-28e8971f006b.PNG)
+Kuva 84. UI_HeroCharacter
+
+8. Viimeisenä luodaan pelihahmon Controller-luokasta Blueprint ja laitetaan käyttöliittymä näkymään pelaajalle (Kuva 85).
 
 ![71](https://user-images.githubusercontent.com/55107172/148734699-4a7bc663-5ebd-41e0-b1ed-41f5f5ab41e7.PNG)
-Kuva 83. BP_HeroPlayerController
+Kuva 85. BP_HeroPlayerController
 ### 7.1.1 Kykyjen visualisointi käyttöliittymässä
 
 Kyvyt täytyy olla merkitty käyttöliittymään selkeyden ja pelaajan auttamisen vuoksi. Kyvyt kovakoodataan projektissa niiden omille paikoilleen ja niiden visualisoimiseen käytetään nopeasti itsetehtyjä ikoneja. Kunnollisen käyttöliittymän suunnittelu vaatii työtä ja aikaa, joten tässä vaiheessa kykyjen ikonien ja Cooldown-efektin näyttäminen ikoneissa riittää. Toteutus luodaan mahdollisimman yksinkertaisesti.
 
-1. Aluksi tarvitaan kehikko mihin kykyjen ikonit sijoitetaan. Ikonien päälle voi halutessa myös lisätä teksti-laatikolla kirjaimen, joka kuvastaa mistä näppäimestä kyky aktivoidaan (kuva 84).
+1. Aluksi tarvitaan kehikko mihin kykyjen ikonit sijoitetaan. Ikonien päälle voi halutessa myös lisätä teksti-laatikolla kirjaimen, joka kuvastaa mistä näppäimestä kyky aktivoidaan (kuva 86).
 
 ![hud1](https://user-images.githubusercontent.com/55107172/149519420-5221f221-2a5a-4353-8ab2-522094c420a6.PNG)
-Kuva 84. UI_HeroCharacter
+Kuva 86. UI_HeroCharacter
 
-2. ListenForAttributesChange-funktiosta jatketaan liittämällä Exec-pinni ListenForCooldownChange-funktioon. Funktioon liitetään PlayerState-luokasta saatu ASC ja luodaan taulukko käsitellyistä tunnisteista. Tällä hetkellä minulla on kaksi kykyä ja niillä kummallakin on Cooldown-efektille tunnisteet. UseServerCooldown-boolean muuttuja laitetaan myös todeksi (kuva 85).
+2. ListenForAttributesChange-funktiosta jatketaan liittämällä Exec-pinni ListenForCooldownChange-funktioon. Funktioon liitetään PlayerState-luokasta saatu ASC ja luodaan taulukko käsitellyistä tunnisteista. Tällä hetkellä minulla on kaksi kykyä ja niillä kummallakin on Cooldown-efektille tunnisteet. UseServerCooldown-boolean muuttuja laitetaan myös todeksi (kuva 87).
 
 ![hud2](https://user-images.githubusercontent.com/55107172/149519464-c02490ad-6ade-4818-be5c-0658b59a679f.PNG)
-Kuva 85. UI_HeroCharacter
+Kuva 87. UI_HeroCharacter
 
-3. ListenForCooldownChange-funktiossa on määritelty kaksi funktiota, OnCooldownBegin ja OnCooldownEnd. Molemmissa tarkistetaan aluksi minkä kyvyn tunniste on kyseessä. OnCooldownEnd-funktiossa laitetaan vain kuvien läpikuultamattomuus arvolle yksi. OnCooldownBegin-funktiossa voidaan tarkistaa paljon aikaa on jälellä ja asettaa kuville sen perusteella läpikuultamattomuus arvo (kuva 86).
+3. ListenForCooldownChange-funktiossa on määritelty kaksi funktiota, OnCooldownBegin ja OnCooldownEnd. Molemmissa tarkistetaan aluksi minkä kyvyn tunniste on kyseessä. OnCooldownEnd-funktiossa laitetaan vain kuvien läpikuultamattomuus arvolle yksi. OnCooldownBegin-funktiossa voidaan tarkistaa paljon aikaa on jälellä ja asettaa kuville sen perusteella läpikuultamattomuus arvo (kuva 88).
 
 ![Hud4](https://user-images.githubusercontent.com/55107172/149519693-3d134673-eaba-4468-9a18-c95f5b76a29b.PNG)
-kuva 86. UI_HeroCharacter
+kuva 88. UI_HeroCharacter
 
 Nyt kun ASC:lla on Cooldown-tunniste, ikonit muuttuvat läpikuultaviksi. Kun Cooldown-tunniste lähtee, ikonit muuttuvat normaaliksi.
 
@@ -469,32 +469,32 @@ Vihollisilla on tarkoitus pystyä muutamaan asiaan demossa:
 
 Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän esimerkin GAS:n käyttämisestä taistelusysteemiin.
 
-1. Nyt kannattaa viimeistään luoda EnemyCharacterBase-luokasta Blueprint. Blueprintin sisällä on tuttu Details-näkymä, joka pitää sisällään samanlaisen tavan lisätä AttributeSet-luokka efektillä ja uusia kykyjä kuin HeroCharacter-luokassa on lisätty. Details-näkymässä voi myös määritellä AIController-luokan joka tehdään seuraavaksi. Aluksi teen viholliselle vain liikkumis-ominaisuuden johon tarvitaan AIController-luokka, Blackboard-luokka, BehaviorTree-luokka ja BTTask-luokka (kuva 87). 
+1. Nyt kannattaa viimeistään luoda EnemyCharacterBase-luokasta Blueprint. Blueprintin sisällä on tuttu Details-näkymä, joka pitää sisällään samanlaisen tavan lisätä AttributeSet-luokka efektillä ja uusia kykyjä kuin HeroCharacter-luokassa on lisätty. Details-näkymässä voi myös määritellä AIController-luokan joka tehdään seuraavaksi. Aluksi teen viholliselle vain liikkumis-ominaisuuden johon tarvitaan AIController-luokka, Blackboard-luokka, BehaviorTree-luokka ja BTTask-luokka (kuva 89). 
 
 ![ai1r](https://user-images.githubusercontent.com/55107172/149536025-cb6d4c95-33c7-4844-a017-928747358a4e.PNG)
-Kuva 87. Tekoälyyn tarvittavat luokat
+Kuva 89. Tekoälyyn tarvittavat luokat
 
-2. Otetaan luotu BehaviorTree-luokka sekä BlackBoard-luokka käyttöön(kuva 88).
+2. Otetaan luotu BehaviorTree-luokka sekä BlackBoard-luokka käyttöön(kuva 90).
 
 ![ai2](https://user-images.githubusercontent.com/55107172/149536098-eac86e3b-cd77-4fac-8fce-4fdd8f69fd9a.PNG)
-Kuva 88. AIC_EnemyBase
+Kuva 90. AIC_EnemyBase
 
-3. BlackBoard-luokassa lisätään kaksi avainta, MoveToLocation-vektori ja Target-objekti (kuva 89).
+3. BlackBoard-luokassa lisätään kaksi avainta, MoveToLocation-vektori ja Target-objekti (kuva 91).
 
 ![ai3](https://user-images.githubusercontent.com/55107172/149536133-24b3da28-5e50-4363-911c-9367ee4a93da.PNG)
-Kuva 89. BB_EnemyBase
+Kuva 91. BB_EnemyBase
 
 #### 7.2.2.1 Liikkuminen
 
-1. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 90). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
+1. Nyt on luotava BTTaskBlueprint-luokka joka etsii hahmolle paikan minne vaeltaa (kuva 92). Aseteaan Blackboard-arvo GetRandomReachablePointInRadius-funktion avulla saadulla vektorilla. Viimeiseksi kutsutaan FinishExecute-funktiota joka lopettaa Taskin.
 
 ![ai4](https://user-images.githubusercontent.com/55107172/149536290-0f310169-f48d-4524-9db2-6a80decf266b.PNG)
-Kuva 90. BTTask_FindRoamingLocation
+Kuva 92. BTTask_FindRoamingLocation
 
 ![ai5](https://user-images.githubusercontent.com/55107172/149536354-f2fae6de-f094-4c6b-a4e6-061236f22fe3.PNG)
-Kuva 91. BTTask_FindRoamingLocation
+Kuva 93. BTTask_FindRoamingLocation
 
-2. Hahmon BehaviorTree-luokassa tarkistetaan onko Target-objekti asetettu. Jos Target-objekti ei ole asetettu, etsitään uusi paikka minne vaeltaa. Hahmo seuraavaksi liikkuu valittuun kohteeseen ja odottaa hetken. Tämän jälkeen aloitetaan alusta(kuva 92).
+2. Hahmon BehaviorTree-luokassa tarkistetaan onko Target-objekti asetettu. Jos Target-objekti ei ole asetettu, etsitään uusi paikka minne vaeltaa. Hahmo seuraavaksi liikkuu valittuun kohteeseen ja odottaa hetken. Tämän jälkeen aloitetaan alusta(kuva 93).
 
 ![image](https://user-images.githubusercontent.com/55107172/155842910-7541d6e2-aa4e-47ac-abad-955d481a5309.png)
 Kuva 92. BT_EnemyBase
