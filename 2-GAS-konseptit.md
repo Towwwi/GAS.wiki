@@ -66,7 +66,7 @@ Efektejä pystyy asettamaan monella tapaa ja yleensä kaikkiin liittyy funktio �
 
 *Kuva 5. Kuvassa on tilanne isku, jossa ammus on osunut kohteeseen, kohteesta on otettu dataa, data kertoo meille mihin osuimme ja nyt kohteeseen pystyy lisäämään halutun efektin.*
 
-## 5.5	Gameplay Ability
+## 2.5	Gameplay Ability
 Kohdassa ”4 Iskut ja kyvyt” käytiin läpi, millaisia kyvyt ja iskut voisi olla ja millaisia niiden ei välttämättä kannata olla. Tässä luvussa tarkastellaan tarkemmin, miten yksinkertainen kyky luodaan, miten kyky annetaan ja miten se aktivoidaan.
 
 Kun ASC:lla on hallussa jokin kyky, sen peruselinkaari on tämä (kuva 6): 
