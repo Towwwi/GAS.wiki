@@ -1,4 +1,4 @@
-Tässä osiossa on tarkoitus toteuttaa pakollinen c++-ohjelmointi osuus. Tavoitteena on luoda perusluokat ohjelmointia varten, ottaa käyttöön ASC-komponentti ja AttributeSet-luokka pelihahmolle. Tämän osuuden sisältö ei useasti poikkea paljoa projektista riippumatta ja on pakollinen attribuuttien ja iskujen käyttöön.
+Tässä osiossa on tarkoitus toteuttaa pakollinen c++-ohjelmointi osuus. Tavoitteena on luoda perusluokat ohjelmointia varten, ottaa käyttöön ASC-komponentti ja AttributeSet-luokka pelihahmolle. Tämän osuuden sisältö ei useasti poikkea paljoa projektista riippumatta ja on pakollinen attribuuttien ja iskujen käyttöön. Koodi on aluksi näytetty kuvilla, koska itse opin parhaiten kirjoittamalla koodia, en kopioi/liitä tyyliä käyttäen. Myöhemmin dokumentaatiossa käytetään koodilaatikoita.
 
 
 GAS ei automaattisesti ole käytössä pelimoottorissa. Se on ollut jo pitkään pelimoottorin koodeissa mutta siitä tehtiin erillinen liitännäinen vasta jälkeenpäin. Liitännäinen pitää laittaa päälle käyttääkseen GAS-ominaisuuksia.
@@ -13,7 +13,7 @@ Käynnistä nyt UE4 uudestaan ja näin GAS on aktivoitu käytettäväksi projekt
 
 ## 3.1	ASC-komponentin luominen
 
-Seuraavaksi on tehtävä muokkauksia C++:n sisällä. Tämä toteutus on tehty ”Tranek’s GAS (2021)” dokumentaation kohdan ”3. Setting Up a Project Using GAS” ja ”4.1.2. Setup and Initialization” tavalla.
+Seuraavaksi on tehtävä muokkauksia C++:n sisällä. Tämä toteutus on tehty ”Tranek’s GAS (2021)” dokumentaation kohdan ”3. Setting Up a Project Using GAS” ja ”4.1.2. Setup and Initialization” tavalla. Tapa on yksinkertaisempi kuin Epic Gamesin toteutus ja toimii projektin tarkoituksiin. Tämä toteutustyyli on tarkoitettu soveltuvan valmiinpelin toteuttamiseen.
 
 Jokaisella Unreal Engine-projektilla on ”ProjektinNimi.Build.cd” tyyppinen tiedosto. GAS käyttöä varten sinne on lisättävä kolme ”string(merkkijono)”-arvoa (DependencyModule) (kuva 8). (Tranek, 2021, 3.)
 
@@ -32,7 +32,7 @@ Ensiksi tarvitaan PlayerCharacter ja PlayerState C++-luokat joihin ASC voidaan a
 
 Koska demossa luodaan moninpeli ratkaisua, kohdassa ”5.1 Ability System Component” mainittu Omistaja-Actor on pelihahmon PlayerState-luokka ja Avatar-Actor on pelihahmon Character-luokka. Tämä tarkoittaa, että ASC tulee elämään pelihahmon PlayerState-luokassa.
 
-1. Ensiksi peritään CharacterBase-luokkassa AbilitySystemInterface-luokka ja luomme konstruktorin (kuva 10).
+1. Ensiksi peritään CharacterBase-luokkassa AbilitySystemInterface-luokka ja luodaan konstruktorin (kuva 10).
 
 ![save](https://user-images.githubusercontent.com/55107172/145400699-bb908646-742e-4ef6-a804-9a86bc5c2a50.PNG)
 
@@ -68,7 +68,7 @@ ASC luodaan normaalisti Omistaja-Actorin luokassa, joka tässä tapauksessa on P
 
 
 6. Seuraavaksi PlayerState-luokan konstruktorissa määritellään vielä Replikaatiotapa ja verkonpäivitystaajuus moninpelia varten.
-PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten nostamme sen samaan kuin Character-luokassa (kuva 15). (Tranek 2021, 4.1.2.)
+PlayerState-luokassa päivitystaajuus on huomattavasti pienempi, joten se nostetaan samaan kuin Character-luokassa (kuva 15). (Tranek 2021, 4.1.2.)
 
 
 ![Kuva15](https://user-images.githubusercontent.com/55107172/144237179-76637502-0a34-4ead-bdcf-095e91f1d711.png)
@@ -113,7 +113,7 @@ Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä ta
 
 *Kuva 20. AttributeSetBase.h // Ylikirjoitetaan funktiot joita AttributeSet hyödyntää.*
 
-3. Nyt luodaan ensimmäinen attribuutti: Health(elämäpisteet) sekä sille maksimi arvo jota pystyy myös muokkaamaan efekteillä, eli MaxHealth(Maksimielämäpisteet) (kuva 21). Moninpeliä luodessa attribuuteille pitää tehdä myös OnRep-funktiot (kuva 22). Jokainen attribuutti luodaan samalla tyylillä, ohjelmoijan pitää vain miettiä kuvaavat nimet attribuuteille, tarvitseeko ne maksimi arvoa ja pitääkö ne replikoida. Damage attribuutilla demossani ei ole maksimi arvoa ja se on olemassa vain serverillä, joten sitä ei tarvitse replikoida. Damage-attribuutti luodaan tässä tapauksessa yksinkertaisemmin (kuva 23).
+3. Nyt luodaan ensimmäinen attribuutti: Health(elämäpisteet) sekä sille maksimi arvo jota pystyy myös muokkaamaan efekteillä, eli MaxHealth(Maksimielämäpisteet) (kuva 21). Moninpeliä luodessa attribuuteille pitää tehdä myös OnRep-funktiot (kuva 22). Jokainen attribuutti luodaan samalla tyylillä, ohjelmoijan pitää vain miettiä kuvaavat nimet attribuuteille, tarvitseeko ne maksimi arvoa ja pitääkö ne replikoida. Damage attribuutilla demossa ei ole maksimi arvoa ja se on olemassa vain serverillä, joten sitä ei tarvitse replikoida. Damage-attribuutti luodaan siksi tässä tapauksessa yksinkertaisemmin kuin toiset attribuutit (kuva 23).
 
 ![heathlandmaxhp](https://user-images.githubusercontent.com/55107172/145462935-b4757a3f-41f2-4847-b732-59546f63f61d.PNG)
 
@@ -127,7 +127,7 @@ Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä ta
 
 *Kuva 23. AttributeSetBase.h // Damage-attribuutti.*
 
-4. AttributeSetBase.h-tiedostosta löytyy nyt tarvittavat funktiot. Seuraavaksi AttributeSetBase.cpp tiedostossa pitää määritellä, mitä funktiot tekevät. Tällä hetkellä täytyy vain lisätä luodut attribuutit GetLifetimeReplicatedProps funktion sisään (kuva 24) sekä täyttää OnRep-funtiot hyödyntäen luotua macroa (kuva 25). Nämä kummatkin funktiot liittyvät moninpeliominaisuuksiin, joten käytän jokaisessa attribuutissa samoja määreitä. Tavoitellun demon kannalta ei ole tarvetta käyttää muita määreitä.
+4. AttributeSetBase.h-tiedostosta löytyy nyt tarvittavat funktiot. Seuraavaksi AttributeSetBase.cpp tiedostossa pitää määritellä, mitä funktiot tekevät. Tällä hetkellä täytyy vain lisätä luodut attribuutit GetLifetimeReplicatedProps-funktion sisään (kuva 24) sekä täyttää OnRep-funtiot hyödyntäen luotua macroa (kuva 25). Nämä kummatkin funktiot liittyvät moninpeliominaisuuksiin, joten käytän jokaisessa attribuutissa samoja määreitä. Tavoitellun demon kannalta ei ole tarvetta käyttää muita määreitä.
 
 ![16](https://user-images.githubusercontent.com/55107172/145827361-65c9d7a6-940c-495d-a351-d00f392f28a8.PNG)
 
@@ -139,7 +139,7 @@ Haluamme aluksi hahmoille käyttöön ainakin manan ja elämäpisteet. Tämä ta
 
 ## 3.4 AttributeSet-luokan alustaminen
 
-AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenkään voi vielä käyttää koska ei ole yhtään hahmoa, jolla AttributeSet olisi käytössä. Attribuutit lisätään InstantGameplayEffect-efektillä, Epic Gamesin suosittelemalla toteutuksella (kuva 26).
+AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei voi vielä käyttää koska ei ole yhtään hahmoa, jolla AttributeSet olisi käytössä. Attribuutit lisätään InstantGameplayEffect-efektillä, Epic Gamesin suosittelemalla toteutuksella (kuva 26).
 
 ![20](https://user-images.githubusercontent.com/55107172/145834686-c434ee9d-4262-4035-b109-24f27df104ec.PNG)
 
@@ -151,19 +151,19 @@ AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenk�
 
 *Kuva 27. PlayerStateBase.h*
 
-2. Useasti muuttuville attribuuteille kannattaa luoda myös Getter-funktiot PlayerState-luokkaan esimerkiksi, "float GetHealth() const;" (kuva 28).
+2. Useasti muuttuville attribuuteille kannattaa luoda myös Getter-funktiot PlayerState-luokkaan esimerkiksi, "float GetHealth() const;" (kuva 28). Tätä käytetään yleensä virheidenkorjaamiseen.
 
 ![22](https://user-images.githubusercontent.com/55107172/145835476-5372ecf5-d91a-4b92-a1a6-bc612565d4e6.PNG)
 
 *Kuva 28. PlayerStateBase.cpp // Getter-funktioiden toteutus*
 
-3. AttributeSet:istä kannattaa tehdä myös SubObject PlayerState-luokan konstruktorissa (kuva 29).
+3. AttributeSet:stä kannattaa tehdä myös SubObject PlayerState-luokan konstruktorissa (kuva 29).
 
 ![23](https://user-images.githubusercontent.com/55107172/145836165-a32e3e82-e1d1-4a69-90a7-001944c31761.PNG)
 
 *Kuva 29. PlayerState.cpp // Konstruktorissa luotu AttributeSet-SubObject.*
 
-4. InitializeAttributes-funktio luodaan CharacterBase-luokkaan. Maailman kaikki liikkuvat olennot periytyvät Character-Base-luokasta ja nekin tarvitsevat attribuutteja, mahdollisesti kokonaan uuden AttributeSet luokan. CharacterBase-luokkaan tulee myös TweakObjectPtr-osoitin AttributeSetBase-luokkaan, SubClass-UGameplayEffect-luokasta ja Setter-funktiot elämäpisteille ja manalle. Setter-funktioita käytetään vain hahmon syntyessä (kuva 30). CharacterBase-luokkaan luodaan myös Getter-funktiot(kuva 31), joita aliluokat hyödyntävä esimerkiksi, "float GetHealth() const;".
+4. InitializeAttributes-funktio luodaan CharacterBase-luokkaan. Maailman demossa kaikki liikkuvat olennot periytyvät Character-Base-luokasta ja nekin tarvitsevat attribuutteja, mahdollisesti kokonaan uuden AttributeSet luokan. CharacterBase-luokkaan tulee myös TweakObjectPtr-osoitin AttributeSetBase-luokkaan, SubClass-UGameplayEffect-luokasta ja Setter-funktiot elämäpisteille ja manalle. Setter-funktioita käytetään vain hahmon syntyessä (kuva 30). CharacterBase-luokkaan luodaan myös Getter-funktiot(kuva 31), joita aliluokat hyödyntävä esimerkiksi, "float GetHealth() const;".
 
 ![image](https://user-images.githubusercontent.com/55107172/145840690-1ddc63d3-76e5-4fc6-841c-67f6b4722bc3.png)
 
@@ -174,7 +174,7 @@ AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenk�
 
 *Kuva 31. CharacterBase.cpp // Getterit.*
 
-5. InitializeAttributes-funktiossa tarkistetaan onko Character-luokalla käytössä toimiva ASC-komponentti ja DefaultAttributes-luokka. Jos DefaultAttributes-luokka on käytässä, attribuutit voidaan asettaa (kuva 32).
+5. InitializeAttributes-funktiossa tarkistetaan onko Character-luokalla käytössä toimiva ASC-komponentti ja DefaultAttributes-luokka. Jos DefaultAttributes-luokka on käytössä, attribuutit voidaan asettaa (kuva 32).
 
 ![24](https://user-images.githubusercontent.com/55107172/145841608-904877b7-cb1d-48e7-8489-5322de2db754.PNG)
 
@@ -185,25 +185,25 @@ AttributeSet on luotu ja se sisältää attribuutteja. Attribuutteja ei tietenk�
 ![27](https://user-images.githubusercontent.com/55107172/145852433-6e5cb2ac-45a4-4431-baa8-45a4b5a7dc28.PNG)
 *Kuva 33. HeroCharacter.cpp // Lisätään PosessedBy-funktioon tarvittavat muutokset.*
 
-7. AttributeSetin c++-ohjelmointi osuus on nyt valmis ja tässä vaiheessa voi luoda pelihahmon C++-luokasta ja GameMode-luokasta blueprintit ja pelihahmo projektiin käytettäväksi. Kun HeroCharacter-luokasta on tehty blueprint, sille pitää antaa efekti joka ottaa AttributeSetin käyttöön ja antaa attribuuttien maksimi arvot (kuva 34). Itse nimeän kaikki efektit tähän tyyliin: GE_EfektinNimi.
+7. AttributeSetin c++-ohjelmointi osuus on nyt valmis ja tässä vaiheessa voi luoda pelihahmon C++-luokasta ja GameMode-luokasta blueprintit ja pelihahmo projektiin käytettäväksi. Kun HeroCharacter-luokasta on tehty blueprint, sille pitää antaa efekti joka ottaa AttributeSetin käyttöön ja antaa attribuuttien maksimi arvot (kuva 34). Henkilökohtaisesti nimeän kaikki efektit tyylillä, GE_EfektinNimi, koska kyvyn käyttöön liittyy useita eri luokkia joilla on eri merkitykset.
 
 ![18](https://user-images.githubusercontent.com/55107172/146144991-17b2445b-9bdc-487b-9084-ff47b41ee037.PNG)
 
 *Kuva 34. GE_HeroAttributes.*
 
-8. Efektin sisällä lisätään kaksi muunninta, jotka ovat välittömiä. Nämä muuntimet ylikirjoittaa elämäpisteiden ja manan maksimi arvot (kuva 35). HeroCharacter C++-luokassa OnPosessed-funktio laittaa attribuutit maksimiarvoon.
+8. Efektin sisällä lisätään kaksi muunninta, jotka ovat välittömiä. Nämä muuntimet ylikirjoittaa elämäpisteiden ja manan maksimiarvot (kuva 35). HeroCharacter C++-luokassa OnPosessed-funktio laittaa attribuutit maksimiarvoon.
 
 ![28](https://user-images.githubusercontent.com/55107172/146146339-4e32d6ec-2840-4155-86c9-822a28b8cacf.PNG)
 
 *Kuva 35. GE_HeroAttributes // Instant-modifiers.*
 
-9. Viimeiseksi HeroCharacter-blueprintissä valitaan käyttöön juuri luomamme efekti (kuva 36).
+9. Viimeiseksi HeroCharacter-blueprintissä valitaan käyttöön luotu efekti (kuva 36).
 
 ![29](https://user-images.githubusercontent.com/55107172/146146941-bf22882e-c5e6-44d2-ac87-08e19ad0253f.PNG)
 
 *Kuva 36. BP_HeroCharacter.*
 
-Nyt pelin käynnistäessä voi kirjoittaa konsoliin "showdebug abilitysystem", jolloin näkee pelihahmon attribuutit ja niiden arvot. Minun tapauksessani elämäpisteet, mana ja niiden maksimi määrät ovat sata. Damage-attribuutti on 0, koska sille ei ole määritelty mitään arvoa (Kuva 37).
+Nyt pelin käynnistäessä voi kirjoittaa konsoliin "showdebug abilitysystem", jolloin näkee pelihahmon attribuutit ja niiden arvot. Esimerkki toteutuksessa elämäpisteet, mana ja niiden maksimimäärät ovat sata. Damage-attribuutti on nolla, koska sille ei ole määritelty mitään arvoa (Kuva 37).
 
 ![30](https://user-images.githubusercontent.com/55107172/146147822-3c03155e-6978-46e6-80b2-b9b5c3ea0cb9.PNG)
 
@@ -211,11 +211,11 @@ Nyt pelin käynnistäessä voi kirjoittaa konsoliin "showdebug abilitysystem", j
 
 ## 3.5 Attribuuttien muuttaminen pelin sisällä
 
-Tällä hetkellä projektissa on käytössä attribuutteja, mutta mikään ei muuta niitä. Tavoitteena on luoda alusta, jossa seistäessä pelihahmo ottaa vahinkoa joka sekuntti. Actor-tyyppinen Blueprint on sopivat tälläiselle alustalle. Actor tarvitsee myös BoxCollision-alueen, joka tarkistaa mitä alustaan osuu sekä Plane-muodon visualisoimaan aluetta.
+Tällä hetkellä projektissa on käytössä attribuutteja, mutta mikään ei muuta niitä. Tavoitteena on luoda alusta, jossa seistäessä pelihahmo ottaa vahinkoa joka sekunti. Actor-tyyppinen Blueprint on sopivat tälläiselle alustalle. Actor tarvitsee myös BoxCollision-alueen, joka tarkistaa mitä alustaan osuu sekä Plane-muodon visualisoimaan aluetta.
 
 Luodaan myös uusi GameplayEffect-Blueprint, GE_DamageTileDamage. Tässä efektissä määritellään mitä muokkauksia attribuutteihin tulee.
 
-1. Vahingon pitää tapahtua joka sekuntti ja serverillä (kuva 38).
+1. Vahingon pitää tapahtua joka sekuntti serverillä (kuva 38).
 
 ![40](https://user-images.githubusercontent.com/55107172/146164170-5a54dae2-8d6e-4fed-9faf-a345b3b62ec6.PNG)
 
@@ -250,7 +250,7 @@ Luodaan myös uusi GameplayEffect-Blueprint, GE_DamageTileDamage. Tässä efekti
 
 *Kuva 43. BP_DamageTile*
 
-7. GE_DamageTileDamage-Blueprintissä lisätään Health-attribuuttiin -10. Vähennystä valikosta ei löydy, siksi efekteissä lisätään miinusmerkkinen luku (kuva 44).
+7. GE_DamageTileDamage-Blueprintissä lisätään Health-attribuuttiin negatiivinen numero, koska valikossa ei ole vähennystä (kuva 44).
 
 ![damage](https://user-images.githubusercontent.com/55107172/146166102-ef1f9f6e-22bc-4ba5-8896-8bc466ca9924.PNG)
 
