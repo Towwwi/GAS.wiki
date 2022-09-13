@@ -521,7 +521,7 @@ Taistelut vaihtelee pelistä riippuen ja hauskalta tuntuva taistelu nykypäivän
 
 Taisteleminen on liitetty edellisessä osiossa luotuun Behavior-tree luokkaan ja ladattavassa demossa on esimerkkejä parista funktiosta mitä hyödyntää niiden kanssa(kaavio 1).
 
-![image](https://user-images.githubusercontent.com/55107172/189915958-948574e5-e446-448c-9499-1c263de6e210.png)
+![image](https://user-images.githubusercontent.com/55107172/189917069-2789d2dc-d162-4bc8-9308-3cc2dab52165.png)
 Kaavio 1. Vihollisen kyvyn aktivoiminen
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
