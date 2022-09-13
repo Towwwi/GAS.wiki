@@ -16,7 +16,7 @@ C++ – Unreal Enginen käyttämä ohjelmointikieli.
 
 Character-luokka – Unreal Enginen valmisluokka, josta kaikki Demon hahmot periytyy.
 
-Attribuutti – GAS-liitännäiseen liittyviä numeroarvoja, joilla määritellään esi-merkiksi pelaajan taso.
+Attribuutti – GAS-liitännäiseen liittyviä numeroarvoja, joilla määritellään esimerkiksi pelaajan taso.
 
 Leveli/Taso – Pelaajalla on mahdollisuus nostaa tasoa pelatessa ja tulla näin vahvemmaksi. 
 
@@ -26,4 +26,4 @@ GameplayEffect (efekti) – GAS:n keino muuttaa attribuuttien arvoja.
 
 Ability System Component (ASC) – Ilman tätä hahmo ei pysty suorittamaan kykyjä tai ottaa vastaan attribuutteja.
 
-Tag(tunniste) – Nimilista, jolla ASC voi määrittää esimerkiksi, voiko kykyä käyt-tää vai ei.
+Tag(tunniste) – Nimilista, jolla ASC voi määrittää esimerkiksi, voiko kykyä käyttää vai ei.
