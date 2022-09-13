@@ -905,6 +905,7 @@ void AItemBase::BeginPlay()
 
 ### 7.5.2 Ensimmäinen esine
 
+
 1. Luodaan uusi Blueprint-luokka, joka periytyy ItemBase-luokasta.
 
 2. Luokassa tarkastellaan kuka seisoo kolikon päällä ja otetaan sen ASC muistiin. ASC:lle annetaan sen jälkeen efekti joka nostaa kerran tietyn määrän haluttua attribuuttia. Kolikko esimerkiksi lisäisi oletettavasti pelaajan kultakolikkomäärää, jolla voisi esimerkiksi ostaa jotain (kuva 111).
@@ -1159,6 +1160,8 @@ void ACharacterBase::AddNewAbilities(TArray<TSubclassOf<UGameplayAbilityBase>> N
 ```
 
 ### 7.5.3 Kyky esineen poimimiselle
+
+Esineiden poimiminen on toteutettu vain demo-mielessä eikä se oli optimaalinen tapa totettaa sitä. Projektissa ei ole oikeaa "Inventory-systeemiä", jonka vuoksi en halunnut käyttää aikaa esineitten nostamiseen ja pudottamiseen. Esineitä nostaessa saattaa siksi ilmetä ongelmia ja ohjelmoijan kannattaa toteuttaa poimiminen eritavalla, käyttäen peliprojektin inventory-systeemiä.
 
 1. Luodaan uusi kyky esineiden poimimiselle.
 
