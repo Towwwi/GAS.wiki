@@ -2,7 +2,7 @@ Tässä osiossa tuotetaan demo. Tavoitteena on saada luotua edellisessä osiossa
 
 ## 7.1 Käyttöliittymä
 
-Tässä osiossa toteutan yksinkertaisen käyttöliittymän. Käyttöliittymän idea on vain näyttää visuaalisesti, milloin kykyjä pystyy käyttämään ja milloin ei. Käyttöliittymästä näkee myös Mana-attribuutin sekä Health-attribuutin. Käyttöliittymä ei ole projektin idea, joten käyn sen läpi nopeasti ja koodi on täysin sama kuin Tranekin GAS-dokumentaatiossa.
+Tässä osiossa toteutan yksinkertaisen käyttöliittymän. Käyttöliittymän idea on vain näyttää visuaalisesti, milloin kykyjä pystyy käyttämään ja milloin ei. Käyttöliittymästä näkee myös Mana-attribuutin sekä Health-attribuutin. Käyttöliittymä ei ole projektin idea, joten käyn sen läpi nopeasti ja koodi on täysin sama kuin Tranekin GAS-dokumentaatiossa, mutta kerron kaikkien funktioiden toiminnot selveyden vuoksi.
 
 1. Ensiksi luodaan C++-luokka UserWidget. Luokkaan lisätään käyttöliittymässä käytettävien attribuuttejen Setter-funktiot max,- current ja prosentti-attribuuteille.
 
