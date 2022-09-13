@@ -14,4 +14,4 @@ Katsomalla vihollista ja painamalla (')-näppäintä voi myös avata Apostrophe-
 
 Kuva 118. Apostrophe-AbilityDebugger
 
-
+Jos ongelmia tulee, kannattaa debuggereista tarkastaa ensiksi, onko hahmolla käytössä tarvittavat attribuutit ja kyvyt. Monesti kun kyky on luotu, ei sitä muista antaa hahmolle käyttöön tai hahmolla on jäänyt joku kyky päälle, mikä estää muiden kykyjen aktivoimisen. Debuggeria katsomalla näkeekin nopeasti, mikä haluttu asia pelihahmolta puuttuu ja mitä sillä on käytössä. Puutteen löydyttyä voi lähteä selvittämään miksi hahmo ei saavuta haluttua efektiä, tagiä tai toimintoa. Debugger on hyödyllinen työkalu ja sitä kannattaa katsoa useasti kykyjä käyttäessä.
