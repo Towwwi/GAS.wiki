@@ -475,7 +475,6 @@ Vihollisilla on tarkoitus pystyä muutamaan asiaan demossa:
 - liikkua
 - hyökätä
 - käyttää eri kykyjä
-- vaihtaa hyökättävää kohdetta
 - taistella
 
 Tekoälyn ei ole tarkoitus olla viisas tai erityisen hieno mutta se antaa hyvän esimerkin GAS:n käyttämisestä taistelusysteemiin.
@@ -518,7 +517,7 @@ Kuva 94. BT_EnemyBase
 
 ### 7.2.2.2 Kykyjen käyttäminen
 
-### 7.2.2.3 Kohteeseen tähtääminen
+
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
