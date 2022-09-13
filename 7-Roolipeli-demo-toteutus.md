@@ -515,7 +515,7 @@ Kuva 93. BTTask_FindRoamingLocation
 
 Kuva 94. BT_EnemyBase
 
-### 7.2.2.2 Kykyjen käyttäminen
+#### 7.2.2.2 Kykyjen käyttäminen
 
 Taistelut vaihtelee pelistä riippuen ja hauskalta tuntuva taistelu nykypäivänä vaatii monimutkaisen tekoälyn. Demo-projektissa käytetään vain yksinkertaista pelaajan havaitsemista, Decorator- ja Task-funktioita taistelun luomiseen. Funktiot tarkastaa esimerkiksi pelaajan etäisyyden ja aktivoi kykyjä tekoälyhahmoille. 
 
