@@ -517,7 +517,12 @@ Kuva 94. BT_EnemyBase
 
 ### 7.2.2.2 Kykyjen käyttäminen
 
+Taistelut vaihtelee pelistä riippuen ja hauskalta tuntuva taistelu nykypäivänä vaatii monimutkaisen tekoälyn. Demo-projektissa käytetään vain yksinkertaista pelaajan havaitsemista, Decorator- ja Task-funktioita taistelun luomiseen. Funktiot tarkastaa esimerkiksi pelaajan etäisyyden ja aktivoi kykyjä tekoälyhahmoille. 
 
+Taisteleminen on liitetty edellisessä osiossa luotuun Behavior-tree luokkaan ja ladattavassa demossa on esimerkkejä parista funktiosta mitä hyödyntää niiden kanssa(kaavio 1).
+
+![image](https://user-images.githubusercontent.com/55107172/189915958-948574e5-e446-448c-9499-1c263de6e210.png)
+Kaavio 1. Vihollisen kyvyn aktivoiminen
 
 ## 7.3 Vahinkonumero ja elämäpistepalkki
 
