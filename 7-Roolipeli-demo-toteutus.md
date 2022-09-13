@@ -30,7 +30,7 @@ Tässä osiossa toteutan yksinkertaisen käyttöliittymän. Käyttöliittymän i
 	void SetManaPercentage(float ManaPercentage);
 
 ```
-2. Käyttöliittymä tarkastelee attribuuttien arvoja ASyncTask-funktiolla. Luodaan BlueprintAsyncActionBase C++-luokka, sen funktiot ja paramentrit.
+2. Käyttöliittymä tarkastelee attribuuttien arvoja ASyncTask-funktiolla. Luodaan BlueprintAsyncActionBase C++-luokka ja sen funktiot ja paramentrit. Näitä funktiota ei yleensä tarvtise muokata ja on tehty Epic Gamesin mallilla.
 
 ```c++
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnAttributeChanged, FGameplayAttribute, Attribute, float, NewValue, float, OldValue);
