@@ -9,3 +9,9 @@ Tässä osiossa kirjaan ylös muutoksia mitä projektin aikana on ilmennyt.
 4. Nettiin jaettavaksi laitettava tavara on joltakin osin rajoitettua sekä demo-tiedosto ei saisi olla liijan iso kooltaan. Päätin tehdä kaksi versiota projektista, toinen julkaistaan githubiin ja se sisältää vain käsitellyn koodin, ilman animaatioita ja malleja. Toinen versio on näyttävämpi ja siinnä kuvataan millaista jälkeä dokumentaation avulla pystyy saavuttamaan hyödyntämällä marketin animaatiota ja malleja mutta se ei tule jaettavaksi.
 
 5. Otan dokumentoinnissa käyttöön Githubin "koodilaatikot". Käytän niitä selkeiden vaiheiden näyttämiseen, jotka ei kuvaa tarvitse. 
+
+6. Työhön valitaan pari artikkelia, joiden pohjalta luodaan roolipelielementtejä
+
+7. Työssä ei näytetä niin paljoa kykyjä, kuin oli tarkoitus. Kaikilla kyvyillä on samanlainen toteutustyyli, joten esitän mielummin muutaman kyvyn toteutuksen, ja niiden hyödyntämisen pelidemossa.
+
+8. Kuvasin kommentoidun videon projektista ja latasin sen Youtubeen.
